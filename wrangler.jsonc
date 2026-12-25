@@ -3,5 +3,7 @@
   "name": "pickleball",
   "compatibility_date": "2026-12-01",
   "build": { "command": "pnpm build" },
-  "assets": { "directory": "./apps/web/dist" }
+  "assets": { "directory": "./apps/web/dist" },
+  // Cloudflare needs this, even empty, to build a trial copy of the app for each pull request.
+  "previews": {}
 }
