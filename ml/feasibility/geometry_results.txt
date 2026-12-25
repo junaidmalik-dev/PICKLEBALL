@@ -1,0 +1,91 @@
+
+## Ball width (px) and ground distance covered by 1 px, across each line (cm)
+
+A baseline, 4.6 m back, 1.5 m high, main lens; whole court in frame: True
+  near baseline     ball  22.1 px   1 px =   1.1 cm
+  far kitchen line  ball   7.8 px   1 px =   8.8 cm
+  far baseline      ball   5.8 px   1 px =  15.6 cm
+  far sideline      ball   6.6 px   1 px =   2.6 cm
+  near sideline     ball  15.6 px   1 px =   1.1 cm
+
+B baseline, 4.6 m back, 2.5 m high, main lens; whole court in frame: True
+  near baseline     ball  20.7 px   1 px =   0.7 cm
+  far kitchen line  ball   7.7 px   1 px =   5.3 cm
+  far baseline      ball   5.8 px   1 px =   9.3 cm
+  far sideline      ball   6.5 px   1 px =   1.8 cm
+  near sideline     ball  15.0 px   1 px =   0.8 cm
+
+C baseline, 4.6 m back, 4.0 m high, main lens; whole court in frame: True
+  near baseline     ball  18.1 px   1 px =   0.6 cm
+  far kitchen line  ball   7.6 px   1 px =   3.4 cm
+  far baseline      ball   5.8 px   1 px =   5.8 cm
+  far sideline      ball   6.5 px   1 px =   1.4 cm
+  near sideline     ball  13.8 px   1 px =   0.7 cm
+
+D baseline, 2.2 m back, 1.5 m high, ultra-wide; whole court in frame: True
+  near baseline     ball  22.8 px   1 px =   0.5 cm
+  far kitchen line  ball   5.0 px   1 px =  11.3 cm
+  far baseline      ball   3.6 px   1 px =  22.2 cm
+  far sideline      ball   4.1 px   1 px =   4.1 cm
+  near sideline     ball  12.6 px   1 px =   1.3 cm
+
+E side of court at net, 6 m out, 2.5 m high, ultra-wide; whole court in frame: True
+  near baseline     ball   5.1 px   1 px =   4.1 cm
+  far kitchen line  ball   5.1 px   1 px =   1.9 cm
+  far baseline      ball   5.1 px   1 px =   4.1 cm
+  far sideline      ball   4.5 px   1 px =   8.2 cm
+  near sideline     ball   4.5 px   1 px =   8.2 cm
+
+## Motion blur in ball diameters (speed x shutter / 7.4 cm) and travel between frames (cm)
+   5 m/s (11 mph): 1/60s=1.1, 1/120s=0.6, 1/250s=0.3, 1/500s=0.1, 1/1000s=0.1, 1/2000s=0.0 | travel 30fps=17, 60fps=8, 120fps=4, 240fps=2
+  10 m/s (22 mph): 1/60s=2.3, 1/120s=1.1, 1/250s=0.5, 1/500s=0.3, 1/1000s=0.1, 1/2000s=0.1 | travel 30fps=33, 60fps=17, 120fps=8, 240fps=4
+  20 m/s (45 mph): 1/60s=4.5, 1/120s=2.3, 1/250s=1.1, 1/500s=0.5, 1/1000s=0.3, 1/2000s=0.1 | travel 30fps=67, 60fps=33, 120fps=17, 240fps=8
+
+## False ground offset if a ball in the air is mapped straight to the court (cm)
+  A baseline, 4.6 m back, 1.5 m high, main lens {'3cm up': 46, '10cm up': 129, '30cm up': 450}
+  B baseline, 4.6 m back, 2.5 m high, main lens {'3cm up': 27, '10cm up': 75, '30cm up': 246}
+  C baseline, 4.6 m back, 4.0 m high, main lens {'3cm up': 17, '10cm up': 46, '30cm up': 146}
+
+## Court-corner tapping error carried into ground position, cm (95th pct across the line)
+  A baseline, 4.6 m back, 1.5 m high, main lens {'near baseline': 2.1, 'far kitchen line': 9.9, 'far baseline': 23.1, 'far sideline': 7.9, 'near sideline': 2.0}
+  B baseline, 4.6 m back, 2.5 m high, main lens {'near baseline': 1.4, 'far kitchen line': 6.3, 'far baseline': 14.2, 'far sideline': 4.0, 'near sideline': 1.4}
+  C baseline, 4.6 m back, 4.0 m high, main lens {'near baseline': 1.1, 'far kitchen line': 3.9, 'far baseline': 9.0, 'far sideline': 2.9, 'near sideline': 1.2}
+  D baseline, 2.2 m back, 1.5 m high, ultra-wide {'near baseline': 1.0, 'far kitchen line': 12.0, 'far baseline': 30.8, 'far sideline': 9.7, 'near sideline': 2.3}
+  E side of court at net, 6 m out, 2.5 m high, ultra-wide {'near baseline': 8.8, 'far kitchen line': 2.6, 'far baseline': 7.8, 'far sideline': 11.3, 'near sideline': 12.0}
+
+## Simulated bounce position error across the line, cm: median / 95th percentile (10 m/s)
+
+A baseline, 4.6 m back, 1.5 m high, main lens
+  near baseline     30fps,0.5px: 1.3/3.6 | 30fps,1.5px: 1.8/5.4 | 60fps,0.5px: 0.5/1.4 | 60fps,1.5px: 1.2/4.0 | 120fps,0.5px: 0.4/1.3 | 120fps,1.5px: 1.3/3.9
+  far kitchen line  30fps,0.5px: 2.8/8.2 | 30fps,1.5px: 8.5/23.9 | 60fps,0.5px: 3.1/8.4 | 60fps,1.5px: 8.6/23.4 | 120fps,0.5px: 2.8/7.9 | 120fps,1.5px: 9.3/24.1
+  far baseline      30fps,0.5px: 5.3/14.1 | 30fps,1.5px: 13.9/42.5 | 60fps,0.5px: 4.4/13.3 | 60fps,1.5px: 13.9/39.7 | 120fps,0.5px: 4.7/14.1 | 120fps,1.5px: 13.2/38.4
+  far sideline      30fps,0.5px: 0.8/2.4 | 30fps,1.5px: 2.3/7.1 | 60fps,0.5px: 0.9/2.6 | 60fps,1.5px: 2.3/7.4 | 120fps,0.5px: 0.7/2.4 | 120fps,1.5px: 2.6/6.8
+  near sideline     30fps,0.5px: 0.5/1.4 | 30fps,1.5px: 1.1/3.2 | 60fps,0.5px: 0.4/1.1 | 60fps,1.5px: 1.0/3.1 | 120fps,0.5px: 0.4/1.0 | 120fps,1.5px: 1.1/2.9
+
+B baseline, 4.6 m back, 2.5 m high, main lens
+  near baseline     30fps,0.5px: 1.6/3.2 | 30fps,1.5px: 1.4/4.4 | 60fps,0.5px: 0.4/1.1 | 60fps,1.5px: 1.0/3.0 | 120fps,0.5px: 0.4/1.1 | 120fps,1.5px: 0.9/3.1
+  far kitchen line  30fps,0.5px: 1.6/4.8 | 30fps,1.5px: 5.0/15.1 | 60fps,0.5px: 1.8/4.9 | 60fps,1.5px: 5.5/15.3 | 120fps,0.5px: 1.7/4.8 | 120fps,1.5px: 4.8/13.8
+  far baseline      30fps,0.5px: 2.8/8.1 | 30fps,1.5px: 8.3/26.2 | 60fps,0.5px: 2.9/8.2 | 60fps,1.5px: 8.8/27.4 | 120fps,0.5px: 2.6/8.8 | 120fps,1.5px: 9.2/24.3
+  far sideline      30fps,0.5px: 0.6/1.4 | 30fps,1.5px: 1.5/4.8 | 60fps,0.5px: 0.6/1.6 | 60fps,1.5px: 1.7/4.3 | 120fps,0.5px: 0.5/1.6 | 120fps,1.5px: 1.8/5.1
+  near sideline     30fps,0.5px: 0.3/1.0 | 30fps,1.5px: 0.8/2.6 | 60fps,0.5px: 0.3/0.7 | 60fps,1.5px: 0.7/2.2 | 120fps,0.5px: 0.3/0.7 | 120fps,1.5px: 0.7/2.1
+
+C baseline, 4.6 m back, 4.0 m high, main lens
+  near baseline     30fps,0.5px: 1.4/2.9 | 30fps,1.5px: 1.3/4.3 | 60fps,0.5px: 0.4/1.2 | 60fps,1.5px: 1.1/2.9 | 120fps,0.5px: 0.4/1.2 | 120fps,1.5px: 1.0/3.0
+  far kitchen line  30fps,0.5px: 1.2/3.7 | 30fps,1.5px: 3.6/10.8 | 60fps,0.5px: 1.1/3.4 | 60fps,1.5px: 3.3/9.2 | 120fps,0.5px: 1.2/3.5 | 120fps,1.5px: 3.6/9.5
+  far baseline      30fps,0.5px: 2.2/6.3 | 30fps,1.5px: 6.4/16.3 | 60fps,0.5px: 1.9/5.2 | 60fps,1.5px: 5.7/15.2 | 120fps,0.5px: 1.9/5.6 | 120fps,1.5px: 5.3/16.3
+  far sideline      30fps,0.5px: 0.5/1.2 | 30fps,1.5px: 1.3/4.1 | 60fps,0.5px: 0.4/1.3 | 60fps,1.5px: 1.2/4.1 | 120fps,0.5px: 0.5/1.4 | 120fps,1.5px: 1.4/3.9
+  near sideline     30fps,0.5px: 0.3/0.7 | 30fps,1.5px: 0.6/1.9 | 60fps,0.5px: 0.2/0.6 | 60fps,1.5px: 0.6/1.8 | 120fps,0.5px: 0.2/0.7 | 120fps,1.5px: 0.6/1.9
+
+D baseline, 2.2 m back, 1.5 m high, ultra-wide
+  near baseline     30fps,0.5px: 7.7/16.2 | 30fps,1.5px: 7.5/16.2 | 60fps,0.5px: 0.8/1.6 | 60fps,1.5px: 1.0/3.1 | 120fps,0.5px: 0.3/0.9 | 120fps,1.5px: 0.8/2.2
+  far kitchen line  30fps,0.5px: 3.9/9.9 | 30fps,1.5px: 11.3/30.2 | 60fps,0.5px: 3.7/10.6 | 60fps,1.5px: 10.3/30.5 | 120fps,0.5px: 3.5/9.5 | 120fps,1.5px: 9.5/31.0
+  far baseline      30fps,0.5px: 6.7/20.3 | 30fps,1.5px: 21.3/60.5 | 60fps,0.5px: 7.3/19.8 | 60fps,1.5px: 21.0/59.8 | 120fps,0.5px: 7.1/20.1 | 120fps,1.5px: 20.1/65.4
+  far sideline      30fps,0.5px: 1.3/3.7 | 30fps,1.5px: 3.8/11.1 | 60fps,0.5px: 1.2/4.0 | 60fps,1.5px: 4.0/11.4 | 120fps,0.5px: 1.3/4.0 | 120fps,1.5px: 3.9/10.9
+  near sideline     30fps,0.5px: 1.6/2.9 | 30fps,1.5px: 1.8/4.8 | 60fps,0.5px: 0.4/1.4 | 60fps,1.5px: 1.1/3.5 | 120fps,0.5px: 0.4/1.2 | 120fps,1.5px: 1.2/4.3
+
+E side of court at net, 6 m out, 2.5 m high, ultra-wide
+  near baseline     30fps,0.5px: 1.6/4.5 | 30fps,1.5px: 4.1/13.7 | 60fps,0.5px: 1.3/4.3 | 60fps,1.5px: 4.3/12.6 | 120fps,0.5px: 1.6/4.3 | 120fps,1.5px: 4.1/13.4
+  far kitchen line  30fps,0.5px: 1.2/3.4 | 30fps,1.5px: 3.1/9.5 | 60fps,0.5px: 1.2/3.3 | 60fps,1.5px: 2.8/9.1 | 120fps,0.5px: 1.0/2.7 | 120fps,1.5px: 2.4/7.6
+  far baseline      30fps,0.5px: 1.8/4.7 | 30fps,1.5px: 4.2/12.5 | 60fps,0.5px: 1.5/4.1 | 60fps,1.5px: 4.1/11.6 | 120fps,0.5px: 1.5/4.0 | 120fps,1.5px: 4.0/11.2
+  far sideline      30fps,0.5px: 2.7/7.5 | 30fps,1.5px: 7.6/20.8 | 60fps,0.5px: 2.3/7.4 | 60fps,1.5px: 6.9/22.0 | 120fps,0.5px: 2.3/7.8 | 120fps,1.5px: 8.0/20.4
+  near sideline     30fps,0.5px: 2.5/7.9 | 30fps,1.5px: 7.6/21.8 | 60fps,0.5px: 2.8/7.3 | 60fps,1.5px: 7.0/19.1 | 120fps,0.5px: 2.5/7.4 | 120fps,1.5px: 7.6/21.4

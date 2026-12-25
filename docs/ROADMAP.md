@@ -28,16 +28,7 @@ Phases 0 and 1 can run side by side. Phase 1 has no dependence on any model, so 
 
 **Exit:** a feasibility report with a decision for each line: worth automating, review only, or not possible from one phone. If no line is worth automating, Phases 4 and 5 are reconsidered with JM before any more camera work.
 
-**Filming list for a first look**
-
-- 2 matches, one outdoors in sun and one indoors or at dusk, about 15 minutes each
-- Phone horizontal, 1080p at 60 fps, main lens, stabilisation off if possible
-- Part of each match from behind the baseline, part from beside the net post
-- Mounted as high as is practical, with the height noted
-- A minute of the empty court first, with all lines visible
-- Everyone filmed has agreed to it
-
-This is enough to compare options, not to validate a rule.
+**Filming list:** see [MODEL_EVALUATION.md](MODEL_EVALUATION.md) §8. The first look needs about 40 minutes of filming, including balls dropped at measured spots near each line. It is enough to compare options, not to validate a rule.
 
 ## Phase 1: Application foundation
 
