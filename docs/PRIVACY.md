@@ -1,0 +1,84 @@
+# Privacy
+
+Status: draft for review, 2026-12-25. This is the engineering specification. A plain-language policy for users will be written from it, and that text should get legal review before public launch.
+
+## 1. Principles
+
+1. Everything stays on the phone unless the user sends it somewhere.
+2. No account, advertising, analytics or tracking.
+3. Manual scoring never asks for the camera.
+4. Turning on Google Sheets sends match records. It never sends video.
+
+## 2. What is stored
+
+| Data | Where | Kept until |
+|---|---|---|
+| Names typed in | Phone | User deletes it |
+| Matches, scores, calls, corrections | Phone; the user's Google Sheet if they opt in | User deletes it |
+| Settings | Phone | User deletes it |
+| Live camera frames | Memory only | Processed, then dropped |
+| Replay clips (Phase 3) | Phone | Proposed: deleted after 7 days or when clips exceed 500 MB, unless the user saves one |
+| Ball and player positions around a call (Phase 3) | Phone | Deleted with the match |
+| Calibration (Phase 3) | Phone | User deletes it |
+| Google access token (Phase 2) | Memory only | Page closes or the token expires |
+
+The microphone is never requested, so clips have no sound. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
+
+## 3. What leaves the phone
+
+| Event | Sent to | Contains |
+|---|---|---|
+| Opening or updating the app, downloading a model | Hosting provider | Ordinary web request data such as IP address |
+| Google sync, only if turned on | Google | Names, scores, calls and corrections |
+| Export or share, only when tapped | Wherever the user chooses | The file they exported |
+
+Spoken calls use the phone's own voices. Some browsers offer voices that run on a remote server, so the app picks only voices the browser reports as local. If there is none, it shows the call on screen and says that sound is unavailable.
+
+## 4. How this is enforced
+
+- The content security policy on the match page blocks connections to any other site.
+- Google's script loads only on the sync page.
+- Fonts, scripts and models come from the app's own site.
+- An automated test plays a full match and fails on any request to another site.
+
+## 5. Browsers can delete stored data
+
+Safari deletes a website's stored data after seven days of Safari use without the user interacting with that site. WebKit says apps added to the home screen keep their own count and it does not expect their data to be deleted. Browsers may also clear data when a phone runs out of space.
+
+So the app:
+
+- asks the browser for persistent storage
+- suggests adding it to the home screen after the first finished match, and explains why
+- offers export from the first release
+- never describes local storage as a backup
+
+## 6. People in view
+
+A camera beside a court records opponents, neighbours and children.
+
+- Before the first camera session, the app asks the user to tell everyone in view and to frame only their own court.
+- A visible indicator shows when the camera is active and when a clip is saved.
+- Clips are never shared automatically.
+- Footage collected for model testing is separate from the app. It needs recorded consent from the people filmed, and a parent or guardian's consent for minors. It is stored privately, never in the repository.
+
+## 7. User controls
+
+- Delete a clip, a match or everything
+- Disconnect Google, which withdraws the permission and clears the queue. Sheets already created belong to the user and stay in their Drive
+- Turn off the camera at any time and keep scoring
+- Export everything as JSON
+
+## 8. Google requirements
+
+The app requests only `drive.file`, which Google classes as non-sensitive and which needs basic app verification. Public use needs a published privacy policy and compliance with Google's user data policy.
+
+## 9. Open questions
+
+- Whether 7 days and 500 MB are the right clip limits
+- Which countries the app will launch in, as this affects the policy text
+- Whether children are an intended audience, which can bring extra legal duties
+
+## Sources
+
+- [WebKit on the seven-day limit](https://webkit.org/?p=10218), [WebKit storage policy](https://webkit.org/?p=14403), [MDN on eviction](https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+- [Google Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
