@@ -61,7 +61,7 @@ Automated accessibility checks (axe, WCAG 2.2 AA rules) pass on every screen in 
 
 ## Next steps
 
-1. Put the app on Cloudflare Pages, which JM chose on 2026-12-25, so phones can install it. Build command `pnpm build`, output folder `apps/web/dist`.
+1. Put the app on Cloudflare, which JM chose on 2026-12-25, so phones can install it. `wrangler.jsonc` holds the settings. A dry run of the deployment works; the first real one needs this change on `main`.
 2. Run the real-device checks in [TEST_PLAN.md](../TEST_PLAN.md) §7 on one iPhone and one Android phone.
 3. Score ten real matches and record every error.
 4. Then start Phase 2, beginning with the Google sign-in trial in the installed iPhone app.
