@@ -10,8 +10,8 @@ export async function rally(page: Page, team: "a" | "b") {
   await expect(won(page, team)).toBeEnabled();
 }
 
-export async function startMatch(page: Page) {
-  await page.goto("/");
+export async function startMatch(page: Page, url = "/") {
+  await page.goto(url);
   await page.getByRole("link", { name: "New match" }).click();
   await page.getByRole("button", { name: "Start match" }).click();
   await expect(page.getByTestId("call")).toHaveText("0–0–2");

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { expectLive, rally, startMatch, won } from "./helpers";
+import { serveBuild } from "./server";
 
 test("a reload or a new start returns to the exact score", async ({ page }) => {
   await startMatch(page);
@@ -15,14 +16,19 @@ test("a reload or a new start returns to the exact score", async ({ page }) => {
   await expectLive(page, "1–0–2", "Player 1 serves from the left");
 });
 
-test("opens and scores with no internet after the first visit", async ({ page, context }) => {
-  await page.goto("/");
+test("opens and scores with no internet after the first visit", async ({ page }) => {
+  // Stops a real server, because reloading under Playwright's offline switch ends in an
+  // internal WebKit error instead of a page.
+  const site = await serveBuild();
+  await page.goto(site.url);
   await page.evaluate(() => navigator.serviceWorker.ready);
   // The first page is not controlled by the worker until it is loaded again.
   await page.reload();
-  await context.setOffline(true);
+  await site.stop();
+  await expect(fetch(site.url)).rejects.toThrow();
+
   await page.reload();
-  await startMatch(page);
+  await startMatch(page, site.url);
   await rally(page, "a");
   await page.reload();
   await expect(page.getByTestId("call")).toHaveText("1–0–2");
