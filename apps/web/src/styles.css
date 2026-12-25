@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d1b2a;
+  --color-court: #17497d;
+  --color-ball: #dcf247;
+  --color-paper: #f5f7f0;
+  --color-line: #6b7785;
+  --color-alarm: #a11212;
+  --font-score: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Keeps a focused field clear of the fixed "Start match" bar. */
+    scroll-padding-bottom: 7rem;
+  }
+  body {
+    @apply bg-paper text-ink;
+    overscroll-behavior: none;
+  }
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+  button:not([aria-disabled="true"]),
+  label,
+  summary {
+    cursor: pointer;
+  }
+  /* Two rings, so that focus shows on light, dark and yellow surfaces. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
+  }
+  .on-dark :focus-visible {
+    outline-color: white;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+  h1:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  dialog::backdrop {
+    background: rgb(13 27 42 / 0.7);
+  }
+}
+
+@utility safe-area {
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+
+@utility score-digits {
+  font-family: var(--font-score);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.82;
+  font-size: min(38vw, 24dvh);
+  @media (orientation: landscape) {
+    /* A digit is about 0.7 of the font size, so this is about 29% of the height (R34). */
+    font-size: 42dvh;
+  }
+}

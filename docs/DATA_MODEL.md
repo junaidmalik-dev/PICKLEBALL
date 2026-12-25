@@ -30,7 +30,7 @@ export interface MatchFormat {
   bestOf: 1 | 3 | 5;
 }
 
-/** Kept with the match, not on the player's saved profile. */
+/** Added in Phase 4. Kept with the match, not on the player's saved profile. */
 export interface PlayerRules {
   bouncesAllowed: 1 | 2;            // 2 for wheelchair and eligible adaptive players
   wheelchair: boolean;              // changes serve and kitchen rules too
@@ -39,9 +39,9 @@ export interface PlayerRules {
 export interface MatchConfig {
   format: MatchFormat;
   teams: Record<TeamId, { name: string; playerIds: Id[] }>;
-  playerRules: Record<Id, PlayerRules>;
-  mode: "manual" | "assisted" | "automatic";
-  cameraCallsAgreed: boolean;       // everyone accepted camera calls as a house rule
+  playerRules: Record<Id, PlayerRules>;          // Phase 4
+  mode: "manual" | "assisted" | "automatic";     // Phase 1 accepts only "manual"
+  cameraCallsAgreed: boolean;       // Phase 4: everyone accepted camera calls as a house rule
   rulebook: string;                 // "usap-2027"
 }
 ```
@@ -95,7 +95,7 @@ export type Outcome = "IN" | "OUT" | "FAULT" | "NO_CALL" | "REVIEW_REQUIRED" | "
 export interface ScoreState {
   gameNumber: number;
   points: Record<TeamId, number>;
-  gamesWon: Record<TeamId, number>;
+  gamesWon: Record<TeamId, number>; // games finished before this one
   servingTeam: TeamId;
   serverId: Id;
   serverNumber: 1 | 2 | null;       // null in singles and in rally scoring
@@ -131,13 +131,15 @@ export type MatchEvent =
   | Envelope<"event_voided", { targetId: Id }>
   | Envelope<"timeout_started", { team: TeamId | null; kind: "standard" | "medical" | "other" }>
   | Envelope<"timeout_ended", Record<string, never>>
-  | Envelope<"ends_set", { nearTeam: TeamId }>
-  | Envelope<"match_closed", { reason: "completed" | "abandoned" | "retired"; winner: TeamId | null }>;
+  | Envelope<"ends_set", { nearTeam: TeamId | null; changed: boolean }>
+  | Envelope<"match_closed", { reason: "abandoned" | "retired"; winner: TeamId | null }>;
 ```
 
 `REPLAY` is an addition to the five outcomes in the brief. The rulebook has a result with no point and no change of server, and `NO_CALL` cannot express it because it means play carries on. Almost every replay is decided by a person, so no camera rule is planned to produce it at first.
 
-Game over, match over and "change ends" are not events. The reducer derives them.
+Game over, match over and "change ends" are not events. The reducer derives them. So `match_closed` is only for a match that stops early, and `ends_set` records the players' answer to the prompt: `changed` is false when they chose not to swap.
+
+Phase 1 leaves out `call_made` and `call_resolved`, because nothing produces them yet. The code rejects unknown event types. Adding them in Phase 4 is a schema change, and needs a new `schemaVersion` and export version.
 
 ### Reducer rules
 
@@ -169,6 +171,7 @@ A rally result is provisional until the next score call starts. Until then playe
 ### Duplicates
 
 - `rallyId` is `g{game}-r{n}`, where *n* counts every rally ended so far, including voided ones, so an ID is never reused.
+- Other events may repeat, so their key ends in a count, such as `event_voided:2`.
 - A `rally_ended` event uses the key `rally_ended:{rallyId}`. A person and a rule reporting the same rally produce the same key, and the database accepts only the first.
 - A result for any rally other than the current one is rejected as stale.
 - These rules cannot catch a fast double tap, because the second tap truthfully refers to the next rally. The buttons therefore ignore taps briefly after each result, and undo is always on screen.
@@ -299,6 +302,6 @@ Statistics cover only what manual scoring can know: who served and which team wo
 
 ## 8. Export
 
-- **JSON:** config, players and the full event list for one match or all of them, with a format version. Import checks every event, rejects unknown versions, and skips events already present.
-- **CSV:** one file per Sheets tab with the same columns.
+- **JSON:** config, players and the full event list for one match or all of them, with a format version. Import checks every event, rejects unknown versions, and skips events already present. If a match differs from the copy on the phone, the phone's copy is kept and the user is told.
+- **CSV:** one file per Sheets tab with the same columns, except Calls and Settings, which have nothing to hold in Phase 1.
 - Text starting with `=`, `+`, `-` or `@` is escaped in both CSV and Sheets, so a player's name cannot run as a formula.

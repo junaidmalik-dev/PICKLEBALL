@@ -33,6 +33,8 @@ Phases 0 and 1 can run side by side. Phase 1 has no dependence on any model, so 
 
 ## Phase 1: Application foundation
 
+**Status, 2026-12-25:** all five slices are built and pass their automated tests. The real-phone and real-match conditions are still open. See the [report](reports/phase-1.md).
+
 Built in slices, each usable:
 
 1. Repository, checks in GitHub Actions, scoring reducer with the examples in [TEST_PLAN.md](TEST_PLAN.md) §2

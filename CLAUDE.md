@@ -35,7 +35,13 @@ Free, offline-first web app that scores pickleball matches and, where validated,
 
 ## Commands
 
-To be filled in when the repository is set up in Phase 1. Do not list a command here until it works.
+Node 22 and pnpm 10. Run from the repository root.
+
+- `pnpm install`
+- `pnpm dev`: development server. No service worker and no content security policy there; use build and preview for those.
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (unit, property and storage tests)
+- `pnpm build`, then `pnpm preview`: the real app on port 4173
+- `pnpm test:e2e --project "chromium-*"`: browser tests. `webkit-*` needs `playwright install webkit` and also runs in GitHub Actions. An app already running on port 4173 is reused, so stop an old one first.
 
 ## End of a phase
 

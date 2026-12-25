@@ -4,7 +4,7 @@ How each pickleball rule maps to what a phone on a tripod could observe, and who
 
 - **Source:** 2027 USA Pickleball Official Rulebook ([PDF](https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf)) and its [change document](https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf), both linked from the [official rules page](https://usapickleball.org/rules/), which says the 2027 version was published on 12/22/2026. Read on 2026-12-25.
 - **In force:** [The Dink reports](https://www.thedinkpickleball.com/usa-pickleball-2027-rulebook/) a start date of January 1, 2027. The rulebook itself does not print one. Until then the 2026 edition applies.
-- **Status:** nothing is built. No detection accuracy has been measured. Every stage and threshold below is a plan.
+- **Status:** 14 scoring, position and time-out rows work in manual scoring, two of them partly. No camera rule is built and no detection accuracy has been measured. Every stage and threshold below is a plan.
 - **Wording:** paraphrased. The rulebook forbids copying without written consent, so cite numbers and do not paste its text into the repository. The rulebook wins wherever a paraphrase differs.
 
 ## Summary
@@ -93,7 +93,7 @@ A model's own confidence score is never enough. These are proposed gates, to be 
 
 ## Overview
 
-Every row is **not implemented** today.
+Implemented in manual scoring: SCO-SIDEOUT-POINT, SCO-RALLY-POINT, SCO-WIN, SCO-MATCH, SCO-END-CHANGE, SCO-CALL, SCO-PENALTY, SEQ-SINGLES, SEQ-DOUBLES-SERVER, SEQ-DOUBLES-POS, SEQ-RALLY-DOUBLES, SEQ-STARTING-SERVER, ADM-TIMEOUT, ADM-MEDICAL. The two ADM rows are partial. Every other row is **not implemented** today.
 
 
 **Scoring**
@@ -242,8 +242,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | Singles, doubles, mini-singles |
 | Confidence required | C0 |
-| Test cases (none written yet) | Server wins: +1. Receiver wins: no score change, serve moves on. Same rally event delivered twice: one change only. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Server wins: +1. Receiver wins: no score change, serve moves on. Same rally event delivered twice: one change only. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Only as good as the confirmed rally winner. |
 | Human review | A person can correct any result; the correction is a new event. |
 
@@ -259,8 +259,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | Singles, doubles |
 | Confidence required | C0 |
-| Test cases (none written yet) | Receiver wins: +1 and side out. Either side can score the winning point. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Receiver wins: +1 and side out. Either side can score the winning point. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Section 14 sets no "freeze" on the winning point, so do not add one. |
 | Human review | As above. |
 
@@ -276,8 +276,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | All |
 | Confidence required | C0 |
-| Test cases (none written yet) | 11-9 ends; 11-10 continues; 12-10 ends; win-by-one setting ends at 11-10. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | 11-9 ends; 11-10 continues; 12-10 ends; win-by-one setting ends at 11-10. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Recreational players use other targets, so target and margin must be settings. |
 | Human review | None beyond score correction. |
 
@@ -293,8 +293,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | All |
 | Confidence required | C0 |
-| Test cases (none written yet) | 2-0 in best of 3 ends the match. Game 2 starts with the other team serving. After a match-winning point, further rally events are rejected. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | 2-0 in best of 3 ends the match. Game 2 starts with the other team serving. After a match-winning point, further rally events are rejected. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Court ends must flip in the camera mapping too, or every later call is assigned to the wrong team. |
 | Human review | Prompt players to confirm ends at each game start. |
 
@@ -310,8 +310,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer prompts |
 | Match formats | All (tournament; optional otherwise) |
 | Confidence required | C0 |
-| Test cases (none written yet) | Leader reaches 6 in a game to 11: one prompt only. Server unchanged. Missed change applied at 8: score unchanged. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Leader reaches 6 in a game to 11: one prompt only. Server unchanged. Missed change applied at 8: score unchanged. |
+| Implementation status | Implemented in manual scoring, Phase 1. The app prompts; players answer "Changed" or "Not changing". No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Whether the players really swapped ends needs a tap or a player-position check. |
 | Human review | Player confirms the swap. |
 
@@ -327,8 +327,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer drives text-to-speech |
 | Match formats | All |
 | Confidence required | C0 |
-| Test cases (none written yet) | Doubles start announces "zero, zero, two". Rally-scoring doubles announces two numbers. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Doubles start announces "zero, zero, two". Rally-scoring doubles announces two numbers. |
+| Implementation status | Implemented in manual scoring, Phase 1. Speech has not been tried on a real phone. No camera is involved, so there is no stage flag. Tests: `packages/audio/test/audio.test.ts` and `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | A late or slow voice could itself cause an early-serve fault, so measure speech latency on real phones. If the app calls the score, turn off SRV-EARLY for calls the players did not hear. |
 | Human review | Players may call the score themselves and mute the app. |
 
@@ -361,8 +361,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | Manual score adjustment event |
 | Match formats | All (tournament) |
 | Confidence required | C0 for the arithmetic |
-| Test cases (none written yet) | Offender on 5: becomes 4. Offender on 0: opponent +1. End change already made is not undone. Opponent on 10-0 to 11 gains the point: game over. Serving side recalculated from the new score. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: manual only |
+| Test cases | Offender on 5: becomes 4. Offender on 0: opponent +1. End change already made is not undone. Opponent on 10-0 to 11 gains the point: game over. Serving side recalculated from the new score. |
+| Implementation status | Implemented in manual scoring, Phase 1. A person enters it. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: manual only |
 | Known limitations | Conduct cannot be judged by camera. |
 | Human review | Always a person. |
 
@@ -381,8 +381,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | Singles |
 | Confidence required | C0 |
-| Test cases (none written yet) | Server on 0, 1, 2: right, left, right. Side out: side comes from the new server's own score. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Server on 0, 1, 2: right, left, right. Side out: side comes from the new server's own score. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | None for the logic. |
 | Human review | None. |
 
@@ -398,8 +398,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | Doubles (side-out) |
 | Confidence required | C0 |
-| Test cases (none written yet) | Start 0-0-2, serving team loses: side out. Later, first server loses: second server. Second server loses: side out. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Start 0-0-2, serving team loses: side out. Later, first server loses: second server. Second server loses: side out. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | None for the logic. |
 | Human review | None. |
 
@@ -415,8 +415,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer shows who should stand where |
 | Match formats | Doubles |
 | Confidence required | C0 |
-| Test cases (none written yet) | Team score 3: starting server on the left. Positions are never flagged once the return is hit. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Team score 3: starting server on the left. Positions are never flagged once the return is hit. |
+| Implementation status | Implemented in manual scoring, Phase 1. Display only. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Checking that real players match needs player identity, which breaks when partners look alike or cross. |
 | Human review | Display only at first; players fix themselves. |
 
@@ -432,8 +432,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | State reducer |
 | Match formats | Doubles (rally scoring) |
 | Confidence required | C0 |
-| Test cases (none written yet) | Serving team loses one rally: side out at once. There is no second server and no third number. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Serving team loses one rally: side out at once. There is no second server and no third number. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | The first server for each game is still the designated starting server. |
 | Human review | None. |
 
@@ -500,8 +500,8 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Detection method | Prompt between games |
 | Match formats | Doubles (tournament) |
 | Confidence required | C0 |
-| Test cases (none written yet) | Change entered before the first call: accepted. After it: rejected. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Change entered before the first call: accepted. After it: rejected. |
+| Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | None. |
 | Human review | Players enter it. |
 
@@ -1373,8 +1373,8 @@ See "How a line call is decided" above.
 | Detection method | Counter and timer |
 | Match formats | All (tournament; optional otherwise) |
 | Confidence required | C0 |
-| Test cases (none written yet) | Third request in a game to 11: refused. Request during a live rally: fault on requester, after confirmation. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: auto |
+| Test cases | Third request in a game to 11: refused. Request during a live rally: fault on requester, after confirmation. |
+| Implementation status | Implemented in manual scoring, Phase 1. Partly: counting and the timer work. A time-out called during a rally is not offered, so no fault is applied. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/state-machine.test.ts`. Highest stage planned: auto |
 | Known limitations | A mis-tap during a rally must not cause a fault. |
 | Human review | Confirm before applying the fault. |
 
@@ -1390,8 +1390,8 @@ See "How a line call is decided" above.
 | Detection method | Timer |
 | Match formats | All (tournament) |
 | Confidence required | Human only |
-| Test cases (none written yet) | 15-minute timer starts on arrival of medical help. Second request by same player: refused, with an override. |
-| Implementation status | Not implemented (stage: off). Highest stage planned: manual only |
+| Test cases | 15-minute timer starts on arrival of medical help. Second request by same player: refused, with an override. |
+| Implementation status | Implemented in manual scoring, Phase 1. Partly: a timer only. The one-per-player limit is not checked, and the clock starts when the button is tapped. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/state-machine.test.ts`. Highest stage planned: manual only |
 | Known limitations | The app gives no medical judgement. |
 | Human review | Always a person. |
 

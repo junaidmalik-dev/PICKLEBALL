@@ -67,7 +67,7 @@ The brief asks for twelve independent packages. All twelve boundaries stay, but 
 | `scoring-engine` | Pure reducer: rally result + score state → score state | types | 1 |
 | `match-state` | Event log folding, commands, undo, duplicate rejection, call policy | types, scoring-engine | 1 |
 | `storage` | Dexie database, migrations, export, import, deletion | types | 1 |
-| `audio` | Speech queue, phrasing, mute, visual fallback | types | 1 |
+| `audio` | Voice choice, speech timing, mute, number wording | nothing | 1 |
 | `apps/web` | Application interface | all | 1 |
 | `google` | Sign-in, workbook creation, sync queue | types, storage | 2 |
 | `camera-engine` | Capture, settings, frame timing, metrics, movement detection | types | 3 |
@@ -76,7 +76,7 @@ The brief asks for twelve independent packages. All twelve boundaries stay, but 
 | `rule-engine` | Observations + context → call, with reasons | types | 4 |
 | `ai-reasoning` | Optional review commentary; never required | types | Only if Phase 5 evaluation justifies it |
 
-Rules enforced by lint: no import cycles; `types`, `scoring-engine`, `match-state` and `rule-engine` import no browser API, React or model runtime. That keeps them testable in Node and portable to a native shell.
+Rules enforced by lint and by each package's own dependency list and TypeScript settings: `types`, `scoring-engine`, `match-state` and `rule-engine` import no browser API, React or model runtime. That keeps them testable in Node and portable to a native shell.
 
 In Phase 1, scoring rules (serving order, side-outs, win conditions, end changes) live in `scoring-engine`. `rule-engine` is for judging observations, which do not exist until the camera work.
 
@@ -206,7 +206,7 @@ Any static host works for Phase 1. Two constraints appear later:
 | File size | Cloudflare Pages limits each file to 25 MiB. The WebGPU runtime files in onnxruntime-web 1.31.1 are 27.4 and 28.2 MiB; the plain WebAssembly file is 14.2 MiB and the JSPI one 17.1 MiB | Decide in Phase 0, together with the runtime version: 1.31.1 is not settled, because of open iOS 26 bug reports ([DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md) §4). Options are another version, a smaller custom build, a different host, or the JSPI build if target browsers support it |
 | Security headers | Multi-threaded WebAssembly needs cross-origin isolation (`COOP: same-origin` with `COEP`). Google's sign-in pop-up can break under that setting, because it needs to talk to the page that opened it | Put Google sync on its own page with different headers, and move between the two with a full page load |
 
-Recommendation: **Cloudflare Pages**, because it lets us set headers and GitHub Pages does not document a way to. GitHub Pages also has a 100 GB per month soft bandwidth limit. Nothing in the code depends on the host, and Phase 1 needs neither header.
+Decision (JM, 2026-12-25): **Cloudflare**. The dashboard set the project up as a Worker with static files, which `wrangler.jsonc` configures and which Cloudflare rebuilds when `main` changes. The table above gives limits for Cloudflare Pages; check the Workers limits before Phase 3. Cloudflare was recommended because it lets us set headers and GitHub Pages does not document a way to. GitHub Pages also has a 100 GB per month soft bandwidth limit. Nothing in the code depends on the host, and Phase 1 needs neither header.
 
 ## 9. Offline and updates
 

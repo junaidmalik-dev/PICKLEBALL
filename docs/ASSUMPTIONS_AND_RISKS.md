@@ -20,7 +20,7 @@ Status: draft for review, 2026-12-25.
 | Players will tap once per rally | Manual mode loses its value; try volume-button or voice input |
 | One phone, one court, one match at a time | Data model holds; the interface would need work |
 | Users accept adding the app to the home screen | More risk of lost history on iPhone; export matters more |
-| English first | Text and speech are kept in one place so languages can be added |
+| English first | Shared wording is in `apps/web/src/lib/text.ts`, but labels are still in the screens. Another language needs those moved first |
 | Consent can be obtained for test footage | Phase 0 cannot finish |
 | The 2027 rulebook stays in force through 2027 | Rules are versioned; each match records its rulebook |
 
@@ -45,12 +45,12 @@ The largest real cost is people's time spent filming and labelling matches.
 
 ## 4. Dependencies
 
-Latest versions on npm on 2026-12-25, with the licences declared there. Versions are pinned when Phase 1 starts.
+Versions pinned in Phase 1, with the licences declared on npm. Two are deliberately not the latest: TypeScript is 6.0.3 because typescript-eslint 8.77.0 does not support 7, and Playwright is 1.63.0 and pnpm 10.28.0 to match the development machine.
 
 | Package | Version | Licence | Phase |
 |---|---|---|---|
 | react | 19.3.1 | MIT | 1 |
-| typescript | 7.1.2 | Apache-2.0 | 1 |
+| typescript | 6.0.3 | Apache-2.0 | 1 |
 | vite | 8.4.6 | MIT | 1 |
 | tailwindcss | 4.3.5 | MIT | 1 |
 | zustand | 5.1.1 | MIT | 1 |
@@ -59,12 +59,16 @@ Latest versions on npm on 2026-12-25, with the licences declared there. Versions
 | vite-plugin-pwa (service worker) | 2.0.0 | MIT | 1 |
 | vitest | 5.1.2 | MIT | 1 |
 | fast-check | 5.0.1 | MIT | 1 |
-| @playwright/test | 1.66.1 | Apache-2.0 | 1 |
-| pnpm | 12.30.1 | MIT | 1 |
+| @playwright/test | 1.63.0 | Apache-2.0 | 1 |
+| pnpm | 10.28.0 | MIT | 1 |
+| eslint, typescript-eslint, eslint-plugin-react-hooks | 10.17.0, 8.77.0, 7.1.1 | MIT | 1 |
+| @axe-core/playwright | 4.14.1 | MPL-2.0 | 1, tests only |
+| fake-indexeddb | 6.2.9 | Apache-2.0 | 1, tests only |
+| @fontsource/barlow-condensed | 6.0.0 | OFL-1.1 | 1 |
 | onnxruntime-web | Open; 1.31.1 is the latest | MIT | 3 |
 | @mediapipe/tasks-vision | 1.5.0 | Apache-2.0 | 5 |
 
-zod, vite-plugin-pwa and fast-check are additions to the brief. Whether these versions all work together has not been tested. Model licences are in [MODEL_EVALUATION.md](MODEL_EVALUATION.md).
+zod, vite-plugin-pwa and fast-check are additions to the brief. The Phase 1 versions work together: the build and tests pass. Model licences are in [MODEL_EVALUATION.md](MODEL_EVALUATION.md).
 
 External services: a static host, Google (optional), GitHub.
 
