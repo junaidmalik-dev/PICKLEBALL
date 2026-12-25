@@ -206,7 +206,7 @@ Any static host works for Phase 1. Two constraints appear later:
 | File size | Cloudflare Pages limits each file to 25 MiB. The WebGPU runtime files in onnxruntime-web 1.31.1 are 27.4 and 28.2 MiB; the plain WebAssembly file is 14.2 MiB and the JSPI one 17.1 MiB | Decide in Phase 0, together with the runtime version: 1.31.1 is not settled, because of open iOS 26 bug reports ([DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md) §4). Options are another version, a smaller custom build, a different host, or the JSPI build if target browsers support it |
 | Security headers | Multi-threaded WebAssembly needs cross-origin isolation (`COOP: same-origin` with `COEP`). Google's sign-in pop-up can break under that setting, because it needs to talk to the page that opened it | Put Google sync on its own page with different headers, and move between the two with a full page load |
 
-Recommendation: **Cloudflare Pages**, because it lets us set headers and GitHub Pages does not document a way to. GitHub Pages also has a 100 GB per month soft bandwidth limit. Nothing in the code depends on the host, and Phase 1 needs neither header.
+Decision (JM, 2026-12-25): **Cloudflare Pages**, because it lets us set headers and GitHub Pages does not document a way to. GitHub Pages also has a 100 GB per month soft bandwidth limit. Nothing in the code depends on the host, and Phase 1 needs neither header.
 
 ## 9. Offline and updates
 

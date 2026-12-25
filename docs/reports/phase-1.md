@@ -23,7 +23,7 @@ Run on 2026-12-25, on a cloud Linux machine.
 | Lint | `pnpm lint` | Pass |
 | Unit, property, storage | `pnpm test` | 85 passed, 0 failed |
 | Browser, Chromium, portrait and landscape | `pnpm test:e2e --project "chromium-*"` | 37 passed, 0 failed, 1 skipped |
-| Browser, WebKit, portrait and landscape | GitHub Actions | Not run yet |
+| Browser, WebKit, portrait and landscape | GitHub Actions | 37 passed, 0 failed, 1 skipped |
 
 The skipped test checks digit size in landscape, so it does not apply in portrait.
 
@@ -33,9 +33,9 @@ The property tests play 3,000 random rally sequences against the reducer and 300
 |---|---|---|
 | Tap to updated score | Under 100 ms | Median 12 ms, longest 19 ms over 20 taps, in desktop Chromium slowed 4 times. Not a phone |
 | First load | Under 1 MB | About 170 KB for the page. The offline copy then stores 538 KB, uncompressed |
-| Offline start | Works | Passes in Chromium |
+| Offline start | Works | Passes in Chromium and WebKit, with the server stopped |
 
-Automated accessibility checks (axe, WCAG 2.2 AA rules) pass on every screen in Chromium. They find only part of what can go wrong.
+Automated accessibility checks (axe, WCAG 2.2 AA rules) pass on every screen in Chromium and WebKit. They find only part of what can go wrong.
 
 ## Not tested
 
@@ -61,7 +61,7 @@ Automated accessibility checks (axe, WCAG 2.2 AA rules) pass on every screen in 
 
 ## Next steps
 
-1. Put the app on a static host with HTTPS, so phones can install it.
+1. Put the app on Cloudflare Pages, which JM chose on 2026-12-25, so phones can install it. Build command `pnpm build`, output folder `apps/web/dist`.
 2. Run the real-device checks in [TEST_PLAN.md](../TEST_PLAN.md) §7 on one iPhone and one Android phone.
 3. Score ten real matches and record every error.
 4. Then start Phase 2, beginning with the Google sign-in trial in the installed iPhone app.
