@@ -156,6 +156,10 @@ Phase 3 adds an "in play" sub-state between serve and rally end for camera use. 
 | Rule engine | One outcome with reasons | Plain TypeScript |
 | Call policy | Announce, suggest, or log only | Plain TypeScript |
 
+**When analysis runs.** The first design to try records the rally into a short frame buffer and analyses only the seconds around likely bounces, just after the rally ends. Tracking every frame live is tried only if real phones prove fast enough: one candidate tracker managed about 7 frames per second on WebAssembly on a cloud machine, and WebGPU speed on phones is untested ([MODEL_EVALUATION.md](MODEL_EVALUATION.md) §2). A person still taps the rally result, so a slow or missing analysis never holds up play, and a late call arrives while the result is still provisional ([DATA_MODEL.md](DATA_MODEL.md) §4). The consequence is that calls come after the rally, not during it. `run` in §7 works the same way in either design.
+
+**Frame access.** Safari and Chrome need separate code to get camera frames into a worker. Both paths stay inside `camera-engine`.
+
 **Airborne balls.** A homography maps only points on the ground. Projecting a ball in flight gives a wrong court position, so the contract has no field for the court position of an airborne ball. Only a bounce estimate has one.
 
 **Line decision.** Let *d* be the signed distance from the estimated contact point to the outer edge of the line, and σ the combined uncertainty from calibration, tracking, bounce timing and blur, measured on validation footage.
@@ -199,7 +203,7 @@ Any static host works for Phase 1. Two constraints appear later:
 
 | Constraint | Detail | Handling |
 |---|---|---|
-| File size | Cloudflare Pages limits each file to 25 MiB. The WebGPU runtime files in onnxruntime-web 1.31.1 are 27.4 and 28.2 MiB; the plain WebAssembly file is 14.2 MiB and the JSPI one 17.1 MiB | Decide in Phase 0: a smaller custom build, a different host, or the JSPI build if target browsers support it |
+| File size | Cloudflare Pages limits each file to 25 MiB. The WebGPU runtime files in onnxruntime-web 1.31.1 are 27.4 and 28.2 MiB; the plain WebAssembly file is 14.2 MiB and the JSPI one 17.1 MiB | Decide in Phase 0, together with the runtime version: 1.31.1 is not settled, because of open iOS 26 bug reports ([DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md) §4). Options are another version, a smaller custom build, a different host, or the JSPI build if target browsers support it |
 | Security headers | Multi-threaded WebAssembly needs cross-origin isolation (`COOP: same-origin` with `COEP`). Google's sign-in pop-up can break under that setting, because it needs to talk to the page that opened it | Put Google sync on its own page with different headers, and move between the two with a full page load |
 
 Recommendation: **Cloudflare Pages**, because it lets us set headers and GitHub Pages does not document a way to. GitHub Pages also has a 100 GB per month soft bandwidth limit. Nothing in the code depends on the host, and Phase 1 needs neither header.

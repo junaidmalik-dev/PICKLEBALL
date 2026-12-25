@@ -18,13 +18,14 @@ Phases 0 and 1 can run side by side. Phase 1 has no dependence on any model, so 
 
 ## Phase 0: Technical feasibility
 
-**Needs from JM:** phone footage of real matches (see the filming list below).
+**Needs from JM:** phone footage of real matches (see the filming list at the end of this section).
 
 - Test ball detection and tracking candidates on that footage.
 - Compare mount positions and heights, starting with behind the baseline against beside the net.
 - Measure what target phones deliver in the browser: resolution, frame rate, model speed over 30 minutes.
 - Confirm licences.
-- Settle the 25 MiB model runtime question in [ARCHITECTURE.md](ARCHITECTURE.md) §8.
+- Try analysis just after the rally before live tracking.
+- Choose a model runtime version that is stable on iOS 26, and settle its 25 MiB file question in [ARCHITECTURE.md](ARCHITECTURE.md) §8.
 
 **Exit:** a feasibility report with a decision for each line: worth automating, review only, or not possible from one phone. If no line is worth automating, Phases 4 and 5 are reconsidered with JM before any more camera work.
 

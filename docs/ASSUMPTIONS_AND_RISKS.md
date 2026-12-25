@@ -61,7 +61,7 @@ Latest versions on npm on 2026-12-25, with the licences declared there. Versions
 | fast-check | 5.0.1 | MIT | 1 |
 | @playwright/test | 1.66.1 | Apache-2.0 | 1 |
 | pnpm | 12.30.1 | MIT | 1 |
-| onnxruntime-web | 1.31.1 | MIT | 3 |
+| onnxruntime-web | Open; 1.31.1 is the latest | MIT | 3 |
 | @mediapipe/tasks-vision | 1.5.0 | Apache-2.0 | 5 |
 
 zod, vite-plugin-pwa and fast-check are additions to the brief. Whether these versions all work together has not been tested. Model licences are in [MODEL_EVALUATION.md](MODEL_EVALUATION.md).
@@ -76,6 +76,7 @@ External services: a static host, Google (optional), GitHub.
 | 2 | Ball too small or blurred to track reliably | High | Few or no automatic calls | Decide on real footage before building |
 | 3 | Bounce falls between frames | High | More uncertainty | Estimate from the path on both sides; review when frames are missing |
 | 4 | Phone browsers do not deliver a steady 60 fps, or slow down with heat | Medium | Fewer supported phones | 30-minute device tests; native fallback has a written trigger |
+| 4a | The model runtime crashes or uses runaway memory on iOS 26 Safari, as open bug reports describe | Medium | No camera calls on affected iPhones | First iPhone test in Phase 0; compare 1.20 with the current version; restart the worker between rallies |
 | 5 | A tripod cannot stand far enough back on shared courts | High | Ultra-wide lens, smaller ball | Test fence mounts; include placement in the device check |
 | 6 | WebGPU runtime files exceed the host's file limit | Certain on Cloudflare Pages with standard files | Slower model or another host | Decide in Phase 0 |
 | 7 | iPhone deletes match history | Medium in the browser, low when installed | Lost history | Install prompt, export, persistent storage |
