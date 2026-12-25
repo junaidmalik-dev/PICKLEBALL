@@ -14,7 +14,7 @@ flowchart LR
   end
   OBS --> RULES[Rule engine]
   CAL[Calibration] --> RULES
-  RULES --> CALL[Call: IN / OUT / FAULT / NO_CALL / REVIEW_REQUIRED]
+  RULES --> CALL[Call: IN / OUT / FAULT / NO_CALL / REVIEW_REQUIRED / REPLAY]
   CALL --> POLICY{Mode and rule stage}
   POLICY -->|assist or review| PERSON[Person decides]
   POLICY -->|validated auto| LOG
@@ -153,7 +153,7 @@ Phase 3 adds an "in play" sub-state between serve and rally end for camera use. 
 | Ball detection and tracking | Image position, size, raw score, visible or not | Worker, WebGPU, else WebAssembly |
 | Court geometry | Homography and its measured error | Main thread, at calibration |
 | Bounce detection | Bounce time interval and contact point estimate with covariance | Worker |
-| Rule engine | One of five outcomes with reasons | Plain TypeScript |
+| Rule engine | One outcome with reasons | Plain TypeScript |
 | Call policy | Announce, suggest, or log only | Plain TypeScript |
 
 **Airborne balls.** A homography maps only points on the ground. Projecting a ball in flight gives a wrong court position, so the contract has no field for the court position of an airborne ball. Only a bounce estimate has one.
@@ -165,6 +165,8 @@ Phase 3 adds an "in play" sub-state between serve and rally end for camera use. 
 - Anything between: REVIEW_REQUIRED.
 - Missing frames around the bounce, stale calibration, camera movement or low frame rate: REVIEW_REQUIRED, whatever the probability.
 - No relevant event: NO_CALL.
+
+A review that settles nothing means the ball was in, because the rulebook gives doubt to the opponent (8.E, 8.F).
 
 The kitchen line is treated differently on a serve; [RULES_MATRIX.md](RULES_MATRIX.md) holds that logic.
 

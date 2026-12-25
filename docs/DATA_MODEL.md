@@ -30,10 +30,18 @@ export interface MatchFormat {
   bestOf: 1 | 3 | 5;
 }
 
+/** Kept with the match, not on the player's saved profile. */
+export interface PlayerRules {
+  bouncesAllowed: 1 | 2;            // 2 for wheelchair and eligible adaptive players
+  wheelchair: boolean;              // changes serve and kitchen rules too
+}
+
 export interface MatchConfig {
   format: MatchFormat;
   teams: Record<TeamId, { name: string; playerIds: Id[] }>;
+  playerRules: Record<Id, PlayerRules>;
   mode: "manual" | "assisted" | "automatic";
+  cameraCallsAgreed: boolean;       // everyone accepted camera calls as a house rule
   rulebook: string;                 // "usap-2027"
 }
 ```
@@ -82,7 +90,7 @@ Raw model scores appear only in observations, under the name `rawScore`. An even
 ## 4. Match events
 
 ```ts
-export type Outcome = "IN" | "OUT" | "FAULT" | "NO_CALL" | "REVIEW_REQUIRED";
+export type Outcome = "IN" | "OUT" | "FAULT" | "NO_CALL" | "REVIEW_REQUIRED" | "REPLAY";
 
 export interface ScoreState {
   gameNumber: number;
@@ -127,6 +135,8 @@ export type MatchEvent =
   | Envelope<"match_closed", { reason: "completed" | "abandoned" | "retired"; winner: TeamId | null }>;
 ```
 
+`REPLAY` is an addition to the five outcomes in the brief. The rulebook has a result with no point and no change of server, and `NO_CALL` cannot express it because it means play carries on. Almost every replay is decided by a person, so no camera rule is planned to produce it at first.
+
 Game over, match over and "change ends" are not events. The reducer derives them.
 
 ### Reducer rules
@@ -141,11 +151,20 @@ Game over, match over and "change ends" are not events. The reducer derives them
 | Rally scoring, serving team wins | +1, same server |
 | Rally scoring, receiving team wins | Receiving team +1 and side out; one server per turn |
 | Replay | Nothing changes |
-| Score at or past `pointsToWin` with a lead of at least `winBy` | Game over; further rallies are rejected |
+| Score at or past `pointsToWin` with a lead of at least `winBy` | Game over; further rallies are rejected. Checked on every state, including after `score_set`, because a technical-foul point can win a game whoever was serving |
 
 Where players stand follows the score. When a team's score is even, `evenRightPlayer` is on the right, otherwise their partner is. A server serves from whichever side they are standing on. In singles, the server's own score decides the side.
 
 These follow Sections 4, 5 and 14 of the 2027 rulebook. [RULES_MATRIX.md](RULES_MATRIX.md) is the authority if the two differ.
+
+### When a result becomes final
+
+A rally result is provisional until the next score call starts. Until then players may still call certain faults, and a kitchen momentum fault counts even after the ball is dead (8.J, 9.B, 11.A.2).
+
+- A late call voids the last `rally_ended` and appends a new one.
+- The app cannot hear the server's score call, so it treats the start of the next rally's result as the latest possible limit. After that, only `score_set` applies.
+- The app's voice is an aid and not the official score call. It waits briefly after a rally so that players can object first.
+- When several faults are found in one rally, the earliest decides it. If their order is unclear, the outcome is REVIEW_REQUIRED.
 
 ### Duplicates
 

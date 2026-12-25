@@ -20,7 +20,7 @@ Playwright's WebKit is not iPhone Safari. Camera behaviour, storage deletion, sp
 
 ## 2. Scoring examples
 
-These become the first tests. Team A is A1 and A2, Team B is B1 and B2; A1 and B1 start on the right, and A serves first. The expected values were produced by a small trial version of the reducer in [DATA_MODEL.md](DATA_MODEL.md) §4. They still need checking by a person who knows the rules.
+These become the first tests. Team A is A1 and A2, Team B is B1 and B2; A1 and B1 start on the right, and A serves first. The expected values were produced by a small trial version of the reducer in [DATA_MODEL.md](DATA_MODEL.md) §4. Each row was then checked separately against Sections 4, 5 and 14 of the 2027 rulebook, also by Claude. A person who knows the rules has not checked them yet.
 
 **Doubles, side-out scoring**
 
@@ -57,7 +57,7 @@ These become the first tests. Team A is A1 and A2, Team B is B1 and B2; A1 and B
 | B | 0-2 | B | right |
 | B | 1-2 | B | left |
 
-Also covered: 10-10 continuing to a two-point lead; win-by-1; games to 7, 11, 15 and 21; end changes at 4, 6, 8 and 11; best of three and five; a different starting server between games.
+Also covered: 10-10 continuing to a two-point lead; win-by-1; games to 7, 11, 15 and 21; end changes at 4, 6, 8 and 11; best of three and five; a different starting server between games; a technical-foul point that wins the game; a kitchen fault called after the rally was recorded.
 
 ## 3. Invariants
 

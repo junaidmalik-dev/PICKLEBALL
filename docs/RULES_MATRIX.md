@@ -36,7 +36,7 @@ The brief lists IN, OUT, FAULT, NO_CALL and REVIEW_REQUIRED. The rulebook has a 
 
 [DATA_MODEL.md](DATA_MODEL.md) can already record a replay, as a rally with no winner. What is missing is a way for the rule engine to call for one.
 
-**Recommendation:** add `REPLAY` as a sixth outcome. It adds to the five in the brief and removes none. A `FAULT` names the side at fault, which the data model already does.
+**Decision (2026-12-25):** `REPLAY` is a sixth outcome in the data model. JM can still reverse this. It adds to the five in the brief and removes none. A `FAULT` names the side at fault, which the data model already does.
 
 ### 3. A rally is not final when the ball is dead
 
@@ -1586,8 +1586,7 @@ Set per player at match setup. Without that setting the app would call false fau
 
 ## Open questions
 
-1. Is `REPLAY` accepted as a sixth outcome?
-2. Should the winning margin default to two points? This document assumes yes, with a setting.
-3. Is mini-singles in scope? It is mapped here but not in the brief, and is assumed to be out of the first version.
-4. Which camera position is standard? No single position sees every line and the net plane well, so this decides which rows are realistic.
+1. Should the winning margin default to two points? This document assumes yes, with a setting.
+2. Is mini-singles in scope? It is mapped here but not in the brief, and is assumed to be out of the first version.
+3. Which camera position is standard? No single position sees every line and the net plane well, so this decides which rows are realistic.
 

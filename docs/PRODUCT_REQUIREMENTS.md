@@ -56,6 +56,8 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | R4 | Choose side-out or rally scoring, points to win, win-by margin, number of games, and starting server. Defaults: doubles, side-out, one game to 11, win by 2 | 1 |
 | R5 | A match with the defaults starts in three taps or fewer from the first screen | 1 |
 | R6 | Choose an officiating mode, limited to what the device and validation support | 3 |
+| R39 | Before a camera mode starts, say in one sentence that camera calls are a house rule and ask that all players agree. In games without a referee, the rulebook lets players call only kitchen and service foot faults on opponents (9.B.3, 9.B.4) | 4 |
+| R40 | Optional per-player setting for wheelchair play and a two-bounce allowance, so the app does not call false faults | 4 |
 
 ### Live match
 
@@ -87,8 +89,8 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 
 | ID | Requirement | Phase |
 |---|---|---|
-| R23 | Every camera call ends as IN, OUT, FAULT, NO_CALL or REVIEW_REQUIRED | 4 |
-| R24 | REVIEW_REQUIRED never stops play and never changes the score; the players decide | 4 |
+| R23 | Every camera call ends as IN, OUT, FAULT, NO_CALL, REVIEW_REQUIRED or REPLAY | 4 |
+| R24 | REVIEW_REQUIRED never stops play and never changes the score; the players decide, and a ball nobody can call out is in | 4 |
 | R25 | Any call can be overturned, and the overturn is recorded | 4 |
 | R26 | Each call shows the rule, the reason and the evidence behind it | 4 |
 
