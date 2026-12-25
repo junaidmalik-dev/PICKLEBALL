@@ -1,0 +1,17 @@
+{
+  "name": "@pickleball/match-state",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@pickleball/types": "workspace:*",
+    "@pickleball/scoring-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1"
+  }
+}

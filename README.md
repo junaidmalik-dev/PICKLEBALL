@@ -2,7 +2,9 @@
 
 A free phone app for scoring pickleball matches, with camera-based calls added only where testing shows they can be trusted. No account, no subscription, no server, and it works offline.
 
-**Status: planning.** There is no app yet, and no detection has been tested.
+**Status: manual scoring works; camera calls do not exist yet.** You can set up a match, score it with one tap per rally, undo, correct, hear the score, and keep a history on the phone. It has been tested in desktop browsers set to phone sizes, not yet on real phones. See the [Phase 1 report](docs/reports/phase-1.md).
+
+To run it: `pnpm install`, then `pnpm dev`. Other commands are in [CLAUDE.md](CLAUDE.md).
 
 Start with [product requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md) and the [roadmap](docs/ROADMAP.md). Open decisions and risks are in [assumptions and risks](docs/ASSUMPTIONS_AND_RISKS.md).
 

@@ -13,3 +13,4 @@ test-results/
 *.m4v
 *.webm
 *.mkv
+*.tsbuildinfo
