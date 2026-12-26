@@ -61,6 +61,8 @@ test("a second tab cannot record the same rally twice", async ({ page, context }
   await startMatch(page);
   const second = await context.newPage();
   await second.goto(page.url());
+  // It must have read the match before the first tab changes it.
+  await expect(second.getByTestId("call")).toHaveText("0–0–2");
   await rally(page, "a");
   await won(second, "b").click();
   await expect(second.getByText("changed in another tab")).toBeVisible();

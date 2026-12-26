@@ -105,7 +105,7 @@ pickleball/
 │   ├── storage/              ●
 │   ├── audio/                ●
 │   ├── google/               Phase 2
-│   ├── camera-engine/        ●  live video and frame rate so far; the rest is Phase 3
+│   ├── camera-engine/        ●  live video, frame rate and recording so far; the rest is Phase 3
 │   ├── vision-engine/        Phase 3
 │   ├── replay/               Phase 3
 │   ├── rule-engine/          Phase 4

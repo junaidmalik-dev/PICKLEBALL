@@ -1,6 +1,6 @@
 # Device compatibility
 
-Status: Phase 0, desk study, 2026-12-25. **No phone has been tested by this project yet.** Findings come from browser documentation, browser source code and public bug reports, each linked. Browser behaviour changes, so check again before relying on it.
+Status: Phase 0, desk study, 2026-12-25. **One phone has been tried so far (§7), for the camera only.** Findings come from browser documentation, browser source code and public bug reports, each linked. Browser behaviour changes, so check again before relying on it.
 
 ## 1. Conclusions
 
@@ -28,6 +28,8 @@ Safari's lack of shutter control matters. In dim light the phone may choose a sl
 ## 3. Why high frame rates are unlikely
 
 **iPhone.** Safari's [camera code](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/mediastream/cocoa/AVVideoCaptureSource.mm) has no fixed 60 fps limit that we found. It does keep only the first camera format it meets for each picture size, and skips later ones of the same size. iPhones generally list slow-motion modes as separate formats, so this probably explains the 60 fps report. That is our reading, not a statement from Apple.
+
+JM's iPhone 15 Pro fits it. The app asked for 1080p at 60 fps and got 30. In [WebKit's size choice](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/mediastream/RealtimeVideoCaptureSource.cpp), when no listed format of at least the wanted size has the wanted rate, the rate is dropped. A [format list from an older iPhone](https://developer.apple.com/forums/thread/26945) has 30 fps first at 720p, 1080p and 4K, so 60 may be out of reach at every useful size. The "Smoother" choice tests 720p at 60 fps and returns to 1080p if it is refused. The iPhone's own Camera app is not limited in this way.
 
 **Android.** Chrome's [camera code](https://github.com/chromium/chromium/blob/main/media/capture/video/android/java/src/org/chromium/media/VideoCaptureCamera2.java) picks the closest rate from the phone's ordinary list and does not use Android's separate high-speed mode. Phones that list only 30 fps there will give a web page 30.
 
@@ -89,4 +91,4 @@ The match screen shows the size and frame rate that arrive while live video is o
 
 | Phone | OS and browser | Measured camera | Model speed | 30-minute run | Date |
 |---|---|---|---|---|---|
-| None tested yet | | | | | |
+| iPhone 15 Pro | Not recorded | 1920×1080 at 30 fps, asked for 60 | | | 2026-12-25 |

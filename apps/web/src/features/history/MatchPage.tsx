@@ -15,6 +15,7 @@ import { dateText, eventName, formatText, scoresText } from "../../lib/text";
 import { useLoaded } from "../../lib/useLoaded";
 import { Button, buttonClass, Dialog, Page } from "../../ui/controls";
 import { statusText } from "./MatchList";
+import { Recordings } from "./Recordings";
 
 export function MatchPage({ matchId }: { matchId: string }) {
   const [confirming, setConfirming] = useState(false);
@@ -91,6 +92,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
         </Button>
       </div>
 
+      <Recordings matchId={matchId} />
+
       <section>
         <h2 className="mb-2 text-xl font-bold">Statistics</h2>
         <table className="w-full table-fixed border-collapse text-left">
@@ -156,7 +159,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
 
       {confirming && (
         <Dialog title="Delete this match?" onClose={() => setConfirming(false)}>
-          <p className="mb-4">It is removed from this phone and cannot be brought back.</p>
+          <p className="mb-4">The match and its videos are removed from this phone and cannot be brought back.</p>
           <Button look="danger" className="w-full" onClick={() => void remove()}>
             Delete match
           </Button>

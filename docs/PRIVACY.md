@@ -17,7 +17,8 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 | Matches, scores, calls, corrections | Phone; the user's Google Sheet if they opt in | User deletes it |
 | Wheelchair and two-bounce settings, if used | Phone, inside that match only | Deleted with the match |
 | Settings | Phone | User deletes it |
-| Live camera frames | Memory only | Shown on screen, then dropped. Nothing analyses or records them yet |
+| Live camera frames | Memory only | Shown on screen, then dropped, unless the user records. Nothing analyses them yet |
+| Videos the user records | Phone, inside the app | The user deletes the video, its match or everything. Never deleted by age |
 | Replay clips (Phase 3) | Phone | Proposed: deleted after 7 days or when clips exceed 500 MB, unless the user saves one |
 | Ball and player positions around a call (Phase 3) | Phone | Deleted with the match |
 | Calibration (Phase 3) | Phone | User deletes it |
@@ -25,7 +26,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 
 Wheelchair and two-bounce settings can reveal a disability. They are never sent to Google Sheets, never included in CSV, and appear in a JSON export only if the user chooses to include them.
 
-The microphone is never requested, so clips have no sound. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
+The microphone is used only when the user turns on "Sound in recordings", which is off each time. A label shows when it is on. Its sound goes only into videos the user records. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
 
 ## 3. What leaves the phone
 
@@ -60,16 +61,16 @@ So the app:
 A camera beside a court records opponents, neighbours and children.
 
 - Each time before the camera is turned on, the app asks the user to tell everyone in view and to frame only their own court.
-- A visible indicator shows when the camera is active, and will show when a clip is saved once clips exist.
+- A visible indicator shows when the camera is active, the microphone is on, and a video is being recorded.
 - Clips are never shared automatically.
 - Footage collected for model testing is separate from the app. It needs recorded consent from the people filmed, and a parent or guardian's consent for minors. It is stored privately, never in the repository.
 
 ## 7. User controls
 
-- Delete a clip, a match or everything
+- Delete a video, a match or everything
 - Disconnect Google, which withdraws the permission and clears the queue. Sheets already created belong to the user and stay in their Drive
 - Turn off the camera at any time and keep scoring
-- Export everything as JSON
+- Export all matches as JSON. Videos are saved one at a time, and are never part of an export
 
 ## 8. Google requirements
 

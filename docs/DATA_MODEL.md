@@ -258,6 +258,8 @@ IndexedDB through Dexie. One database, `pickleball-ai`.
 | `settings` | `key` | | Preferences |
 | `syncQueue` | `id` | `matchId`, `nextAttemptAt` | Phase 2 |
 | `calibrations` | `id` | `createdAt` | Phase 3 |
+| `recordings` | `id` | `matchId` | Length, size and type of each video the user records (database version 2) |
+| `recordingPieces` | `[recordingId+seq]` | | The video, in pieces of about one second, so a crash loses little (database version 2) |
 | `clips` | `id` | `matchId`, `createdAt` | Phase 3; video, deleted by age and size |
 | `evidence` | `id` | `callId` | Phase 3; observations around a call |
 | `deviceMetrics` | `id` | `matchId` | Phase 3; frame rates, latency, dropped frames |
