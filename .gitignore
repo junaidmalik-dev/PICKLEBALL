@@ -14,3 +14,4 @@ test-results/
 *.webm
 *.mkv
 *.tsbuildinfo
+__pycache__/
