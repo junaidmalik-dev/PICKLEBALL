@@ -142,7 +142,7 @@ export function SettingsPage() {
       {confirming && (
         <Dialog title="Delete everything?" onClose={() => setConfirming(false)}>
           <p className="mb-4">
-            All matches, names and settings are removed from this phone. This cannot be undone.
+            All matches, videos, names and settings are removed from this phone. This cannot be undone.
           </p>
           <Button
             look="danger"

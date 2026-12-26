@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useStore } from "zustand";
-import { Camera } from "@pickleball/camera-engine";
+import { Camera, Recorder } from "@pickleball/camera-engine";
 import { playerLabel, teamLabel, type FoldedMatch, type Names } from "@pickleball/match-state";
 import { playerOn, servingSide } from "@pickleball/scoring-engine";
 import type { TeamId } from "@pickleball/types";
 import { speaker, storage, useSettings } from "../../lib/services";
 import { callText, outcomeText, resultText, serverText } from "../../lib/text";
+import { newId } from "../../lib/id";
 import { useWakeLock } from "../../lib/useWakeLock";
 import { Button, Heading, Page } from "../../ui/controls";
 import { GameOver, NextGame } from "./GameOver";
@@ -52,12 +53,24 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
   const [askVideo, setAskVideo] = useState(false);
   const [camera] = useState(() => new Camera(navigator.mediaDevices));
   const video = useSyncExternalStore(camera.subscribe, camera.getState);
+  const [recorder] = useState(
+    () =>
+      new Recorder((start) => {
+        const recording = { ...start, id: newId(), matchId: folded.state.matchId };
+        return (piece) => storage.appendRecording(recording, piece);
+      }),
+  );
+  const recording = useSyncExternalStore(recorder.subscribe, recorder.getState);
+  const [turnOff] = useState(() => () => {
+    recorder.stop();
+    camera.stop();
+  });
   const showVideo = video.status !== "off";
   const over = phase === "match_over" || phase === "closed";
   useEffect(() => {
-    if (over) camera.stop();
-    return camera.stop;
-  }, [camera, over]);
+    if (over) turnOff();
+    return turnOff;
+  }, [turnOff, over]);
   const title = `${teamLabel(config, "a")} v ${teamLabel(config, "b")}`;
   const result = resultText(folded, names);
 
@@ -82,8 +95,11 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
 
       {showVideo && phase !== "ready" && (
         <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white p-2">
-          <p>The camera is on. Video returns when play does.</p>
-          <Button onClick={camera.stop}>Stop video</Button>
+          <p>
+            The camera is on{recording.status === "recording" && " and recording"}. Video returns when
+            play does.
+          </p>
+          <Button onClick={turnOff}>Stop video</Button>
         </div>
       )}
       {phase === "paused" && <TimeoutView match={match} state={state} />}
@@ -100,6 +116,8 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
           {showVideo && (
             <VideoView
               camera={camera}
+              recorder={recorder}
+              recording={recording}
               state={video}
               className="col-span-2 h-[26dvh] landscape:col-span-1 landscape:col-start-2 landscape:row-start-1 landscape:h-auto"
             />
@@ -141,7 +159,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             <LiveButton disabled={guarded} onClick={() => endRally(null)}>
               Replay
             </LiveButton>
-            <LiveButton onClick={() => (showVideo ? camera.stop() : setAskVideo(true))}>
+            <LiveButton onClick={() => (showVideo ? turnOff() : setAskVideo(true))}>
               {showVideo ? "Stop video" : "Video"}
             </LiveButton>
             <LiveButton onClick={() => setShowMore(true)}>More</LiveButton>
@@ -150,9 +168,9 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
       )}
       {askVideo && phase === "ready" && (
         <VideoDialog
-          onStart={() => {
+          onStart={(options) => {
             setAskVideo(false);
-            void camera.start();
+            void camera.start(options);
           }}
           onClose={() => setAskVideo(false)}
         />

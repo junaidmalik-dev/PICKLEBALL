@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { teamLabel, type MatchState } from "@pickleball/match-state";
 import { timeoutsPerGame } from "@pickleball/scoring-engine";
 import { speaker } from "../../lib/services";
+import { clock } from "../../lib/text";
 import { Button } from "../../ui/controls";
 import type { MatchStore } from "./matchStore";
 
 const STANDARD_SECONDS = 60;
-
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 export function TimeoutView({ match, state }: { match: MatchStore; state: MatchState }) {
   const { team, kind, startedAt } = state.timeout!;
@@ -33,7 +31,7 @@ export function TimeoutView({ match, state }: { match: MatchStore; state: MatchS
     <main className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
       <h2 className="text-3xl font-bold">{title}</h2>
       <p className="score-digits" role="timer">
-        {clock(standard ? Math.max(0, STANDARD_SECONDS - elapsed) : elapsed)}
+        {clock(1000 * (standard ? Math.max(0, STANDARD_SECONDS - elapsed) : elapsed))}
       </p>
       <p role="status" className="min-h-7 text-xl">
         {over && "Time is up"}

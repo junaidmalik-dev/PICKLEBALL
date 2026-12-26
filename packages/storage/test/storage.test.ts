@@ -1,4 +1,5 @@
 import "fake-indexeddb/auto";
+import Dexie from "dexie";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMatch, decide, fold, nextGameDefaults, summarize, type Command } from "@pickleball/match-state";
 import type { MatchConfig, MatchEvent, Player } from "@pickleball/types";
@@ -159,5 +160,83 @@ describe("export and import", () => {
     const other = fresh();
     for (const text of bad) await expect(other.importFile(text)).rejects.toBeInstanceOf(ImportError);
     expect(await other.listMatches()).toEqual([]);
+  });
+});
+
+describe("recordings", () => {
+  const video = (id: string, matchId = "m1") => ({ id, matchId, startedAt: 5, type: "video/mp4" });
+  const piece = (seq: number, text: string) => ({
+    seq,
+    data: new Blob([text]),
+    durationMs: (seq + 1) * 1000,
+  });
+
+  it("puts the pieces back together in order", async () => {
+    await newMatch("m1");
+    for (let seq = 0; seq < 12; seq++) await storage.appendRecording(video("v1"), piece(seq, `${seq},`));
+    const [saved, ...others] = await storage.listRecordings("m1");
+    expect(others).toEqual([]);
+    expect(saved).toMatchObject({ id: "v1", durationMs: 12_000, bytes: 26 });
+    const file = await storage.loadRecording(saved!);
+    expect(file.type).toBe("video/mp4");
+    expect(await file.text()).toBe("0,1,2,3,4,5,6,7,8,9,10,11,");
+  });
+
+  it("deletes one video, or all videos of a deleted match", async () => {
+    await newMatch("m1");
+    await newMatch("m2");
+    await storage.appendRecording(video("v1"), piece(0, "a"));
+    await storage.appendRecording(video("v2"), piece(0, "b"));
+    await storage.appendRecording(video("v3", "m2"), piece(0, "c"));
+    await storage.deleteRecording("v1");
+    expect(await storage.listRecordings("m1")).toMatchObject([{ id: "v2" }]);
+    await storage.deleteMatch("m1");
+    expect(await storage.listRecordings("m1")).toEqual([]);
+    expect(await (await storage.loadRecording(video("v2"))).text()).toBe("");
+    expect(await (await storage.loadRecording(video("v3"))).text()).toBe("c");
+  });
+
+  it("stops saving once the match or the video is deleted", async () => {
+    await newMatch("m1");
+    await storage.appendRecording(video("v1"), piece(0, "a"));
+    await storage.deleteMatch("m1");
+    await expect(storage.appendRecording(video("v1"), piece(1, "b"))).rejects.toThrow();
+    await expect(storage.appendRecording(video("v2"), piece(0, "b"))).rejects.toThrow();
+    expect(await storage.listRecordings("m1")).toEqual([]);
+  });
+
+  it("leaves videos out of an export", async () => {
+    await newMatch("m1");
+    const before = await exported();
+    await storage.appendRecording(video("v1"), piece(0, "a"));
+    expect(await exported()).toBe(before);
+  });
+});
+
+describe("upgrades", () => {
+  it("keeps matches saved by version 1, and can then store videos", async () => {
+    await newMatch("m1");
+    await play("m1", ["a", "b"]);
+    const [log, matches] = [await storage.loadLog("m1"), await storage.listMatches()];
+    const old = new Dexie(`${name}-v1`);
+    old.version(1).stores({
+      events: "id, &[matchId+seq], &[matchId+dedupeKey]",
+      matches: "id, updatedAt, status",
+      players: "id, name",
+      settings: "key",
+    });
+    await old.table("events").bulkAdd(log);
+    await old.table("matches").bulkAdd(matches);
+    old.close();
+
+    const upgraded = new Storage(summarize, `${name}-v1`);
+    expect(await upgraded.loadLog("m1")).toEqual(log);
+    expect(await upgraded.listMatches()).toEqual(matches);
+    await play("m1", ["a"], upgraded);
+    await upgraded.appendRecording(
+      { id: "v1", matchId: "m1", startedAt: 5, type: "video/mp4" },
+      { seq: 0, data: new Blob(["a"]), durationMs: 1000 },
+    );
+    expect(await upgraded.listRecordings("m1")).toHaveLength(1);
   });
 });

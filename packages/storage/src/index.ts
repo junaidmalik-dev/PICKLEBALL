@@ -23,6 +23,10 @@ export type Summarize = (events: readonly MatchEvent[]) => MatchSummary;
 export class StaleLogError extends Error {
   override name = "StaleLogError";
 }
+/** The match or the video was deleted while it was being recorded. */
+class DeletedError extends Error {
+  override name = "DeletedError";
+}
 /** The chosen file is not something this app can import. The message is shown to the user. */
 export class ImportError extends Error {
   override name = "ImportError";
@@ -36,11 +40,30 @@ export interface ImportResult {
   conflicting: number;
 }
 
+/** A video of a match. It is not a match event, and it is never part of an export. */
+export interface Recording {
+  id: string;
+  matchId: string;
+  startedAt: number;
+  type: string;
+  durationMs: number;
+  bytes: number;
+}
+
+/** Private browsing in Safari refuses a Blob but accepts its bytes. */
+interface RecordingPiece {
+  recordingId: string;
+  seq: number;
+  data: Blob | ArrayBuffer;
+}
+
 class Database extends Dexie {
   events!: EntityTable<MatchEvent, "id">;
   matches!: EntityTable<MatchSummary, "id">;
   players!: EntityTable<Player, "id">;
   settings!: Table<{ key: string; value: unknown }, string>;
+  recordings!: EntityTable<Recording, "id">;
+  recordingPieces!: Table<RecordingPiece, [string, number]>;
 
   constructor(name: string) {
     super(name);
@@ -49,6 +72,10 @@ class Database extends Dexie {
       matches: "id, updatedAt, status",
       players: "id, name",
       settings: "key",
+    });
+    this.version(2).stores({
+      recordings: "id, matchId",
+      recordingPieces: "[recordingId+seq]",
     });
   }
 }
@@ -105,8 +132,9 @@ export class Storage {
   }
 
   async deleteMatch(matchId: string): Promise<void> {
-    const { events, matches, players } = this.db;
-    await this.db.transaction("rw", events, matches, players, async () => {
+    const { events, matches, players, recordings, recordingPieces } = this.db;
+    await this.db.transaction("rw", [events, matches, players, recordings, recordingPieces], async () => {
+      for (const { id } of await this.listRecordings(matchId)) await this.deleteRecording(id);
       await events.where("[matchId+seq]").between([matchId, Dexie.minKey], [matchId, Dexie.maxKey]).delete();
       await matches.delete(matchId);
       // A name nobody's match uses any more should not outlive the match.
@@ -124,6 +152,56 @@ export class Storage {
     await this.db.transaction("rw", this.db.tables, () =>
       Promise.all(this.db.tables.map((table) => table.clear())),
     );
+  }
+
+  // Recordings
+
+  /** Adds the next piece of a video. The recording itself is created with its first piece. */
+  async appendRecording(
+    recording: Pick<Recording, "id" | "matchId" | "startedAt" | "type">,
+    piece: { seq: number; data: Blob; durationMs: number },
+  ): Promise<void> {
+    const { matches, recordings, recordingPieces } = this.db;
+    const { seq, data, durationMs } = piece;
+    const write = (stored: Blob | ArrayBuffer) =>
+      this.db.transaction("rw", matches, recordings, recordingPieces, async () => {
+        const saved = await recordings.get(recording.id);
+        // Either may have been deleted in another tab while the camera was recording.
+        if (seq > 0 ? !saved : !(await matches.get(recording.matchId))) throw new DeletedError();
+        await recordingPieces.add({ recordingId: recording.id, seq, data: stored });
+        await recordings.put({ ...recording, durationMs, bytes: (saved?.bytes ?? 0) + data.size });
+      });
+    try {
+      await write(data);
+    } catch (error) {
+      const name = error instanceof Error ? error.name : "";
+      if (name === "DeletedError" || name === "QuotaExceededError") throw error;
+      await write(await data.arrayBuffer());
+    }
+  }
+
+  listRecordings(matchId: string): Promise<Recording[]> {
+    return this.db.recordings.where("matchId").equals(matchId).sortBy("startedAt");
+  }
+
+  private pieces(id: string) {
+    return this.db.recordingPieces
+      .where("[recordingId+seq]")
+      .between([id, Dexie.minKey], [id, Dexie.maxKey]);
+  }
+
+  /** The whole video. The pieces stay on disk where the browser allows it. */
+  async loadRecording({ id, type }: Pick<Recording, "id" | "type">): Promise<Blob> {
+    const parts: Blob[] = [];
+    await this.pieces(id).each(({ data }) => parts.push(new Blob([data])));
+    return new Blob(parts, { type });
+  }
+
+  async deleteRecording(id: string): Promise<void> {
+    await this.db.transaction("rw", this.db.recordings, this.db.recordingPieces, async () => {
+      await this.pieces(id).delete();
+      await this.db.recordings.delete(id);
+    });
   }
 
   // Players and settings

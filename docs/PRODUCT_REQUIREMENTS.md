@@ -83,7 +83,8 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | R19 | Calibrate the court by dragging markers onto line intersections, with automatic suggestions where they are reliable | 3 |
 | R20 | Report calibration error in centimetres and refuse camera calls when it is too large | 3 |
 | R21 | Detect that the phone moved, pause camera calls, and offer recalibration while manual scoring continues | 3 |
-| R41 | Show live video beside the score during a match when the user asks for it, with the measured size and frame rate. It records nothing and makes no calls | 3 |
+| R41 | Show live video beside the score during a match when the user asks for it, with the measured size and frame rate. It makes no calls | 3 |
+| R42 | Record that video on the phone only when the user taps Record, with sound only if chosen, and let them save or delete it. What was recorded before a failure is kept | 3 |
 | R22 | Save short replay clips locally around calls and show them for review | 3 |
 
 ### Calls
