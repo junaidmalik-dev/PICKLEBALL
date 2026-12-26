@@ -16,7 +16,10 @@ test.beforeEach(async ({ page, browserName }) => {
       }, 40);
       return canvas.captureStream();
     };
-    Object.defineProperty(navigator, "mediaDevices", { value: { getUserMedia } });
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia },
+      configurable: true, // A test may replace it.
+    });
   });
 });
 
@@ -95,6 +98,10 @@ test("a refused camera is explained, and scoring carries on", async ({ page }) =
 });
 
 test("everything fits a small phone and passes the accessibility checks", async ({ page }) => {
+  // Without speech, the tip about it shows at once, not seconds later in the middle of the test.
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "speechSynthesis", { value: undefined }),
+  );
   const landscape = page.viewportSize()!.width > page.viewportSize()!.height;
   await page.setViewportSize(landscape ? { width: 640, height: 300 } : { width: 360, height: 560 });
   await startMatch(page);
