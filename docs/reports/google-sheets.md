@@ -11,7 +11,7 @@ Date: 2026-12-26. Status: **built and tested against a stand-in for Google. Not 
 - "Disconnect Google" forgets the sheet and withdraws the permission.
 - CSV and JSON export and deletion were already in Phase 1.
 
-The app does not show any of this while the client ID in `apps/web/src/sync/config.ts` is empty.
+JM's client ID was added on 2026-12-26, which makes the button appear. The app hides all of this if the ID in `apps/web/src/sync/config.ts` is empty.
 
 ## Test results
 
@@ -23,6 +23,7 @@ Run on 2026-12-26, on a cloud Linux machine.
 | `pnpm test` | 171 passed, 0 failed |
 | `pnpm test:e2e --project "chromium-*"` | 79 passed, 0 failed, 1 skipped (digit size, landscape only) |
 | Google's real sign-in script, with a made-up client ID, in desktop Chromium | Loads under the page's security policy. The pop-up opens, Google refuses the made-up ID as expected, and closing it is noticed |
+| JM's client ID with Google's real sign-in page | Accepted for `https://pickleball.thejmmalik.workers.dev`, where Google shows its sign-in form. Refused for an address that is not registered. Nobody signed in |
 | WebKit | Runs in GitHub Actions |
 
 The stand-in applies the same requests as Google Sheets, but it was written from Google's documentation, so a wrong reading of that would not show up in these tests.
@@ -52,10 +53,9 @@ Google deletes a client that has not been used for six months, after an email wa
 
 ## Next steps
 
-1. JM creates the client ID.
-2. Copy one real match on the iPhone, in Safari and in the installed app. If the pop-up fails there, sign in by redirect instead.
-3. Repeat the lost-internet and expired sign-in checks against the real workbook.
-4. Before opening it to everyone: a public privacy policy page, then publish the Google project.
+1. Copy one real match on the iPhone, in Safari and in the installed app. If the pop-up fails there, sign in by redirect instead.
+2. Repeat the lost-internet and expired sign-in checks against the real workbook.
+3. Before opening it to everyone: a public privacy policy page, then publish the Google project.
 
 ## Sources
 
