@@ -19,6 +19,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 | Settings | Phone | User deletes it |
 | Live camera frames | Memory only | Shown on screen, then dropped, unless the user records. Nothing analyses them yet |
 | Videos the user records | Phone, inside the app | The user deletes the video, its match or everything. Never deleted by age |
+| Sound while listening for calls | Memory only | A few seconds, then dropped. The numbers heard are kept only when they change the score |
 | Replay clips (Phase 3) | Phone | Proposed: deleted after 7 days or when clips exceed 500 MB, unless the user saves one |
 | Ball and player positions around a call (Phase 3) | Phone | Deleted with the match |
 | Calibration (Phase 3) | Phone | User deletes it |
@@ -26,7 +27,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 
 Wheelchair and two-bounce settings can reveal a disability. They are never sent to Google Sheets, never included in CSV, and appear in a JSON export only if the user chooses to include them.
 
-The microphone is used only when the user turns on "Sound in recordings", which is off each time. A label shows when it is on. Its sound goes only into videos the user records. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
+The microphone is used only when the user turns on "Voice" or "Sound in recordings". Both are off each time, and a label shows when either is on. Listening looks for called scores on the phone itself. It keeps no sound and no other words, and it does not identify who spoke. Recorded sound goes only into videos the user records. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
 
 ## 3. What leaves the phone
 
@@ -36,14 +37,16 @@ The microphone is used only when the user turns on "Sound in recordings", which 
 | Google sync, only if turned on | Google | Names, scores, calls and corrections |
 | Export or share, only when tapped | Wherever the user chooses | The file they exported |
 
+The app does not use the browser's own speech recognition. Safari's [source code](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/speech/cocoa/WebSpeechRecognizerTask.mm) requires recognition on the device only where the phone supports it for that language, and a page is not told which way it went.
+
 Spoken calls use the phone's own voices. Some browsers offer voices that run on a remote server, so the app picks only voices the browser reports as local. If there is none, it shows the call on screen and says that sound is unavailable.
 
 ## 4. How this is enforced
 
-- The content security policy on the match page blocks connections to any other site.
+- The content security policy on the match page blocks connections to any other site. A page's policy does not cover its workers, so the listening worker relies on the test below.
 - Google's script loads only on the sync page.
 - Fonts, scripts and models come from the app's own site.
-- An automated test plays a full match and fails on any request to another site.
+- An automated test plays a full match and fails on any request to another site. Another does the same while listening.
 
 ## 5. Browsers can delete stored data
 

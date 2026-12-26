@@ -24,10 +24,18 @@ export type Command =
   | { type: "answer_ends"; changed: boolean }
   | { type: "close_match"; retiredTeam: TeamId | null };
 
+/** A called score that led to a command, and how well it was heard. */
+export interface HeardCall {
+  model: string;
+  match: number;
+}
+
 /** Clock and ids are passed in, which keeps this package pure. */
 export interface Context {
   now: number;
   newId: string;
+  /** Present when the command came from a called score instead of a tap. */
+  heard?: HeardCall;
 }
 
 export type Decision = { ok: true; event: MatchEvent } | { ok: false; reason: string };
@@ -46,8 +54,10 @@ function build<T extends MatchEventType>(
     schemaVersion: SCHEMA_VERSION,
     type,
     at: context.now,
-    source: { kind: "person" },
-    confidence: { basis: "person" },
+    source: context.heard ? { kind: "voice", model: context.heard.model } : { kind: "person" },
+    confidence: context.heard
+      ? { basis: "heard", match: context.heard.match }
+      : { basis: "person" },
     evidence: [],
     causedBy: null,
     payload,

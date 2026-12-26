@@ -108,6 +108,17 @@ Full output: [`geometry_results.txt`](../ml/feasibility/geometry_results.txt).
 
 For comparison, [SwingVision](https://apps.apple.com/US/app/id989461317) already offers single-phone pickleball line calls in a native iPhone app, so the idea is commercially plausible. We found no independent accuracy figure for it. Hawk-Eye's often-quoted 3.6 mm error comes from a dedicated installed system and is not a fair target.
 
+## 5a. Hearing called scores
+
+| Option | Decision | Why |
+|---|---|---|
+| Safari's own speech recognition | No | May send sound to Apple without saying so. An [open bug](https://bugs.webkit.org/show_bug.cgi?id=321436) reports that it stops giving results on iOS 27, including after the phone speaks |
+| sherpa-onnx keyword model, GigaSpeech, 3.3M parameters | **Used** | 5.3 MB, Apache-2.0. Runs in the browser with ONNX Runtime Web |
+| sherpa-onnx streaming zipformer, 20M | No | 43 MB, over the host's file limit. It returned nothing usable for lone numbers in our trial, for a reason we did not look into |
+| Moonshine tiny | Not tried | MIT, but over 100 MB in the form we found |
+
+Version `sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`, int8 files. The model card says Apache-2.0. It was trained on GigaSpeech, whose own terms should be read before any commercial use. The runtime is ONNX Runtime Web 1.20.1 on plain WebAssembly, because later versions are reported to fail on iOS 26 ([DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md) §4). Results: [voice calls report](reports/voice-calls.md).
+
 ## 6. Licences and training data
 
 An MIT or Apache licence on code does not settle the rights in the video a model was trained on. The published tennis, badminton and table tennis models mostly learned from broadcast or online footage. We have not confirmed that their weights can be redistributed.

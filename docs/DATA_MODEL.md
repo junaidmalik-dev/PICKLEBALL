@@ -53,6 +53,7 @@ Every event has the fields the brief requires: unique ID, timestamp, type, match
 ```ts
 export type Source =
   | { kind: "person" }
+  | { kind: "voice"; model: string }  // a player called the score, and this model heard it
   | { kind: "rule_engine"; ruleId: string; engineVersion: string }
   | { kind: "system" };
 
@@ -60,6 +61,7 @@ export type Source =
 export type Confidence =
   | { basis: "person" }
   | { basis: "deterministic" }
+  | { basis: "heard"; match: number }  // how well the sound fitted, 0 is best; not a probability
   | { basis: "calibrated"; value: number; reportId: string };
 
 export interface EvidenceRef {
@@ -85,7 +87,7 @@ export interface Envelope<T extends string, P> {
 }
 ```
 
-Raw model scores appear only in observations, under the name `rawScore`. An event can carry a probability only when it is calibrated and names the validation report behind it.
+Raw model scores appear only in observations, under the name `rawScore`, and as `match` on an event that came from a called score. An event can carry a probability only when it is calibrated and names the validation report behind it.
 
 ## 4. Match events
 

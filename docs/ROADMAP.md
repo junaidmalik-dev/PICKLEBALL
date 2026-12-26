@@ -58,6 +58,8 @@ Built in slices, each usable:
 
 **Status, 2026-12-26:** started early, at JM's request, with live video and recording on the match screen. Nothing else in this phase is built. See the [report](reports/live-video.md).
 
+**2026-12-26:** scoring from called scores was added at JM's request, as a trial. See the [report](reports/voice-calls.md).
+
 - Capture, frame timing, device check and metrics
 - Manual calibration first, then assisted
 - Movement detection and recalibration
