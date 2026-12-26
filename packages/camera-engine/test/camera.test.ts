@@ -3,7 +3,10 @@ import { Camera, FrameMeter } from "../src";
 
 class FakeTrack extends EventTarget {
   muted = false;
+  frameRate = 30;
   stop = vi.fn();
+  getSettings = () => ({ frameRate: this.frameRate });
+  applyConstraints = vi.fn(async () => {});
   fire(type: "mute" | "unmute" | "ended") {
     if (type !== "ended") this.muted = type === "mute";
     this.dispatchEvent(new Event(type));
@@ -18,7 +21,7 @@ const failing = (name: string) =>
   new Camera({ getUserMedia: () => Promise.reject(Object.assign(new Error(name), { name })) });
 
 describe("Camera", () => {
-  it("asks for the rear camera and never for sound", async () => {
+  it("asks for the rear camera, and for no sound unless it is chosen", async () => {
     const getUserMedia = vi.fn<MediaDevices["getUserMedia"]>(async () => fakeStream().stream);
     const camera = new Camera({ getUserMedia });
     await camera.start();
@@ -27,6 +30,30 @@ describe("Camera", () => {
       audio: false,
       video: { facingMode: { ideal: "environment" } },
     });
+    await camera.start({ sound: true });
+    expect(getUserMedia.mock.calls[1]![0]).toMatchObject({ audio: { noiseSuppression: false } });
+    expect(camera.getState()).toMatchObject({ status: "on", sound: true });
+  });
+
+  it("keeps the smoother picture when the browser really gives the rate", async () => {
+    const { stream, track } = fakeStream();
+    track.frameRate = 60;
+    const getUserMedia = vi.fn<MediaDevices["getUserMedia"]>(async () => stream);
+    const camera = new Camera({ getUserMedia });
+    await camera.start({ picture: "smooth" });
+    expect(getUserMedia.mock.calls[0]![0]).toMatchObject({ video: { height: { ideal: 720 } } });
+    expect(track.applyConstraints).not.toHaveBeenCalled();
+    expect(camera.getState()).toMatchObject({ status: "on", smoothRefused: false });
+  });
+
+  it("returns to the sharper picture when it does not, and says so", async () => {
+    const { stream, track } = fakeStream();
+    const camera = new Camera({ getUserMedia: async () => stream });
+    await camera.start({ picture: "smooth" });
+    expect(track.applyConstraints).toHaveBeenCalledWith(
+      expect.objectContaining({ height: { ideal: 1080 } }),
+    );
+    expect(camera.getState()).toMatchObject({ status: "on", smoothRefused: true });
   });
 
   it.each([
