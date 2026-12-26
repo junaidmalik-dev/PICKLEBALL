@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource/barlow-condensed": "6.0.0",
     "@pickleball/audio": "workspace:*",
+    "@pickleball/camera-engine": "workspace:*",
     "@pickleball/match-state": "workspace:*",
     "@pickleball/scoring-engine": "workspace:*",
     "@pickleball/storage": "workspace:*",

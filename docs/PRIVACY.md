@@ -6,7 +6,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 
 1. Everything stays on the phone unless the user sends it somewhere.
 2. No account, advertising, analytics or tracking.
-3. Manual scoring never asks for the camera.
+3. Scoring never needs the camera. The app asks for it only after the user taps "Video" and then "Turn on camera".
 4. Turning on Google Sheets sends match records. It never sends video.
 
 ## 2. What is stored
@@ -17,7 +17,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 | Matches, scores, calls, corrections | Phone; the user's Google Sheet if they opt in | User deletes it |
 | Wheelchair and two-bounce settings, if used | Phone, inside that match only | Deleted with the match |
 | Settings | Phone | User deletes it |
-| Live camera frames | Memory only | Processed, then dropped |
+| Live camera frames | Memory only | Shown on screen, then dropped. Nothing analyses or records them yet |
 | Replay clips (Phase 3) | Phone | Proposed: deleted after 7 days or when clips exceed 500 MB, unless the user saves one |
 | Ball and player positions around a call (Phase 3) | Phone | Deleted with the match |
 | Calibration (Phase 3) | Phone | User deletes it |
@@ -59,8 +59,8 @@ So the app:
 
 A camera beside a court records opponents, neighbours and children.
 
-- Before the first camera session, the app asks the user to tell everyone in view and to frame only their own court.
-- A visible indicator shows when the camera is active and when a clip is saved.
+- Each time before the camera is turned on, the app asks the user to tell everyone in view and to frame only their own court.
+- A visible indicator shows when the camera is active, and will show when a clip is saved once clips exist.
 - Clips are never shared automatically.
 - Footage collected for model testing is separate from the app. It needs recorded consent from the people filmed, and a parent or guardian's consent for minors. It is stored privately, never in the repository.
 

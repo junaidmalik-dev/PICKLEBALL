@@ -85,6 +85,8 @@ Each on at least one recent iPhone, one older iPhone on iOS 26, one recent Samsu
 6. Compare the main and ultra-wide lenses, and whether a web page can choose between them.
 7. Listen to spoken calls outdoors at court distance.
 
+The match screen shows the size and frame rate that arrive while live video is on. That gives a first answer to test 1 without extra tools.
+
 | Phone | OS and browser | Measured camera | Model speed | 30-minute run | Date |
 |---|---|---|---|---|---|
 | None tested yet | | | | | |
