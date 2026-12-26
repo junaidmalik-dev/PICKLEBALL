@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useStore } from "zustand";
+import { Camera } from "@pickleball/camera-engine";
 import { playerLabel, teamLabel, type FoldedMatch, type Names } from "@pickleball/match-state";
 import { playerOn, servingSide } from "@pickleball/scoring-engine";
 import type { TeamId } from "@pickleball/types";
@@ -11,6 +12,7 @@ import { GameOver, NextGame } from "./GameOver";
 import { createMatchStore, type MatchStore } from "./matchStore";
 import { MoreDialog } from "./MoreDialog";
 import { TimeoutView } from "./TimeoutView";
+import { VideoDialog, VideoView } from "./Video";
 
 export function LivePage({ matchId }: { matchId: string }) {
   const match = useMemo(
@@ -47,6 +49,15 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
   const { config, phase } = state;
   const { problem, guarded } = useStore(match.store);
   const [showMore, setShowMore] = useState(false);
+  const [askVideo, setAskVideo] = useState(false);
+  const [camera] = useState(() => new Camera(navigator.mediaDevices));
+  const video = useSyncExternalStore(camera.subscribe, camera.getState);
+  const showVideo = video.status !== "off";
+  const over = phase === "match_over" || phase === "closed";
+  useEffect(() => {
+    if (over) camera.stop();
+    return camera.stop;
+  }, [camera, over]);
   const title = `${teamLabel(config, "a")} v ${teamLabel(config, "b")}`;
   const result = resultText(folded, names);
 
@@ -69,20 +80,43 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
       </p>
       <Notices match={match} problem={problem} endsDue={state.endChange === "due"} />
 
+      {showVideo && phase !== "ready" && (
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white p-2">
+          <p>The camera is on. Video returns when play does.</p>
+          <Button onClick={camera.stop}>Stop video</Button>
+        </div>
+      )}
       {phase === "paused" && <TimeoutView match={match} state={state} />}
       {phase === "game_over" && <NextGame match={match} state={state} names={names} />}
-      {(phase === "match_over" || phase === "closed") && <GameOver match={match} state={state} />}
+      {over && <GameOver match={match} state={state} />}
       {phase === "ready" && (
-        <main className="grid flex-1 grid-cols-2 grid-rows-[auto_1fr_auto] gap-2 landscape:grid-cols-[1fr_minmax(11rem,22vw)_1fr] landscape:grid-rows-[1fr_auto]">
+        <main
+          className={`grid flex-1 grid-cols-2 gap-2 ${
+            showVideo
+              ? "video-digits grid-rows-[auto_auto_1fr_auto] landscape:grid-cols-[minmax(8.5rem,22vw)_1fr_minmax(8.5rem,22vw)] landscape:grid-rows-[1fr_auto_auto]"
+              : "grid-rows-[auto_1fr_auto] landscape:grid-cols-[1fr_minmax(11rem,22vw)_1fr] landscape:grid-rows-[1fr_auto]"
+          }`}
+        >
+          {showVideo && (
+            <VideoView
+              camera={camera}
+              state={video}
+              className="col-span-2 h-[26dvh] landscape:col-span-1 landscape:col-start-2 landscape:row-start-1 landscape:h-auto"
+            />
+          )}
           <div
             aria-hidden="true"
-            className="col-span-2 flex flex-col items-center justify-center text-center landscape:col-span-1 landscape:col-start-2 landscape:row-start-1"
+            className={`col-span-2 flex flex-col items-center justify-center text-center landscape:col-span-1 landscape:col-start-2 ${
+              showVideo
+                ? "landscape:row-start-2 landscape:flex-row landscape:flex-wrap landscape:gap-x-4"
+                : "landscape:row-start-1"
+            }`}
           >
             <p className="min-h-6 text-base leading-tight" data-testid="result">
               {result}
             </p>
             <p
-              className="font-score text-5xl leading-none font-bold whitespace-nowrap"
+              className={`font-score leading-none font-bold whitespace-nowrap ${showVideo ? "text-4xl" : "text-5xl"}`}
               data-testid="call"
             >
               {callText(state)}
@@ -91,11 +125,14 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
               {serverText(state, names)}
             </p>
           </div>
-          <TeamPanel team="a" {...{ folded, names, guarded }} onWin={() => endRally("a")} />
-          <TeamPanel team="b" {...{ folded, names, guarded }} onWin={() => endRally("b")} />
-          <div className="col-span-2 grid grid-cols-3 gap-2 landscape:col-span-1 landscape:col-start-2 landscape:row-start-2 landscape:grid-cols-2">
+          <TeamPanel team="a" {...{ folded, names, guarded, showVideo }} onWin={() => endRally("a")} />
+          <TeamPanel team="b" {...{ folded, names, guarded, showVideo }} onWin={() => endRally("b")} />
+          <div
+            className={`col-span-2 grid grid-cols-4 gap-2 landscape:col-span-1 landscape:col-start-2 ${
+              showVideo ? "landscape:row-start-3" : "landscape:row-start-2 landscape:grid-cols-2"
+            }`}
+          >
             <LiveButton
-              className="landscape:col-span-2"
               disabled={!folded.undoTarget}
               onClick={() => void match.run({ type: "undo" })}
             >
@@ -104,9 +141,21 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             <LiveButton disabled={guarded} onClick={() => endRally(null)}>
               Replay
             </LiveButton>
+            <LiveButton onClick={() => (showVideo ? camera.stop() : setAskVideo(true))}>
+              {showVideo ? "Stop video" : "Video"}
+            </LiveButton>
             <LiveButton onClick={() => setShowMore(true)}>More</LiveButton>
           </div>
         </main>
+      )}
+      {askVideo && phase === "ready" && (
+        <VideoDialog
+          onStart={() => {
+            setAskVideo(false);
+            void camera.start();
+          }}
+          onClose={() => setAskVideo(false)}
+        />
       )}
       {showMore && phase === "ready" && (
         <MoreDialog match={match} folded={folded} names={names} onClose={() => setShowMore(false)} />
@@ -119,12 +168,10 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
 function LiveButton({
   disabled = false,
   onClick,
-  className = "",
   children,
 }: {
   disabled?: boolean;
   onClick: () => void;
-  className?: string;
   children: string;
 }) {
   return (
@@ -134,7 +181,7 @@ function LiveButton({
       onClick={() => {
         if (!disabled) onClick();
       }}
-      className={`min-h-16 min-w-16 rounded-lg border-2 border-white bg-ink px-2 text-lg font-semibold text-white ${className}`}
+      className="min-h-16 min-w-16 rounded-lg border-2 border-white bg-ink px-1 text-lg leading-tight font-semibold text-white"
     >
       {children}
     </button>
@@ -146,12 +193,14 @@ function TeamPanel({
   folded,
   names,
   guarded,
+  showVideo,
   onWin,
 }: {
   team: TeamId;
   folded: FoldedMatch;
   names: Names;
   guarded: boolean;
+  showVideo: boolean;
   onWin: () => void;
 }) {
   const { config } = folded.state;
@@ -177,9 +226,9 @@ function TeamPanel({
       aria-labelledby={titleId}
       data-testid={`panel-${team}`}
       data-serving={serving}
-      className={`flex min-w-0 flex-col gap-1 rounded-xl p-2 landscape:row-span-2 landscape:row-start-1 motion-safe:transition-colors ${
+      className={`flex min-w-0 flex-col gap-1 rounded-xl p-2 landscape:row-start-1 motion-safe:transition-colors ${
         team === "a" ? "landscape:col-start-1" : "landscape:col-start-3"
-      } ${serving ? "bg-ball text-ink" : "bg-court text-white"}`}
+      } ${showVideo ? "landscape:row-span-3" : "landscape:row-span-2"} ${serving ? "bg-ball text-ink" : "bg-court text-white"}`}
     >
       <div className="flex min-h-7 items-start justify-between gap-2">
         <h2 id={titleId} className="line-clamp-2 min-w-0 text-lg leading-tight font-semibold break-words landscape:line-clamp-1">

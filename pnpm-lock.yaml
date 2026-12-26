@@ -35,6 +35,9 @@ importers:
       '@pickleball/audio':
         specifier: workspace:*
         version: link:../../packages/audio
+      '@pickleball/camera-engine':
+        specifier: workspace:*
+        version: link:../../packages/camera-engine
       '@pickleball/match-state':
         specifier: workspace:*
         version: link:../../packages/match-state
@@ -95,6 +98,8 @@ importers:
         version: 7.4.1
 
   packages/audio: {}
+
+  packages/camera-engine: {}
 
   packages/match-state:
     dependencies:

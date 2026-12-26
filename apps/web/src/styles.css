@@ -59,9 +59,17 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 0.82;
-  font-size: min(38vw, 24dvh);
+  font-size: var(--digits, min(38vw, 24dvh));
   @media (orientation: landscape) {
     /* A digit is about 0.7 of the font size, so this is about 29% of the height (R34). */
-    font-size: 42dvh;
+    font-size: var(--digits, 42dvh);
+  }
+}
+
+/* Makes room for the live video. The width limit keeps two digits inside the narrower panels. */
+@utility video-digits {
+  --digits: min(38vw, 13dvh);
+  @media (orientation: landscape) {
+    --digits: min(42dvh, 20vw);
   }
 }

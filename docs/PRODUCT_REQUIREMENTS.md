@@ -34,7 +34,7 @@ These come from the project brief and are not open for trade-off.
 
 | Mode | What the camera does | Who ends the rally |
 |---|---|---|
-| Manual | Nothing. Camera permission is never requested | A person taps |
+| Manual | Nothing, unless the user turns on live video, which only shows the picture | A person taps |
 | AI-assisted | Suggests a call with its evidence | A person confirms or rejects |
 | Validated automatic | Announces and applies calls for rules that passed validation; everything else behaves as assisted | The app for validated rules, a person for the rest |
 
@@ -83,6 +83,7 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | R19 | Calibrate the court by dragging markers onto line intersections, with automatic suggestions where they are reliable | 3 |
 | R20 | Report calibration error in centimetres and refuse camera calls when it is too large | 3 |
 | R21 | Detect that the phone moved, pause camera calls, and offer recalibration while manual scoring continues | 3 |
+| R41 | Show live video beside the score during a match when the user asks for it, with the measured size and frame rate. It records nothing and makes no calls | 3 |
 | R22 | Save short replay clips locally around calls and show them for review | 3 |
 
 ### Calls

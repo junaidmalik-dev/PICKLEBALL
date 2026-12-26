@@ -56,6 +56,8 @@ Built in slices, each usable:
 
 ## Phase 3: Camera intelligence
 
+**Status, 2026-12-26:** started early, at JM's request, with live video on the match screen. Nothing else in this phase is built. See the [report](reports/live-video.md).
+
 - Capture, frame timing, device check and metrics
 - Manual calibration first, then assisted
 - Movement detection and recalibration
