@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { rally, startMatch } from "./helpers";
+import { serveBuild } from "./server";
 
 /**
  * A made-up voice says: "one, zero, two", then something else, then "zero, one, one",
@@ -84,12 +85,14 @@ test("explains a blocked microphone and keeps scoring", async ({ page }) => {
 });
 
 test("says so when the model cannot be fetched", async ({ page }) => {
+  // A server without the files, because WebKit does not let a test block a worker's requests.
+  const site = await serveBuild({ without: ".onnx" });
   await speakInto(page);
-  await page.context().route("**/*.onnx", (route) => route.abort());
-  await startMatch(page);
+  await startMatch(page, site.url);
   await listen(page);
   await expect(page.getByText("Listening could not start.")).toBeVisible({ timeout: 20_000 });
   await rally(page, "a");
+  await site.stop();
 });
 
 test("has no accessibility problems", async ({ page }) => {
