@@ -38,6 +38,9 @@ importers:
       '@pickleball/camera-engine':
         specifier: workspace:*
         version: link:../../packages/camera-engine
+      '@pickleball/google':
+        specifier: workspace:*
+        version: link:../../packages/google
       '@pickleball/listener':
         specifier: workspace:*
         version: link:../../packages/listener
@@ -106,6 +109,22 @@ importers:
   packages/audio: {}
 
   packages/camera-engine: {}
+
+  packages/google:
+    dependencies:
+      '@pickleball/match-state':
+        specifier: workspace:*
+        version: link:../match-state
+      '@pickleball/types':
+        specifier: workspace:*
+        version: link:../types
+    devDependencies:
+      '@pickleball/storage':
+        specifier: workspace:*
+        version: link:../storage
+      fake-indexeddb:
+        specifier: 6.2.9
+        version: 6.2.9
 
   packages/listener:
     dependencies:

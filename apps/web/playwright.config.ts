@@ -19,6 +19,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm build && pnpm preview",
     url: "http://localhost:4173",
+    // The tests put a stand-in in place of Google, so any client ID will do.
+    env: { VITE_GOOGLE_CLIENT_ID: "test.apps.googleusercontent.com" },
     reuseExistingServer: !process.env.CI,
   },
   projects: [

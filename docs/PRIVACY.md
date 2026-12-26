@@ -23,7 +23,8 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 | Replay clips (Phase 3) | Phone | Proposed: deleted after 7 days or when clips exceed 500 MB, unless the user saves one |
 | Ball and player positions around a call (Phase 3) | Phone | Deleted with the match |
 | Calibration (Phase 3) | Phone | User deletes it |
-| Google access token (Phase 2) | Memory only | Page closes or the token expires |
+| Which Google Sheet the app made, and what was copied | Phone | User disconnects Google or deletes everything |
+| Google access token | Memory only | Page closes or the token expires |
 
 Wheelchair and two-bounce settings can reveal a disability. They are never sent to Google Sheets, never included in CSV, and appear in a JSON export only if the user chooses to include them.
 
@@ -34,7 +35,8 @@ The microphone is used only when the user turns on "Voice" or "Sound in recordin
 | Event | Sent to | Contains |
 |---|---|---|
 | Opening or updating the app, downloading a model | Hosting provider | Ordinary web request data such as IP address |
-| Google sync, only if turned on | Google | Names, scores, calls and corrections |
+| Opening the Google Sheets page | Google | Ordinary web request data, because Google's sign-in script loads |
+| Tapping "Copy to Google Sheets" | Google | Names, scores, corrections, statistics and whether the spoken score is on, for finished matches |
 | Export or share, only when tapped | Wherever the user chooses | The file they exported |
 
 The app does not use the browser's own speech recognition. Safari's [source code](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/speech/cocoa/WebSpeechRecognizerTask.mm) requires recognition on the device only where the phone supports it for that language, and a page is not told which way it went.
@@ -44,7 +46,7 @@ Spoken calls use the phone's own voices. Some browsers offer voices that run on 
 ## 4. How this is enforced
 
 - The content security policy on the match page blocks connections to any other site. A page's policy does not cover its workers, so the listening worker relies on the test below.
-- Google's script loads only on the sync page.
+- Google's script loads only on the sync page. That page may connect only to Google's sign-in and Sheets addresses.
 - Fonts, scripts and models come from the app's own site.
 - An automated test plays a full match and fails on any request to another site. Another does the same while listening.
 
@@ -71,7 +73,7 @@ A camera beside a court records opponents, neighbours and children.
 ## 7. User controls
 
 - Delete a video, a match or everything
-- Disconnect Google, which withdraws the permission and clears the queue. Sheets already created belong to the user and stay in their Drive
+- Disconnect Google, which forgets the sheet and withdraws the permission. If the user has not signed in since opening the page, only Google can withdraw it, and the app says where. Sheets already created belong to the user and stay in their Drive
 - Turn off the camera at any time and keep scoring
 - Export all matches as JSON. Videos are saved one at a time, and are never part of an export
 

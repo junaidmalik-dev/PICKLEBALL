@@ -258,7 +258,7 @@ IndexedDB through Dexie. One database, `pickleball-ai`.
 | `matches` | `id` | `updatedAt`, `status` | Summary for lists; can be rebuilt from events |
 | `players` | `id` | `name` | Names |
 | `settings` | `key` | | Preferences |
-| `syncQueue` | `id` | `matchId`, `nextAttemptAt` | Phase 2 |
+| `synced` | `id` | | How many events of each match have reached the Google Sheet (database version 3) |
 | `calibrations` | `id` | `createdAt` | Phase 3 |
 | `recordings` | `id` | `matchId` | Length, size and type of each video the user records (database version 2) |
 | `recordingPieces` | `[recordingId+seq]` | | The video, in pieces of about one second, so a crash loses little (database version 2) |
@@ -276,13 +276,13 @@ Rules:
 
 ## 7. Google Sheets layout (Phase 2)
 
-One workbook with eight tabs. Every row starts with `record_id`, `updated_at` and `schema_version`.
+One workbook with eight tabs. Every row starts with `record_id`, `updated_at` and `schema_version`. Tabs with one match's records then have `match_id` and `match`, a readable name. The ids and versions are hidden columns. Dates are real Sheets dates in the phone's time zone. Calls stays empty, and says why, until camera calls exist.
 
 | Tab | One row per | Main columns |
 |---|---|---|
 | Players | Player | name |
 | Matches | Match | date, format, teams, status, winner, games won |
-| Games | Game | match, number, score, winner, duration |
+| Games | Game | match, number, score, winner |
 | Rallies | Rally | game, number, server, winner, score after, voided |
 | Calls | Call | rally, rule, outcome, stage, resolution |
 | Corrections | Void or score change | what changed, before, after, reason |
@@ -294,18 +294,21 @@ Statistics cover only what manual scoring can know: who served and which team wo
 **Avoiding duplicates.** Adding rows to a sheet is not repeatable: if the connection drops after Google saves the rows but before the app hears back, a plain retry adds them twice. So each sync:
 
 1. Reads the `record_id` column of the tab.
-2. Updates rows whose ID exists and adds the rest, in one batch.
+2. Updates rows whose ID exists and adds the rest, in one batch that Google applies whole or not at all. A row for something since undone, such as a withdrawn correction, is blanked.
 3. After an unclear failure, starts again from step 1 instead of resending.
 4. If an ID appears twice, updates the first and reports the other; it does not delete rows a user may have edited.
+5. Runs in one browser tab at a time, using a lock.
 
-**Direction.** Sync is one way, phone to sheet. Edits made in the sheet are overwritten for rows the app owns, and the first row of each tab says so.
+Tabs are found by a fixed number, so renaming one is safe, and a deleted tab is made again. The one step that can repeat is making the workbook: if that answer is lost, an empty extra workbook may be left in Drive.
 
-**Limits.** Google allows 60 writes per minute per user and 300 per project. One finished match takes a handful of batched requests. On a rate-limit reply the app waits about 2ⁿ seconds plus a random delay, up to 64 seconds. The project limit is shared by all users, so sync runs at the end of a match, not after each rally.
+**Direction.** Sync is one way, phone to sheet. Edits made in the sheet are overwritten for rows the app owns, and the first row of each tab says so. Deleting a match on the phone leaves it in the sheet. Each phone fills its own workbook.
 
-**Queue states:** `pending` → `sending` → `done`, or `waiting` (retry later), `needs_sign_in`, `failed` (shown to the user with the reason).
+**Limits.** Google allows 60 writes per minute per user and 300 per project. One finished match takes a handful of batched requests. On a rate-limit reply the app waits about 2ⁿ seconds plus a random delay, up to 64 seconds. The project limit is shared by all users, so only finished matches are copied, when the user taps the button.
+
+**Queue.** There is no stored queue. A match is waiting if it is over and its last event number differs from the one in `synced`. This cannot miss a match or fall out of step after a crash. Because sign-in needs a tap, nothing could be sent in the background anyway. A sync stops with a reason when sign-in is needed, the sheet cannot be opened, or Google keeps failing, and the matches stay waiting.
 
 ## 8. Export
 
 - **JSON:** config, players and the full event list for one match or all of them, with a format version. Import checks every event, rejects unknown versions, and skips events already present. If a match differs from the copy on the phone, the phone's copy is kept and the user is told.
 - **CSV:** one file per Sheets tab with the same columns, except Calls and Settings, which have nothing to hold in Phase 1.
-- Text starting with `=`, `+`, `-` or `@` is escaped in both CSV and Sheets, so a player's name cannot run as a formula.
+- A player's name cannot run as a formula. In CSV, text starting with `=`, `+`, `-` or `@` is escaped. In Sheets, names are sent as plain text values, which Google never reads as formulas.

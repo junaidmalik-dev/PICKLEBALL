@@ -70,7 +70,7 @@ The brief asks for twelve independent packages. All twelve boundaries stay, but 
 | `audio` | Voice choice, speech timing, mute, number wording | nothing | 1 |
 | `apps/web` | Application interface | all | 1 |
 | `listener` | Sound → called score, with a small speech model. Knows nothing about the match | nothing | 3 |
-| `google` | Sign-in, workbook creation, sync queue | types, storage | 2 |
+| `google` | Sign-in, workbook creation, copying finished matches. The database is passed in | types, match-state | 2 |
 | `camera-engine` | Capture, settings, frame timing, metrics, movement detection | types | 3 |
 | `vision-engine` | Provider interfaces, model loading, worker, court geometry | types | 3 |
 | `replay` | Rolling clip buffer and playback | types, storage | 3 |
@@ -97,7 +97,7 @@ pickleball/
 ├── apps/
 │   └── web/                  ●  React, Vite, Tailwind, Zustand, service worker
 │       ├── src/features/     ●  setup, live, history, settings
-│       ├── sync/             Phase 2: separate page for Google sign-in (§8)
+│       ├── src/sync/         ●  separate page for Google sign-in (§8), opened at /sync
 │       └── e2e/              ●  Playwright
 ├── packages/
 │   ├── types/                ●
@@ -105,7 +105,7 @@ pickleball/
 │   ├── match-state/          ●
 │   ├── storage/              ●
 │   ├── audio/                ●
-│   ├── google/               Phase 2
+│   ├── google/               ●
 │   ├── camera-engine/        ●  live video, frame rate and recording so far; the rest is Phase 3
 │   ├── vision-engine/        Phase 3
 │   ├── replay/               Phase 3
@@ -232,6 +232,8 @@ Decision (JM, 2026-12-25): **Cloudflare**. The dashboard set the project up as a
 - Permission requested: `drive.file` only, which Google classes as non-sensitive. The app can see only files it created or that the user explicitly opened with it.
 - The app creates the workbook. Choosing an existing one would need Google's file picker and is deferred.
 - The token stays in memory and is never saved.
+- Google's own sign-in library opens a pop-up. Google discourages the alternative, a redirect without its library, so that is used only if the pop-up fails in the installed iPhone app. Opening the sync in Safari instead would not help, because Safari and an installed app do not share saved matches.
+- While the client ID in `apps/web/src/sync/config.ts` is empty, the app does not offer the sync.
 - Row writes are matched on record ID, so a retry updates a row rather than adding a second. Details are in [DATA_MODEL.md](DATA_MODEL.md) §7.
 
 ## 11. Simplifications from the brief

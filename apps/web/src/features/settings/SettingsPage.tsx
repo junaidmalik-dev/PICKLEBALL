@@ -4,7 +4,8 @@ import { ImportError } from "@pickleball/storage";
 import { download, fileDate } from "../../lib/files";
 import { exportMatches, listMatches, speaker, storage, useSettings } from "../../lib/services";
 import { useLoaded } from "../../lib/useLoaded";
-import { Button, Choice, Dialog, Page } from "../../ui/controls";
+import { GOOGLE_CLIENT_ID } from "../../sync/config";
+import { Button, buttonClass, Choice, Dialog, Page } from "../../ui/controls";
 
 const VOICE_TEXT = {
   checking: "Looking for a voice on this phone…",
@@ -113,6 +114,11 @@ export function SettingsPage() {
             </details>
           </>
         )}
+        {GOOGLE_CLIENT_ID && (
+          <a href="/sync" className={`${buttonClass()} w-full`}>
+            Copy to Google Sheets
+          </a>
+        )}
         <label className="block">
           <span className="text-lg font-semibold">Import a saved copy</span>
           <input
@@ -131,7 +137,7 @@ export function SettingsPage() {
         <h2 className="text-xl font-bold">About</h2>
         <p>
           Free, with no account and no tracking. Nothing you enter leaves this phone unless you save a
-          copy and share it.
+          copy and share it{GOOGLE_CLIENT_ID && ", or copy your matches to Google Sheets"}.
         </p>
         <p>
           Scoring follows the 2027 USA Pickleball rulebook. This app is not made or approved by USA

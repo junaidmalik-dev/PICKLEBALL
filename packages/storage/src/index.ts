@@ -57,6 +57,14 @@ interface RecordingPiece {
   data: Blob | ArrayBuffer;
 }
 
+/** How much of a match has reached the user's Google Sheet: everything up to event number `seq`. */
+interface SyncedMatch {
+  id: string;
+  seq: number;
+}
+/** Kept beside the preferences, so deleting everything also forgets the sheet. */
+const WORKBOOK_KEY = "googleWorkbook";
+
 class Database extends Dexie {
   events!: EntityTable<MatchEvent, "id">;
   matches!: EntityTable<MatchSummary, "id">;
@@ -64,6 +72,7 @@ class Database extends Dexie {
   settings!: Table<{ key: string; value: unknown }, string>;
   recordings!: EntityTable<Recording, "id">;
   recordingPieces!: Table<RecordingPiece, [string, number]>;
+  synced!: EntityTable<SyncedMatch, "id">;
 
   constructor(name: string) {
     super(name);
@@ -77,6 +86,7 @@ class Database extends Dexie {
       recordings: "id, matchId",
       recordingPieces: "[recordingId+seq]",
     });
+    this.version(3).stores({ synced: "id" });
   }
 }
 
@@ -132,8 +142,10 @@ export class Storage {
   }
 
   async deleteMatch(matchId: string): Promise<void> {
-    const { events, matches, players, recordings, recordingPieces } = this.db;
-    await this.db.transaction("rw", [events, matches, players, recordings, recordingPieces], async () => {
+    const { events, matches, players, recordings, recordingPieces, synced } = this.db;
+    const tables = [events, matches, players, recordings, recordingPieces, synced];
+    await this.db.transaction("rw", tables, async () => {
+      await synced.delete(matchId);
       for (const { id } of await this.listRecordings(matchId)) await this.deleteRecording(id);
       await events.where("[matchId+seq]").between([matchId, Dexie.minKey], [matchId, Dexie.maxKey]).delete();
       await matches.delete(matchId);
@@ -219,6 +231,53 @@ export class Storage {
 
   async saveSetting<K extends keyof Settings>(key: K, value: Settings[K]): Promise<void> {
     await this.db.settings.put({ key, value });
+  }
+
+  // Google Sheets
+
+  /**
+   * Matches that are over and have changed since they were last copied. Worked out from the events
+   * each time, so nothing has to be queued while a match is played, and nothing can be missed.
+   */
+  listUnsynced(): Promise<string[]> {
+    const { events, matches, synced } = this.db;
+    return this.db.transaction("r", events, matches, synced, async () => {
+      const over = await matches.where("status").notEqual("in_progress").sortBy("createdAt");
+      const waiting = await Promise.all(
+        over.map(async ({ id }) => {
+          const last = await events
+            .where("[matchId+seq]")
+            .between([id, Dexie.minKey], [id, Dexie.maxKey])
+            .last();
+          return last?.seq !== (await synced.get(id))?.seq;
+        }),
+      );
+      return over.filter((_, index) => waiting[index]).map(({ id }) => id);
+    });
+  }
+
+  async markSynced(done: readonly SyncedMatch[]): Promise<void> {
+    const { matches, synced } = this.db;
+    await this.db.transaction("rw", matches, synced, async () => {
+      for (const { id, seq } of done) if (await matches.get(id)) await synced.put({ id, seq });
+    });
+  }
+
+  async loadWorkbook(): Promise<string | null> {
+    const value = (await this.db.settings.get(WORKBOOK_KEY))?.value;
+    return typeof value === "string" ? value : null;
+  }
+
+  async saveWorkbook(id: string): Promise<void> {
+    await this.db.settings.put({ key: WORKBOOK_KEY, value: id });
+  }
+
+  /** Every match will count as not copied, so the next sync fills a new sheet. */
+  async forgetWorkbook(): Promise<void> {
+    await this.db.transaction("rw", this.db.settings, this.db.synced, async () => {
+      await this.db.settings.delete(WORKBOOK_KEY);
+      await this.db.synced.clear();
+    });
   }
 
   // Export and import

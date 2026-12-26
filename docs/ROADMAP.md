@@ -47,9 +47,11 @@ Built in slices, each usable:
 
 ## Phase 2: Google Sheets
 
+**Status, 2026-12-26:** built, and tested against a stand-in for Google. Not yet tried with a real Google account or on a phone. See the [report](reports/google-sheets.md).
+
 **Needs from JM:** a Google Cloud project for the sign-in client, and a published privacy policy page.
 
-- Try Google sign-in inside the installed iPhone app first. If the pop-up does not work there, fall back to opening sync in the browser, before building the rest.
+- Try Google sign-in inside the installed iPhone app first. If the pop-up does not work there, use a redirect instead ([ARCHITECTURE.md](ARCHITECTURE.md) §10). The rest was built first, because the trial needs JM's client ID.
 - Workbook creation, queue, matching by record ID, expired sign-in, statistics.
 
 **Exit:** the duplicate, offline and expired sign-in tests pass against a real workbook.
