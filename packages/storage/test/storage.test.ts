@@ -106,6 +106,33 @@ describe("deleting", () => {
   });
 });
 
+describe("Google Sheets", () => {
+  it("lists a match once it is over, until it is copied, and again when it changes", async () => {
+    const log = await newMatch("m1");
+    expect(await storage.listUnsynced()).toEqual([]);
+    await storage.append(next(log, { type: "close_match", retiredTeam: null }));
+    expect(await storage.listUnsynced()).toEqual(["m1"]);
+    await storage.markSynced([{ id: "m1", seq: 3 }]);
+    expect(await storage.listUnsynced()).toEqual([]);
+    await storage.append(next(await storage.loadLog("m1"), { type: "undo" }));
+    await storage.append(
+      next(await storage.loadLog("m1"), { type: "close_match", retiredTeam: null }),
+    );
+    expect(await storage.listUnsynced()).toEqual(["m1"]);
+  });
+  it("forgets the sheet and what was copied, but not the matches", async () => {
+    const log = await newMatch("m1");
+    await storage.append(next(log, { type: "close_match", retiredTeam: null }));
+    await storage.saveWorkbook("book");
+    await storage.markSynced([{ id: "m1", seq: 3 }, { id: "deleted", seq: 9 }]);
+    expect(await storage.loadWorkbook()).toBe("book");
+    expect(await storage.loadSettings()).toEqual(DEFAULT_SETTINGS);
+    await storage.forgetWorkbook();
+    expect(await storage.loadWorkbook()).toBeNull();
+    expect(await storage.listUnsynced()).toEqual(["m1"]);
+  });
+});
+
 describe("export and import", () => {
   const fresh = () => new Storage(summarize, `test-${++count}`);
 

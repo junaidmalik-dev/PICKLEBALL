@@ -17,11 +17,19 @@ export function Button({
   return <button type="button" className={`${buttonClass(look)} ${className}`} {...props} />;
 }
 
-export function Page({ title, children }: { title: string; children: ReactNode }) {
+export function Page({
+  title,
+  home = "#/",
+  children,
+}: {
+  title: string;
+  home?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="safe-area">
       <header className="mx-auto flex max-w-xl items-center gap-3 px-2 py-1">
-        <a href="#/" className="flex min-h-12 items-center pr-2 text-lg font-semibold underline">
+        <a href={home} className="flex min-h-12 items-center pr-2 text-lg font-semibold underline">
           Home
         </a>
       </header>

@@ -3,14 +3,19 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-/** The page may talk only to its own origin (docs/PRIVACY.md §4). */
-const POLICY = [
+/** Only the sync page may load Google's script and reach Google (docs/PRIVACY.md §4). */
+const google = (page: string, ...sources: string[]) =>
+  page === "/sync.html" ? ` ${sources.join(" ")}` : "";
+
+/** Every other page may talk only to its own origin. */
+const policy = (page: string) => [
   "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
+  `script-src 'self'${google(page, "https://accounts.google.com/gsi/client")}`,
+  `style-src 'self'${google(page, "https://accounts.google.com/gsi/style")}`,
   "font-src 'self'",
   "img-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${google(page, "https://accounts.google.com/gsi/", "https://oauth2.googleapis.com/revoke", "https://sheets.googleapis.com/v4/spreadsheets", "https://sheets.googleapis.com/v4/spreadsheets/")}`,
+  `frame-src${google(page, "https://accounts.google.com/gsi/") || " 'none'"}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "base-uri 'none'",
@@ -21,10 +26,10 @@ const POLICY = [
 const contentSecurityPolicy: Plugin = {
   name: "content-security-policy",
   apply: "build",
-  transformIndexHtml: () => [
+  transformIndexHtml: (_html, { path }) => [
     {
       tag: "meta",
-      attrs: { "http-equiv": "Content-Security-Policy", content: POLICY },
+      attrs: { "http-equiv": "Content-Security-Policy", content: policy(path) },
       injectTo: "head-prepend",
     },
   ],
@@ -38,7 +43,11 @@ export default defineConfig({
     VitePWA({
       registerType: "prompt",
       injectRegister: null,
-      workbox: { globPatterns: ["**/*.{js,mjs,css,html,svg,png,woff2}"] },
+      workbox: {
+        globPatterns: ["**/*.{js,mjs,css,html,svg,png,woff2}"],
+        // The sync page is a page of its own, with its own policy.
+        navigateFallbackDenylist: [/^\/sync/],
+      },
       manifest: {
         id: "/",
         name: "Pickleball AI",
@@ -55,5 +64,8 @@ export default defineConfig({
       },
     }),
   ],
-  build: { modulePreload: { polyfill: false } },
+  build: {
+    modulePreload: { polyfill: false },
+    rolldownOptions: { input: ["index.html", "sync.html"] },
+  },
 });
