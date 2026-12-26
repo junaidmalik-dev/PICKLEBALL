@@ -84,7 +84,7 @@ External services: a static host, Google (optional), GitHub.
 | 5 | A tripod cannot stand far enough back on shared courts | High | Ultra-wide lens, smaller ball | Test fence mounts; include placement in the device check |
 | 6 | WebGPU runtime files exceed the host's file limit | Certain on Cloudflare Pages with standard files | Slower model or another host | Decide in Phase 0 |
 | 7 | iPhone deletes match history | Medium in the browser, low when installed | Lost history | Install prompt, export, persistent storage |
-| 8 | Google sign-in fails in the installed iPhone app | Unknown | No sync in the installed app. Safari cannot stand in, because it does not share the saved matches | Test on JM's iPhone; sign in by redirect if it fails |
+| 8 | Google sign-in fails in the installed iPhone app | Unknown | No sync in the installed app. Safari cannot stand in, because it does not share the saved matches | JM's first real copy worked on 2026-12-26, but whether from the installed app or a browser is not recorded; sign in by redirect if the installed app fails |
 | 9 | No suitably licensed ball tracker trained on pickleball | See model evaluation | Training and labelling needed | Replaceable providers; start with the best general tracker and measure it |
 | 10 | Too little footage to validate a rule | High | Rules stay at observe or assist | Say so in the app; collect with consent |
 | 11 | Players trust a wrong call | Medium | Disputes, lost trust | Gates, easy overturn, plain wording on limits |
