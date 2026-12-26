@@ -32,7 +32,9 @@ test.beforeEach(async ({ page, browserName }) => {
         this.timer = window.setInterval(() => this.piece(), interval);
       }
       piece() {
-        this.dispatchEvent(new BlobEvent("dataavailable", { data: new Blob(["piece"]) }));
+        // Not a BlobEvent, which WebKit lacks when its own recorder is switched off.
+        const data = new Blob(["piece"]);
+        this.dispatchEvent(Object.assign(new Event("dataavailable"), { data }));
       }
       stop() {
         clearInterval(this.timer);
