@@ -37,7 +37,7 @@ export function VideoDialog({
           Nothing is recorded unless you tap Record. Videos stay on this phone, and use about 60
           MB a minute.
         </li>
-        <li>The camera does not make calls. You still tap who won each rally.</li>
+        <li>The camera does not make calls or keep score.</li>
         <li>Tell everyone nearby if you will record, and point it at your own court only.</li>
         <li>Turn the phone sideways for the widest view. Video uses more battery.</li>
       </ul>

@@ -38,7 +38,7 @@ export default defineConfig({
     VitePWA({
       registerType: "prompt",
       injectRegister: null,
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },
+      workbox: { globPatterns: ["**/*.{js,mjs,css,html,svg,png,woff2}"] },
       manifest: {
         id: "/",
         name: "Pickleball AI",

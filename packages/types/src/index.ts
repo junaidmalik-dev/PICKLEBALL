@@ -80,6 +80,8 @@ export type ScoreState = z.infer<typeof scoreStateSchema>;
 
 export const sourceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("person") }),
+  /** A player called the score aloud, and this model heard it. */
+  z.strictObject({ kind: z.literal("voice"), model: z.string().min(1).max(80) }),
   z.strictObject({
     kind: z.literal("rule_engine"),
     ruleId: z.string().min(1),
@@ -93,6 +95,8 @@ export type Source = z.infer<typeof sourceSchema>;
 export const confidenceSchema = z.discriminatedUnion("basis", [
   z.strictObject({ basis: z.literal("person") }),
   z.strictObject({ basis: z.literal("deterministic") }),
+  /** How well the sound matched the call: 0 is best. Not a probability. */
+  z.strictObject({ basis: z.literal("heard"), match: z.number() }),
   z.strictObject({
     basis: z.literal("calibrated"),
     value: z.number().min(0).max(1),

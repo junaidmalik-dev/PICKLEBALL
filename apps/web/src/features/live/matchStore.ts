@@ -4,6 +4,7 @@ import {
   fold,
   type Command,
   type FoldedMatch,
+  type HeardCall,
   type Names,
 } from "@pickleball/match-state";
 import { StaleLogError, type Storage } from "@pickleball/storage";
@@ -56,12 +57,12 @@ export function createMatchStore(matchId: string, { storage, announce }: Service
   }
 
   /** Stores the event first, then shows it. Returns whether it happened. */
-  async function run(command: Command): Promise<boolean> {
+  async function run(command: Command, heard?: HeardCall): Promise<boolean> {
     const { events, folded } = store.getState();
     if (busy || !folded) return false;
     busy = true;
     try {
-      const decision = decide(events, command, { now: Date.now(), newId: newId() });
+      const decision = decide(events, command, { now: Date.now(), newId: newId(), heard });
       if (!decision.ok) {
         store.setState({ problem: decision.reason });
         return false;
@@ -80,7 +81,10 @@ export function createMatchStore(matchId: string, { storage, announce }: Service
       });
       clearTimeout(guardTimer);
       guardTimer = setTimeout(() => store.setState({ guarded: false }), TAP_GUARD_MS);
-      if (command.type !== "answer_ends") {
+      if (heard && after.state.phase === "ready" && !endsJustDue) {
+        // The server has just said it, and is about to serve.
+        announce("");
+      } else if (command.type !== "answer_ends") {
         announce(announcement(after, endsJustDue), isRally ? ANNOUNCE_DELAY_MS : 0);
       }
       return true;

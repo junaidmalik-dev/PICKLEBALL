@@ -69,6 +69,7 @@ The brief asks for twelve independent packages. All twelve boundaries stay, but 
 | `storage` | Dexie database, migrations, export, import, deletion | types | 1 |
 | `audio` | Voice choice, speech timing, mute, number wording | nothing | 1 |
 | `apps/web` | Application interface | all | 1 |
+| `listener` | Sound → called score, with a small speech model. Knows nothing about the match | nothing | 3 |
 | `google` | Sign-in, workbook creation, sync queue | types, storage | 2 |
 | `camera-engine` | Capture, settings, frame timing, metrics, movement detection | types | 3 |
 | `vision-engine` | Provider interfaces, model loading, worker, court geometry | types | 3 |
@@ -175,6 +176,16 @@ A review that settles nothing means the ball was in, because the rulebook gives 
 The kitchen line is treated differently on a serve; [RULES_MATRIX.md](RULES_MATRIX.md) holds that logic.
 
 **Stages.** Each rule has a flag, set per camera position and device class: `off` → `observe` → `assist` → `auto`. All start at `off`. Promotion needs the evidence in [TEST_PLAN.md](TEST_PLAN.md) §6, recorded in the repository with the model version. A new model version returns the rule to `observe`.
+
+### Called scores
+
+The server calls the score before each serve, so the call shows how the last rally ended. The path is separate from the camera:
+
+1. An audio worklet passes sound to a worker, which runs the model in `listener`.
+2. `match-state` works out what the call means for this match (`meaningOf`). A repeat does nothing. A call one rally ahead becomes an ordinary `rally_ended` event. A call further ahead waits until a second call agrees, then becomes a `score_set`.
+3. The match store saves the event before the screen changes. Undo works as it does for a tap.
+
+The model never sets a score. It can only choose between results the rules allow. This is input from a player, like a tap, so the rule stages in [TEST_PLAN.md](TEST_PLAN.md) §6 do not apply. It is off until the user turns it on, and is labelled a trial until it has been measured on a court.
 
 ## 7. Model providers
 

@@ -161,3 +161,49 @@ export function scoreProblem(config: MatchConfig, score: ScoreState): string | n
   }
   return null;
 }
+
+/**
+ * What was seen or heard as the next serve was made, or the final score as called
+ * after the last rally. Leave out anything not known.
+ */
+export interface NextServe {
+  team?: TeamId;
+  side?: CourtSide;
+  serverId?: string;
+  /** The score as called, in the order of `scoreCall`. */
+  call?: readonly number[];
+}
+
+const sameCall = (heard: readonly number[], call: readonly number[]) =>
+  heard.length === call.length && heard.every((n, i) => n === call[i]);
+
+/**
+ * SCO-NEXT-SERVE: the rally results that fit the serve that followed. One result
+ * means the winner is known. None means a rally was missed or a reading is wrong.
+ * More than one means there is not enough to decide. null is a replay.
+ *
+ * This only narrows down the result. It does not change a score.
+ */
+export function rallyResultsMatching(
+  config: MatchConfig,
+  before: ScoreState,
+  seen: NextServe,
+): (TeamId | null)[] {
+  return ([before.servingTeam, otherTeam(before.servingTeam), null] as const).filter((winner) => {
+    const after = applyRally(config, before, winner);
+    const call = scoreCall(after);
+    if (gameWinner(config.format, after.points) !== null) {
+      // No serve follows the last rally of a game, but its final score may be called,
+      // often without the server number.
+      const { call: heard, side, serverId, team } = seen;
+      if (!heard || side !== undefined || serverId !== undefined) return false;
+      return (team ?? winner) === winner && (sameCall(heard, call) || sameCall(heard, call.slice(0, 2)));
+    }
+    return (
+      (seen.team === undefined || seen.team === after.servingTeam) &&
+      (seen.side === undefined || seen.side === servingSide(after)) &&
+      (seen.serverId === undefined || seen.serverId === after.serverId) &&
+      (seen.call === undefined || sameCall(seen.call, call))
+    );
+  });
+}

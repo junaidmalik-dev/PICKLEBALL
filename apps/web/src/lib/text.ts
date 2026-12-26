@@ -66,6 +66,7 @@ export function eventName(entry: TimelineEntry, state: MatchState, names: Names)
       return server ? `${result} (${server} served)` : result;
     }
     case "score_set":
+      if (event.payload.reason === "missed_calls") return "Caught up with the called score";
       return event.payload.reason === "technical_foul" ? "Technical foul" : "Score corrected";
     case "event_voided":
       return "Undo";

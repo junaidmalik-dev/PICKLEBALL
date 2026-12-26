@@ -121,6 +121,10 @@ A new model version, a changed threshold or a new camera position starts again a
 
 Phase 1 needs at least one iPhone and one Android phone, each tested in the browser and installed to the home screen. The model list and minimum versions belong to [DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md). For camera phases, each device runs a full 30-minute session outdoors, recording frame rate, latency, temperature warnings and battery use.
 
+### Called scores
+
+On each phone, on a real court: turn on "Voice", play one game with the server calling the score, and count calls made, calls caught, wrong changes and calls that needed a tap. Repeat with the app installed, with video on, with another court in play, and with the phone at both ends. Note how long the first start takes and whether the phone gets hot.
+
 ## 8. Reporting
 
 Each phase ends with a short report in `docs/reports/`: commands run, tests passed and failed, devices used, unresolved issues and next steps. Skipped or failing tests are listed, never left out.

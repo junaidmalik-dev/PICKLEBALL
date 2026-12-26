@@ -108,6 +108,17 @@ Full output: [`geometry_results.txt`](../ml/feasibility/geometry_results.txt).
 
 For comparison, [SwingVision](https://apps.apple.com/US/app/id989461317) already offers single-phone pickleball line calls in a native iPhone app, so the idea is commercially plausible. We found no independent accuracy figure for it. Hawk-Eye's often-quoted 3.6 mm error comes from a dedicated installed system and is not a fair target.
 
+## 5a. Hearing called scores
+
+| Option | Decision | Why |
+|---|---|---|
+| Safari's own speech recognition | No | May send sound to Apple without saying so. An [open bug](https://bugs.webkit.org/show_bug.cgi?id=321436) reports that it stops giving results on iOS 27, including after the phone speaks |
+| sherpa-onnx keyword model, GigaSpeech, 3.3M parameters | **Used** | 5.3 MB, Apache-2.0. Runs in the browser with ONNX Runtime Web |
+| sherpa-onnx streaming zipformer, 20M | No | 43 MB, over the host's file limit. It returned nothing usable for lone numbers in our trial, for a reason we did not look into |
+| Moonshine tiny | Not tried | MIT, but over 100 MB in the form we found |
+
+Version `sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`, int8 files. The model card says Apache-2.0. It was trained on GigaSpeech, whose own terms should be read before any commercial use. The runtime is ONNX Runtime Web 1.20.1 on plain WebAssembly, because later versions are reported to fail on iOS 26 ([DEVICE_COMPATIBILITY.md](DEVICE_COMPATIBILITY.md) §4). Results: [voice calls report](reports/voice-calls.md).
+
 ## 6. Licences and training data
 
 An MIT or Apache licence on code does not settle the rights in the video a model was trained on. The published tennis, badminton and table tennis models mostly learned from broadcast or online footage. We have not confirmed that their weights can be redistributed.
@@ -136,7 +147,17 @@ The only role worth testing later is describing a clip after a rally. Neither mo
 
 No footage has been supplied. Everything above is what can be concluded without it.
 
-**First look (about 40 minutes of filming)**
+**Smallest first step: one full game** (see section 10)
+
+- Phone horizontal on a tripod behind the baseline, as high as is safe, main lens, whole court in view. It must not move during the game.
+- 1080p at 30 fps is enough for this step, because it looks at players rather than the ball. Sound on.
+- Record without stopping, from before the first serve until after the last rally, at a normal pace.
+- The server calls the score out loud before every serve, as the rules already ask.
+- Afterwards, write down the format, who served first and the final score.
+
+The called scores give the true result of each rally, so nobody has to label the video by hand from nothing. One game shows whether the idea works. It cannot prove an accuracy figure.
+
+**First look at line calls (about 40 minutes of filming)**
 
 | Clip | Length | Purpose |
 |---|---|---|
@@ -164,3 +185,41 @@ Camera settings: phone horizontal, 1080p at 60 fps, main lens, stabilisation off
 - No phone run of any model, and no WebGPU timing.
 - Published weights were not downloaded: they sit on hosts this work could not reach.
 - The simulation does not cover the near kitchen line, foot position or blur.
+
+## 10. A shorter route to an automatic score
+
+Added 2026-12-26. Keeping score does not need line calls. **The next serve already shows who won the last rally**, because the rules fix who serves next, from which side, and what score is called. The logic is rule [SCO-NEXT-SERVE](RULES_MATRIX.md#sco-next-serve).
+
+**Measured** by checking every score a game to 11 can reach, up to 13 points each. The share of scores where the clue always settles who won, if every reading is right and no rally is replayed:
+
+| What the app can tell at the next serve | Singles | Doubles, rally scoring | Doubles, side-out |
+|---|---|---|---|
+| Which end serves | 100% | 100% | 55% |
+| Which end, and left or right | 100% | 100% | 55% |
+| Which end, side and which partner | 100% | 100% | 100% |
+| The called score alone | 100% | 89% | 100% |
+
+These are facts about the rules, **not detection accuracy**. With replays, the end alone settles almost nothing, but end and side together match the figures above.
+
+Ordinary doubles is the hard case. When the first server wins, they switch sides and serve again. When they lose, their partner serves from that same spot. The camera then has to tell partners apart, or hear the score.
+
+**Why this is easier than line calls**
+
+- It looks at people, not a 6 px ball. A player at the far baseline is about 137 px tall at 1080p (**simulated**, phone 2.5 m high), and left and right servers are about 230 px apart.
+- It works at 30 fps, and a few frames per second may be enough. YOLOX-Nano took 22 ms per frame on a cloud machine (section 2). Speed on a phone is **untested**.
+- Paddle sound may help mark when a rally starts and ends. In padel, a related sport, sound alone found hits with [F1 of 92%](https://openaccess.thecvf.com/content/CVPR2024W/CVsports/papers/Decorte_Multi-Modal_Hit_Detection_and_Positional_Analysis_in_Padel_Competitions_CVPRW_2024_paper.pdf) (**published**). Pickleball is **untested**, and neighbouring courts will confuse it.
+
+**What it cannot do**
+
+- The score updates when the next serve starts, not when the rally ends.
+- The last rally of a game has no next serve, so someone must call the final score or confirm the end of the game.
+- It never explains why a rally was won, and it follows the players' own calls instead of judging them.
+- Mistakes add up. If each reading is right 95% of the time, a 40-rally game comes out fully right about 13% of the time. At 99% it is about 67%. So the camera and the called score should check each other, and disagreement should ask the players.
+
+**Data search.** We found no openly licensed set of full pickleball matches with serves or rally winners marked. The public projects we could read either report no rally accuracy or tested on about a minute of video. One [badminton project](https://github.com/seafood-rice/Good-Badminton/pull/39) that tried to learn winners from video rejected its own model as not accurate enough. Small image sets for players, paddles and courts exist (section 4). Player detectors are already trained on people, so footage is needed first to test this route, not to train it.
+
+**Order of work**
+
+1. One filmed game, with the score called aloud.
+2. Run player detection on it and count how often it reads the server's end, side and identity correctly.
+3. Compare with the called score. If the readings are good, show them in the app without changing the score, then ask players to confirm, then apply automatically once [TEST_PLAN.md](TEST_PLAN.md) §6 is met.

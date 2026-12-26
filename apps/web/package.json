@@ -14,10 +14,12 @@
     "@fontsource/barlow-condensed": "6.0.0",
     "@pickleball/audio": "workspace:*",
     "@pickleball/camera-engine": "workspace:*",
+    "@pickleball/listener": "workspace:*",
     "@pickleball/match-state": "workspace:*",
     "@pickleball/scoring-engine": "workspace:*",
     "@pickleball/storage": "workspace:*",
     "@pickleball/types": "workspace:*",
+    "onnxruntime-web": "1.20.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zustand": "5.1.1"

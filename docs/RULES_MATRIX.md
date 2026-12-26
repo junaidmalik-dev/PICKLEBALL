@@ -9,11 +9,11 @@ How each pickleball rule maps to what a phone on a tripod could observe, and who
 
 ## Summary
 
-There are 76 rows. The highest stage planned for each is:
+There are 77 rows. The highest stage planned for each is:
 
 | Stage | Rows | Meaning |
 |---|---|---|
-| auto | 26 | The app may apply it. 16 of these are scoring and game logic with no camera involved. The other 10 use the camera and must first pass validation. |
+| auto | 27 | The app may apply it. 16 of these are scoring and game logic with no camera involved. The other 11 use the camera or voice and must first pass validation. |
 | assist | 18 | The app suggests, a person confirms. |
 | observe | 6 | Logged silently and compared with human calls. Not shown as a call. |
 | manual only | 26 | A person decides. The app records it and applies the consequence. |
@@ -101,6 +101,7 @@ Implemented in manual scoring: SCO-SIDEOUT-POINT, SCO-RALLY-POINT, SCO-WIN, SCO-
 | Id | Rule | 2027 reference | Highest stage planned |
 |---|---|---|---|
 | [SCO-SIDEOUT-POINT](#sco-sideout-point) | Side-out scoring | 4.A | auto |
+| [SCO-NEXT-SERVE](#sco-next-serve) | Rally winner from the next serve | From 4.A, 5.A, 5.B, 14.A | auto |
 | [SCO-RALLY-POINT](#sco-rally-point) | Rally scoring | 14.A.1, 14.A.2 | auto |
 | [SCO-WIN](#sco-win) | Winning a game | 4.B, 15.C, 15.C.1 and more | auto |
 | [SCO-MATCH](#sco-match) | Match format and changing ends between games | 4.C, 15.C.1, 15.C.2 and more | auto |
@@ -246,6 +247,23 @@ Pure logic. These rows need a confirmed rally result, never a camera.
 | Implementation status | Implemented in manual scoring, Phase 1. No camera is involved, so there is no stage flag. Tests: `packages/match-state/test/scoring-examples.test.ts`. Highest stage planned: auto |
 | Known limitations | Only as good as the confirmed rally winner. |
 | Human review | A person can correct any result; the correction is a new event. |
+
+### SCO-NEXT-SERVE
+
+**Working out who won a rally from the serve that follows**
+
+| | |
+|---|---|
+| Official rule reference | Follows from 4.A, 5.A, 5.B and 14.A. It is not a rule of its own. |
+| Interpretation | The rules fix who serves next, from which side, and what score is called. Read backwards, the next serve shows who won the last rally. |
+| Required observations | Singles and rally-scoring doubles: which end serves, and from which side. Side-out doubles: also which partner serves, or the called score. |
+| Detection method | `rallyResultsMatching` in `packages/scoring-engine`. It takes readings from the camera or the voice. It does not make them. |
+| Match formats | Singles, doubles |
+| Confidence required | The logic is exact. The readings need validation by the gates in [TEST_PLAN.md](TEST_PLAN.md) §6. |
+| Test cases | First server wins or loses: the next serve comes from the same place, so the partner or the call has to settle it. Tied rally score: the call alone cannot settle it. |
+| Implementation status | Logic implemented and tested: `packages/match-state/test/next-serve.test.ts`. **No camera or voice reading feeds it yet, so it does not affect any score.** Stage: off. Highest stage planned: auto |
+| Known limitations | The result arrives only at the next serve. The last rally of a game has no next serve, so only a called final score can settle it. A wrong or missed reading carries forward until corrected. It assumes players serve in the correct order. |
+| Human review | Needed when no result or more than one result fits, and for the last rally of a game. |
 
 ### SCO-RALLY-POINT
 

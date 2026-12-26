@@ -10,6 +10,7 @@ import { newId } from "../../lib/id";
 import { useWakeLock } from "../../lib/useWakeLock";
 import { Button, Heading, Page } from "../../ui/controls";
 import { GameOver, NextGame } from "./GameOver";
+import { useVoice, VoiceDialog, VoiceLine, VoiceStatus } from "./listening/Voice";
 import { createMatchStore, type MatchStore } from "./matchStore";
 import { MoreDialog } from "./MoreDialog";
 import { TimeoutView } from "./TimeoutView";
@@ -51,6 +52,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
   const { problem, guarded } = useStore(match.store);
   const [showMore, setShowMore] = useState(false);
   const [askVideo, setAskVideo] = useState(false);
+  const [askVoice, setAskVoice] = useState(false);
   const [camera] = useState(() => new Camera(navigator.mediaDevices));
   const video = useSyncExternalStore(camera.subscribe, camera.getState);
   const [recorder] = useState(
@@ -65,6 +67,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
     recorder.stop();
     camera.stop();
   });
+  const voice = useVoice(match, folded, video);
   const showVideo = video.status !== "off";
   const over = phase === "match_over" || phase === "closed";
   useEffect(() => {
@@ -92,6 +95,13 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
           : (outcomeText(state) ?? result)}
       </p>
       <Notices match={match} problem={problem} endsDue={state.endChange === "due"} />
+      <VoiceStatus voice={voice} />
+      {voice.text && phase !== "ready" && (
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white p-2">
+          <VoiceLine voice={voice} />
+          <Button onClick={voice.stop}>Stop voice</Button>
+        </div>
+      )}
 
       {showVideo && phase !== "ready" && (
         <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white p-2">
@@ -110,7 +120,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
           className={`grid flex-1 grid-cols-2 gap-2 ${
             showVideo
               ? "video-digits grid-rows-[auto_auto_1fr_auto] landscape:grid-cols-[minmax(8.5rem,22vw)_1fr_minmax(8.5rem,22vw)] landscape:grid-rows-[1fr_auto_auto]"
-              : "grid-rows-[auto_1fr_auto] landscape:grid-cols-[1fr_minmax(11rem,22vw)_1fr] landscape:grid-rows-[1fr_auto]"
+              : "grid-rows-[auto_1fr_auto] landscape:grid-cols-[1fr_minmax(13rem,22vw)_1fr] landscape:grid-rows-[1fr_auto]"
           }`}
         >
           {showVideo && (
@@ -133,6 +143,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             <p className="min-h-6 text-base leading-tight" data-testid="result">
               {result}
             </p>
+            <VoiceLine voice={voice} />
             <p
               className={`font-score leading-none font-bold whitespace-nowrap ${showVideo ? "text-4xl" : "text-5xl"}`}
               data-testid="call"
@@ -146,8 +157,8 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
           <TeamPanel team="a" {...{ folded, names, guarded, showVideo }} onWin={() => endRally("a")} />
           <TeamPanel team="b" {...{ folded, names, guarded, showVideo }} onWin={() => endRally("b")} />
           <div
-            className={`col-span-2 grid grid-cols-4 gap-2 landscape:col-span-1 landscape:col-start-2 ${
-              showVideo ? "landscape:row-start-3" : "landscape:row-start-2 landscape:grid-cols-2"
+            className={`col-span-2 grid grid-cols-3 gap-1 min-[360px]:grid-cols-5 min-[376px]:gap-2 landscape:col-span-1 landscape:col-start-2 ${
+              showVideo ? "landscape:row-start-3" : "landscape:row-start-2 landscape:grid-cols-3"
             }`}
           >
             <LiveButton
@@ -162,6 +173,9 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             <LiveButton onClick={() => (showVideo ? turnOff() : setAskVideo(true))}>
               {showVideo ? "Stop video" : "Video"}
             </LiveButton>
+            <LiveButton onClick={() => (voice.text ? voice.stop() : setAskVoice(true))}>
+              {voice.text ? "Stop voice" : "Voice"}
+            </LiveButton>
             <LiveButton onClick={() => setShowMore(true)}>More</LiveButton>
           </div>
         </main>
@@ -173,6 +187,16 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             void camera.start(options);
           }}
           onClose={() => setAskVideo(false)}
+        />
+      )}
+      {askVoice && phase === "ready" && (
+        <VoiceDialog
+          serverNumber={state.score!.serverNumber !== null}
+          onStart={() => {
+            setAskVoice(false);
+            voice.start();
+          }}
+          onClose={() => setAskVoice(false)}
         />
       )}
       {showMore && phase === "ready" && (
@@ -199,7 +223,7 @@ function LiveButton({
       onClick={() => {
         if (!disabled) onClick();
       }}
-      className="min-h-16 min-w-16 rounded-lg border-2 border-white bg-ink px-1 text-lg leading-tight font-semibold text-white"
+      className="min-h-16 min-w-16 rounded-lg border-2 border-white bg-ink px-1 text-base leading-tight font-semibold text-white"
     >
       {children}
     </button>
