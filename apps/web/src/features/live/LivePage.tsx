@@ -137,11 +137,14 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             aria-hidden="true"
             className={`col-span-2 flex flex-col items-center justify-center text-center landscape:col-span-1 landscape:col-start-2 ${
               showVideo
-                ? "landscape:row-start-2 landscape:flex-row landscape:flex-wrap landscape:gap-x-4"
+                ? "landscape:row-start-2 landscape:flex-row landscape:flex-wrap landscape:gap-x-3"
                 : "landscape:row-start-1"
             }`}
           >
-            <p className="min-h-6 text-base leading-tight" data-testid="result">
+            <p
+              className={`min-h-6 text-base leading-tight ${showVideo ? "landscape:min-h-0 landscape:text-sm" : ""}`}
+              data-testid="result"
+            >
               {result}
             </p>
             <VoiceLine voice={voice} />
@@ -151,7 +154,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
               </p>
             )}
             <p
-              className={`figures leading-none whitespace-nowrap ${showVideo ? "text-4xl" : "text-6xl [@media(max-height:330px)]:text-5xl"}`}
+              className={`figures leading-none whitespace-nowrap ${showVideo ? "text-4xl [@media(max-height:330px)]:text-3xl" : "text-6xl [@media(max-height:330px)]:text-5xl"}`}
               data-testid="call"
             >
               {callText(state)}

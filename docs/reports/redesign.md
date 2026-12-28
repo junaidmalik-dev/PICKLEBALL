@@ -38,7 +38,7 @@ Colours are in `apps/web/src/styles.css`. Text uses the phone's own typeface; sc
 |---|---|
 | `pnpm typecheck`, `pnpm lint` | Pass |
 | `pnpm test` | 172 passed, 0 failed |
-| `pnpm test:e2e --project "chromium-*"` | 83 passed, 1 skipped (digit size, landscape only), 2 failed: one test, upright and sideways, looked for a figure that the new page shows twice. The test now names the one it means, and passes. The whole suite was not run again locally |
+| `pnpm test:e2e --project "chromium-*"` | 83 passed, 1 skipped (digit size, landscape only), 2 failed: one test, upright and sideways, looked for a figure that the new page shows twice. The test now names the one it means, and passes. The whole suite was not run again locally. GitHub Actions then found that a wider typeface squeezed the video on a 640 × 300 screen; the text beside it is now smaller there |
 | Accessibility checks (axe) | Pass on every screen |
 | WebKit | Runs in GitHub Actions |
 
