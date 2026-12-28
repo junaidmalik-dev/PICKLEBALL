@@ -47,7 +47,7 @@ Built in slices, each usable:
 
 ## Phase 2: Google Sheets
 
-**Status, 2026-12-26:** built, and tested against a stand-in for Google. Not yet tried with a real Google account or on a phone. See the [report](reports/google-sheets.md).
+**Status, 2026-12-26:** live. JM copied a match to a real Google Sheet and reports that it works. The duplicate, offline and expired sign-in tests have passed only against a stand-in for Google, so the exit condition is not met yet. See the [report](reports/google-sheets.md).
 
 **Needs from JM:** a Google Cloud project for the sign-in client, and a published privacy policy page.
 

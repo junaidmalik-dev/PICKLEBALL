@@ -1,6 +1,6 @@
 # Report: Google Sheets sync
 
-Date: 2026-12-26. Status: **built and tested against a stand-in for Google. Not yet tried with a real Google account, a real workbook or a phone.** The exit condition for Phase 2, passing against a real workbook, is not met.
+Date: 2026-12-26. Status: **live, and one real copy works.** The failure tests have passed only against a stand-in for Google, so the exit condition for Phase 2, passing them against a real workbook, is not met.
 
 ## What it does
 
@@ -28,10 +28,14 @@ Run on 2026-12-26, on a cloud Linux machine.
 
 The stand-in applies the same requests as Google Sheets, but it was written from Google's documentation, so a wrong reading of that would not show up in these tests.
 
+## Real use
+
+2026-12-26: JM's first try was refused with "Error 403: access_denied", because the Google account was not listed as a test user. After that was corrected, JM reported that the copy works. The phone or browser, and whether the app was opened from the home screen, were not recorded.
+
 ## Not tested
 
-- A real sign-in and a real workbook.
-- The pop-up on an iPhone, in Safari and in the installed app. This is the largest open risk.
+- The pop-up in Safari and in the installed iPhone app, each on record. This is the largest open risk.
+- Lost internet, an expired sign-in and a second copy against a real workbook.
 
 ## Known limits
 
@@ -53,7 +57,7 @@ Google deletes a client that has not been used for six months, after an email wa
 
 ## Next steps
 
-1. Copy one real match on the iPhone, in Safari and in the installed app. If the pop-up fails there, sign in by redirect instead.
+1. Confirm a copy on the iPhone, in Safari and in the installed app. If the pop-up fails there, sign in by redirect instead.
 2. Repeat the lost-internet and expired sign-in checks against the real workbook.
 3. Before opening it to everyone: a public privacy policy page, then publish the Google project.
 
