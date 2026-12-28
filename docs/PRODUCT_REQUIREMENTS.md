@@ -59,6 +59,12 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | R39 | Before a camera mode starts, say in one sentence that camera calls are a house rule and ask that all players agree. In games without a referee, the rulebook lets players call only kitchen and service foot faults on opponents (9.B.3, 9.B.4) | 4 |
 | R40 | Optional per-player setting for wheelchair play and a two-bounce allowance, so the app does not call false faults | 4 |
 
+### Info page
+
+| ID | Requirement | Phase |
+|---|---|---|
+| R43 | A public page at `/about` says in plain words what the app does, how to get it, and what it cannot do yet. Update it whenever a feature is added or its limits change | 1 |
+
 ### Live match
 
 | ID | Requirement | Phase |

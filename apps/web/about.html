@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta
+      name="description"
+      content="Pickleball AI is a free scorekeeper for your phone. See what it does and how to get it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pickleball AI: a free pickleball scorekeeper" />
+    <meta
+      property="og:description"
+      content="It keeps the score, who serves, and from which side. No account needed."
+    />
+    <meta property="og:url" content="https://pickleball.thejmmalik.workers.dev/about" />
+    <meta
+      property="og:image"
+      content="https://pickleball.thejmmalik.workers.dev/icons/icon-512.png"
+    />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/about.css" />
+    <title>About · Pickleball AI</title>
+  </head>
+  <!-- Plain HTML with no script, so it opens fast when someone is sent the link. -->
+  <body>
+    <header class="on-dark bg-court text-white">
+      <div class="band pt-4">
+        <p class="font-score text-2xl font-bold">Pickleball AI</p>
+        <div class="mt-8 grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <h1 class="font-score text-5xl leading-none font-bold text-balance sm:text-6xl">
+              It remembers the score, so you can just play
+            </h1>
+            <p class="mt-4 max-w-prose text-xl">
+              A free scorekeeper for your phone. It keeps the score, who serves, and from which side,
+              so nobody on court has to remember.
+            </p>
+            <a
+              href="/"
+              class="mt-6 inline-flex min-h-16 items-center rounded-xl bg-ball px-8 text-2xl font-bold text-ink"
+            >
+              Open the app
+            </a>
+            <p class="mt-3">No account, no ads, nothing to pay.</p>
+          </div>
+          <img
+            src="/about/match.png"
+            width="1520"
+            height="704"
+            alt="The match screen on a phone held sideways. Each team has a large score and a “Won the rally” button. Between them are the score call and the name of the player who serves."
+            class="h-auto w-full rounded-3xl border-8 border-ink bg-ink"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="get" class="band">
+        <h2 id="get">How to get it</h2>
+        <p class="mt-2 max-w-prose text-lg">
+          It opens in your web browser. You will not find it in the App Store or Google Play.
+        </p>
+        <div class="mt-6 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
+          <img
+            src="/about/qr.svg"
+            width="200"
+            height="200"
+            alt="QR code that opens the app"
+            class="size-50 rounded-xl border-2 border-line"
+          />
+          <div>
+            <p class="text-lg">Go to this address, or point a phone’s camera at the code:</p>
+            <a
+              href="https://pickleball.thejmmalik.workers.dev"
+              class="mt-1 inline-block py-2 text-xl font-bold break-words underline sm:text-2xl"
+              >pickleball.<wbr />thejmmalik.<wbr />workers.dev</a
+            >
+          </div>
+        </div>
+
+        <h3 class="mt-10">Put it on your home screen</h3>
+        <p class="mt-1 max-w-prose text-lg">
+          Do this before your first match. It then opens like any other app, and your phone is less
+          likely to clear your saved matches.
+        </p>
+        <div class="mt-5 grid gap-8 md:grid-cols-2">
+          <div>
+            <h4>iPhone</h4>
+            <ol>
+              <li>Open the address in Safari.</li>
+              <li>Tap Share. If you do not see it, tap the button with three dots first.</li>
+              <li>Tap “Add to Home Screen”, then “Add”. You may have to scroll, or tap “View More”.</li>
+              <li>Open it once from the new icon while you have internet. After that it works without.</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Android</h4>
+            <ol>
+              <li>Open the address in Chrome.</li>
+              <li>Tap the menu with three dots.</li>
+              <li>Tap “Add to Home screen” or “Install app”, and follow the steps.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="use" class="bg-ball">
+        <div class="band">
+          <h2 id="use">How to score a match</h2>
+          <ol class="steps mt-6 grid gap-8 md:grid-cols-3">
+            <li>
+              <h3>Tap “New match”</h3>
+              <p>Pick singles or doubles and who serves first. Names are optional.</p>
+            </li>
+            <li>
+              <h3>Tap “Start match”</h3>
+              <p>One game to 11, win by 2, is already set. You can change it under “Match rules”.</p>
+            </li>
+            <li>
+              <h3>Tap the side that won the rally</h3>
+              <p>
+                The app works out the score and the next server, and says the score out loud. Tap
+                “Undo” if you slip.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="more" class="band">
+        <h2 id="more">What else it can do</h2>
+        <dl class="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div>
+            <dt>Listen for the score <span class="tag">Trial</span></dt>
+            <dd>
+              Tap “Voice”, and the server’s call before each serve keeps the score with no taps. It
+              misses some calls, so keep an eye on the screen.
+            </dd>
+          </div>
+          <div>
+            <dt>Film the match</dt>
+            <dd>
+              Tap “Video” to see the court beside the score, and “Record” to save it on your phone.
+              Tell everyone in view first.
+            </dd>
+          </div>
+          <div>
+            <dt>Remember your matches</dt>
+            <dd>
+              Look back at past matches, pick up one you left unfinished, or save them all to a file.
+            </dd>
+          </div>
+          <div>
+            <dt>Copy to Google Sheets <span class="tag">Invited testers only</span></dt>
+            <dd>Finished matches can go into a spreadsheet in your own Google Drive.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="not-yet" class="on-dark bg-ink text-white">
+        <div class="band">
+          <h2 id="not-yet">What it cannot do yet</h2>
+          <p class="mt-3 max-w-prose text-xl">
+            It does not call balls in or out, or spot faults. The camera only shows and records the
+            match, so players still make the calls. Camera calls will be added only if testing shows
+            they can be trusted.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="questions" class="band">
+        <h2 id="questions">Good to know</h2>
+        <dl class="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div>
+            <dt>Does it need the internet?</dt>
+            <dd>
+              Only the first time you open it, the first time you use “Voice”, and to copy to Google
+              Sheets. After that you can score with no signal.
+            </dd>
+          </div>
+          <div>
+            <dt>Who can see my matches and videos?</dt>
+            <dd>
+              Only you. They stay on your phone unless you share them or copy your matches to Google
+              Sheets. Videos are never uploaded.
+            </dd>
+          </div>
+          <div>
+            <dt>Can I lose my matches?</dt>
+            <dd>
+              Yes, if the browser’s data is cleared or you lose the phone. Save a copy under “Settings
+              and data”.
+            </dd>
+          </div>
+          <div>
+            <dt>Which phones does it work on?</dt>
+            <dd>
+              It is made for iPhone and Android. So far it has been tried on an iPhone 15 Pro, and not
+              yet on a real Android phone.
+            </dd>
+          </div>
+        </dl>
+        <a
+          href="/"
+          class="mt-10 inline-flex min-h-16 items-center rounded-xl bg-ink px-8 text-2xl font-bold text-white"
+        >
+          Open the app
+        </a>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-line">
+      <p class="band py-6">
+        Scoring follows the 2027 USA Pickleball rulebook. This app is not made or approved by USA
+        Pickleball.
+      </p>
+    </footer>
+  </body>
+</html>

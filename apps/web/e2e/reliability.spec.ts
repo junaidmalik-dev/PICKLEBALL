@@ -32,6 +32,8 @@ test("opens and scores with no internet after the first visit", async ({ page })
   await rally(page, "a");
   await page.reload();
   await expect(page.getByTestId("call")).toHaveText("1–0–2");
+  await page.goto(`${site.url}about`);
+  await expect(page.getByRole("heading", { name: "How to get it" })).toBeVisible();
 });
 
 test("contacts no other site, and shows no errors", async ({ page, baseURL }) => {

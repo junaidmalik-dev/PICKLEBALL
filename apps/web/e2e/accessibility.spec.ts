@@ -46,6 +46,19 @@ test("every screen passes the automated checks", async ({ page }) => {
   await expectAccessible(page, "settings");
 });
 
+test("the info page passes the automated checks and leads to the app", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "What this app does" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { name: "How to get it" })).toBeVisible();
+  await expectAccessible(page, "about");
+  const { height } = page.viewportSize()!;
+  await page.setViewportSize({ width: 320, height });
+  await expectNoSidewaysScroll(page);
+  await page.getByRole("link", { name: "Open the app" }).first().click();
+  await expect(page.getByRole("link", { name: "New match" })).toBeVisible();
+});
+
 test("live buttons are at least 64 pixels, and fit a small phone", async ({ page }) => {
   const landscape = page.viewportSize()!.width > page.viewportSize()!.height;
   await page.setViewportSize(landscape ? { width: 640, height: 300 } : { width: 360, height: 560 });

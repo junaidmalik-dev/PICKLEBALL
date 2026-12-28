@@ -45,8 +45,8 @@ export default defineConfig({
       injectRegister: null,
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,woff2}"],
-        // The sync page is a page of its own, with its own policy.
-        navigateFallbackDenylist: [/^\/sync/],
+        // These are pages of their own.
+        navigateFallbackDenylist: [/^\/sync/, /^\/about/],
       },
       manifest: {
         id: "/",
@@ -66,6 +66,6 @@ export default defineConfig({
   ],
   build: {
     modulePreload: { polyfill: false },
-    rolldownOptions: { input: ["index.html", "sync.html"] },
+    rolldownOptions: { input: ["index.html", "sync.html", "about.html"] },
   },
 });

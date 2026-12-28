@@ -98,6 +98,7 @@ pickleball/
 │   └── web/                  ●  React, Vite, Tailwind, Zustand, service worker
 │       ├── src/features/     ●  setup, live, history, settings
 │       ├── src/sync/         ●  separate page for Google sign-in (§8), opened at /sync
+│       ├── about.html        ●  public info page with no script, opened at /about
 │       └── e2e/              ●  Playwright
 ├── packages/
 │   ├── types/                ●

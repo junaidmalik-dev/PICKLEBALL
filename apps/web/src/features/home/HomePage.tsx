@@ -48,6 +48,9 @@ export function HomePage() {
           <a href="#/settings" className={buttonClass()}>
             Settings and data
           </a>
+          <a href="/about" className={`${buttonClass()} col-span-2`}>
+            What this app does
+          </a>
         </nav>
         {anyFinished && <InstallHint />}
       </main>
