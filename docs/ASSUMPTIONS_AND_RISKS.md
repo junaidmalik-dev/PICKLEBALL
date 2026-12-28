@@ -11,7 +11,7 @@ Status: draft for review, 2026-12-25.
 | 3 | Start Phase 1 alongside Phase 0 | Yes; manual scoring does not depend on any model | Now |
 | 4 | Who can film two matches | See the list in [ROADMAP.md](ROADMAP.md) | Phase 0 |
 | 5 | Accuracy needed for automatic calls | 98% lower bound on precision | Before Phase 4 |
-| 6 | App name | "Pickleball AI" is a working title; check for existing use | Before public launch |
+| 6 | App name | JM chose DinkIQ on 2026-12-28, with the line "One phone. Every call." JM is registering thedinkiq.com. Moving the app there leaves behind matches saved at the old address, and Google sign-in must be told the new one, so plan the move first. The Google sign-in window may still say Pickleball AI until JM renames it in Google Cloud. No trademark check has been done | Before public launch |
 
 ## 2. Assumptions
 

@@ -109,8 +109,8 @@ export function VoiceLine({ voice }: { voice: Voice }) {
   return (
     <div className="w-full max-w-64">
       <p className="text-base leading-tight font-semibold">{voice.text}</p>
-      <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-line">
-        <span ref={meter} data-testid="loudness" className="block h-full w-0 bg-ball" />
+      <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-raised">
+        <span ref={meter} data-testid="loudness" className="block h-full w-0 rounded-full bg-go" />
       </div>
     </div>
   );
@@ -125,7 +125,7 @@ export function VoiceStatus({ voice }: { voice: Voice }) {
       </p>
       <div role="alert">
         {state.status === "failed" && (
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-white p-2 text-ink">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-white p-2 pl-3 text-black">
             <p className="text-lg font-semibold">{PROBLEMS[state.problem]} Tapping still works.</p>
             <Button onClick={voice.stop}>OK</Button>
           </div>
@@ -145,17 +145,24 @@ export function VoiceDialog({
   onClose: () => void;
 }) {
   return (
-    <Dialog title="Keep score by voice" onClose={onClose}>
-      <ul className="mb-4 list-disc space-y-2 pl-5 text-lg">
-        <li>
-          Before each serve, the server calls the whole score, such as{" "}
-          {serverNumber ? "“four, three, two”" : "“four, three”"}. The app works out who won the
-          rally.
-        </li>
+    <Dialog
+      title="Keep score by voice"
+      onClose={onClose}
+      action={
+        <Button look="primary" className="min-h-16 w-full" onClick={onStart}>
+          Turn on microphone
+        </Button>
+      }
+    >
+      <p className="text-lg">Before each serve, the server calls the whole score:</p>
+      <p className="my-3 rounded-xl bg-black p-4 text-2xl font-bold">
+        {serverNumber ? "“Four, three, two”" : "“Four, three”"}
+      </p>
+      <ul className="list-disc space-y-2 pl-5 text-lg">
         <li>A high beep means the score changed. A low double beep means look at the screen.</li>
         <li>
-          This is a trial. It has not been tested on a court and will miss some calls. Check the
-          score, and tap or undo when it is wrong.
+          This is a trial. It has not been tested on a court and will miss some calls. Tap or undo
+          when the score is wrong.
         </li>
         <li>
           The microphone hears people nearby. Sound is used on this phone only, and is not kept or
@@ -163,9 +170,6 @@ export function VoiceDialog({
         </li>
         <li>The first time, it downloads about 17 MB.</li>
       </ul>
-      <Button look="primary" className="min-h-16 w-full" onClick={onStart}>
-        Turn on microphone
-      </Button>
     </Dialog>
   );
 }

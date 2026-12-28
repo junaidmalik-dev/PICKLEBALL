@@ -28,7 +28,7 @@ Status: draft for review, 2026-12-25. This is the engineering specification. A p
 
 Wheelchair and two-bounce settings can reveal a disability. They are never sent to Google Sheets, never included in CSV, and appear in a JSON export only if the user chooses to include them.
 
-The microphone is used only when the user turns on "Voice" or "Sound in recordings". Both are off each time, and a label shows when either is on. Listening looks for called scores on the phone itself. It keeps no sound and no other words, and it does not identify who spoke. Recorded sound goes only into videos the user records. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
+The microphone is used only when the user turns on "Listen" or "Sound in recordings". Both are off each time, and a label shows when either is on. Listening looks for called scores on the phone itself. It keeps no sound and no other words, and it does not identify who spoke. Recorded sound goes only into videos the user records. There is no face recognition and no identification of players from video. Player tracking labels people "player 1" to "player 4" within a match only.
 
 ## 3. What leaves the phone
 

@@ -1,23 +1,42 @@
 @import "tailwindcss";
 
+/* One file holds every weight and width. */
+@font-face {
+  font-family: "Archivo";
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Black and graphite, so that the score and the video stand out. Each team has one colour. */
 @theme {
-  --color-ink: #0d1b2a;
-  --color-court: #17497d;
-  --color-ball: #dcf247;
-  --color-paper: #f5f7f0;
-  --color-line: #6b7785;
-  --color-alarm: #a11212;
-  --font-score: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --color-card: #1c1c1e;
+  --color-raised: #2c2c2e;
+  --color-edge: #6e6e76;
+  --color-muted: #a9a9b1;
+  --color-go: #3ccb74;
+  --color-team-a: #18793f;
+  --color-team-b: #1c66c2;
+  --color-bar-a: #3ccb74;
+  --color-bar-b: #5aaeff;
+  --color-ball: #e6ee4b;
+  --color-alarm: #ff7b72;
+  --font-sans: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-figures: "Archivo", system-ui, sans-serif;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
+    /* The track behind a choice. Darker inside a dialog. */
+    --choice: var(--color-card);
     -webkit-text-size-adjust: 100%;
     /* Keeps a focused field clear of the fixed "Start match" bar. */
     scroll-padding-bottom: 7rem;
   }
   body {
-    @apply bg-paper text-ink;
+    @apply bg-black text-white;
     overscroll-behavior: none;
   }
   button,
@@ -30,22 +49,24 @@
   summary {
     cursor: pointer;
   }
-  /* Two rings, so that focus shows on light, dark and yellow surfaces. */
+  /* Two rings, so that focus shows on every surface. */
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid white;
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px white;
-  }
-  .on-dark :focus-visible {
-    outline-color: white;
-    box-shadow: 0 0 0 2px var(--color-ink);
+    box-shadow: 0 0 0 2px black;
   }
   h1:focus {
     outline: none;
     box-shadow: none;
   }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
   dialog::backdrop {
-    background: rgb(13 27 42 / 0.7);
+    background: rgb(0 0 0 / 0.7);
   }
 }
 
@@ -54,9 +75,19 @@
     max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
 }
 
-@utility score-digits {
-  font-family: var(--font-score);
+/* Narrow figures, for scores in a line. */
+@utility figures {
+  font-family: var(--font-figures);
+  font-stretch: 80%;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility score-digits {
+  font-family: var(--font-figures);
+  font-stretch: 72%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   line-height: 0.82;
   font-size: var(--digits, min(38vw, 24dvh));

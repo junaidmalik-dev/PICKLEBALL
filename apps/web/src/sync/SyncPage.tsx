@@ -143,7 +143,7 @@ export function SyncPage() {
       setMessage(
         withdrawn
           ? "Disconnected. The app can no longer reach your Google account."
-          : "This phone has forgotten your sheet. To also withdraw the app's permission, remove Pickleball AI in your Google Account, under third-party connections.",
+          : "This phone has forgotten your sheet. To also withdraw the app's permission, remove DinkIQ in your Google Account (it may still be listed as Pickleball AI), under third-party connections.",
       );
     } catch {
       setProblem("This phone could not forget the sheet. Please try again.");
@@ -166,7 +166,7 @@ export function SyncPage() {
 
   if (!GOOGLE_CLIENT_ID) {
     return (
-      <Page title="Google Sheets" home="/">
+      <Page title="Google Sheets" back={{ href: "/", label: "Home" }}>
         <p>Copying to Google Sheets is not available in this version of the app.</p>
       </Page>
     );
@@ -175,7 +175,7 @@ export function SyncPage() {
   const pending = value?.pending ?? 0;
   const workbook = value?.workbook ?? null;
   return (
-    <Page title="Google Sheets" home="/">
+    <Page title="Google Sheets" back={{ href: "/", label: "Home" }}>
       <section className="space-y-3">
         <p>
           Copy your finished matches to a spreadsheet in your own Google Drive. This is optional, and

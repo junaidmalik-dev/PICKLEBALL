@@ -3,7 +3,7 @@ import { teamLabel, type Command, type FoldedMatch, type Names } from "@pickleba
 import { timeoutsPerGame } from "@pickleball/scoring-engine";
 import { TEAM_IDS } from "@pickleball/types";
 import { useSettings } from "../../lib/services";
-import { Button, buttonClass, Dialog } from "../../ui/controls";
+import { Button, Dialog } from "../../ui/controls";
 import { CorrectScore } from "./CorrectScore";
 import type { MatchStore } from "./matchStore";
 
@@ -72,53 +72,69 @@ export function MoreDialog({
   }
   return (
     <Dialog title="More" onClose={onClose}>
-      <Group title="Fix">
-        <Button onClick={() => setView("correct")}>Correct the score</Button>
-        {folded.redoTarget && (
-          <Button onClick={() => run({ type: "redo" })}>Put back what was undone</Button>
-        )}
+      <Group title="Fix a mistake">
+        <Row onClick={() => setView("correct")}>Correct the score</Row>
+        {folded.redoTarget && <Row onClick={() => run({ type: "redo" })}>Put back what was undone</Row>}
+        <Row onClick={() => setView("foul")}>Technical foul</Row>
       </Group>
       <Group title="Time-out">
         {TEAM_IDS.map((team) => {
           const left = allowed - state.timeoutsUsed[team];
           return (
-            <Button
+            <Row
               key={team}
-              aria-disabled={left === 0}
-              className="aria-disabled:border-dashed aria-disabled:font-normal"
-              onClick={() =>
-                left > 0 && run({ type: "start_timeout", team, kind: "standard" })
-              }
+              disabled={left === 0}
+              onClick={() => run({ type: "start_timeout", team, kind: "standard" })}
             >
               {teamLabel(config, team)} ({left} left)
-            </Button>
+            </Row>
           );
         })}
-        <Button onClick={() => run({ type: "start_timeout", team: null, kind: "medical" })}>
-          Medical
-        </Button>
-        <Button onClick={() => run({ type: "start_timeout", team: null, kind: "other" })}>
-          Other break
-        </Button>
+        <Row onClick={() => run({ type: "start_timeout", team: null, kind: "medical" })}>Medical</Row>
+        <Row onClick={() => run({ type: "start_timeout", team: null, kind: "other" })}>Other break</Row>
       </Group>
       <Group title="Match">
-        <Button onClick={() => void save("sound", !sound)}>
-          Voice: {sound ? "on" : "off"}
-        </Button>
-        <Button onClick={() => run({ type: "answer_ends", changed: true })}>Ends changed</Button>
-        <Button onClick={() => setView("foul")}>Technical foul</Button>
-        <Button onClick={() => setView("end")}>End match early</Button>
-        <a href="#/" className={buttonClass()}>
-          Leave, finish later
-        </a>
+        <Row onClick={() => void save("sound", !sound)}>Spoken score: {sound ? "on" : "off"}</Row>
+        <Row onClick={() => run({ type: "answer_ends", changed: true })}>Ends changed</Row>
+        <li>
+          <a href="#/" className={ROW}>
+            Leave, finish later
+          </a>
+        </li>
+        <Row onClick={() => setView("end")}>End match early</Row>
       </Group>
     </Dialog>
   );
 }
 
+const ROW = "flex min-h-13 w-full items-center px-4 text-left text-lg";
+
+const Row = ({
+  disabled = false,
+  onClick,
+  children,
+}: {
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) => (
+  <li>
+    <button
+      type="button"
+      aria-disabled={disabled}
+      className={`${ROW} aria-disabled:text-muted`}
+      onClick={() => {
+        if (!disabled) onClick();
+      }}
+    >
+      {children}
+    </button>
+  </li>
+);
+
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mb-5">
-    <h3 className="mb-2 text-lg font-semibold">{title}</h3>
-    <div className="grid grid-cols-2 gap-2">{children}</div>
+    <h3 className="mb-1.5 font-semibold text-muted">{title}</h3>
+    <ul className="divide-y divide-raised overflow-hidden rounded-xl bg-black">{children}</ul>
   </section>
 );

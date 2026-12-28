@@ -50,12 +50,12 @@ export default defineConfig({
       },
       manifest: {
         id: "/",
-        name: "Pickleball AI",
-        short_name: "Pickleball AI",
+        name: "DinkIQ",
+        short_name: "DinkIQ",
         description: "A free pickleball scorekeeper that works offline.",
         display: "standalone",
-        background_color: "#0d1b2a",
-        theme_color: "#0d1b2a",
+        background_color: "#000000",
+        theme_color: "#000000",
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

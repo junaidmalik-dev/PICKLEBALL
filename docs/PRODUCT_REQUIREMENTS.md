@@ -55,6 +55,7 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | R3 | Enter names, or skip and get "Team 1 / Team 2" | 1 |
 | R4 | Choose side-out or rally scoring, points to win, win-by margin, number of games, and starting server. Defaults: doubles, side-out, one game to 11, win by 2 | 1 |
 | R5 | A match with the defaults starts in three taps or fewer from the first screen | 1 |
+| R44 | From a finished match, set up another with the same players and rules in one tap | 1 |
 | R6 | Choose an officiating mode, limited to what the device and validation support | 3 |
 | R39 | Before a camera mode starts, say in one sentence that camera calls are a house rule and ask that all players agree. In games without a referee, the rulebook lets players call only kitchen and service foot faults on opponents (9.B.3, 9.B.4) | 4 |
 | R40 | Optional per-player setting for wheelchair play and a two-bounce allowance, so the app does not call false faults | 4 |
@@ -70,7 +71,7 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | ID | Requirement | Phase |
 |---|---|---|
 | R7 | Show both scores, serving team, server number where the format has one, server name, and which side to serve from | 1 |
-| R8 | End a rally with one tap on the side that won it | 1 |
+| R8 | End a rally with one tap anywhere on the panel of the side that won it | 1 |
 | R9 | Undo the last action with one tap, repeatedly | 1 |
 | R10 | Set the score, server or positions directly when they are wrong; the correction stays in the history | 1 |
 | R11 | Replay a rally with no point awarded | 1 |

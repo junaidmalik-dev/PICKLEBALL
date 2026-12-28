@@ -9,23 +9,22 @@ import {
 } from "@pickleball/match-state";
 import { TEAM_IDS } from "@pickleball/types";
 import { speaker } from "../../lib/services";
+import { link } from "../../lib/router";
 import { outcomeText } from "../../lib/text";
 import { Button, buttonClass, Choice } from "../../ui/controls";
+import { ScoreCard } from "../../ui/ScoreCard";
 import type { MatchStore } from "./matchStore";
 
 function Result({ state }: { state: MatchState }) {
   return (
-    <>
-      <h2 className="text-3xl font-bold">{outcomeText(state)}</h2>
-      <ul className="space-y-1 text-xl">
-        {state.games.map(({ gameNumber, points }) => (
-          <li key={gameNumber}>
-            {state.config.format.bestOf > 1 && `Game ${gameNumber}: `}
-            {teamLabel(state.config, "a")} {points.a}, {teamLabel(state.config, "b")} {points.b}
-          </li>
-        ))}
-      </ul>
-    </>
+    <div className="space-y-4">
+      <h2 className="text-3xl leading-tight font-bold tracking-tight break-words">{outcomeText(state)}</h2>
+      <div className="rounded-2xl bg-card px-4 py-1.5">
+        <ScoreCard
+          match={{ ...state, points: state.score?.points ?? null }}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -38,19 +37,27 @@ const UndoButton = ({ match }: { match: MatchStore }) => (
 export function GameOver({ match, state }: { match: MatchStore; state: MatchState }) {
   const { phase } = state;
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-      <Result state={state} />
-      {phase === "closed" && state.score && (
-        <p>
-          Stopped at {state.score.points.a}–{state.score.points.b}
-        </p>
-      )}
-      <div className="flex flex-wrap justify-center gap-3">
-        <a href={`#/match/${state.matchId}`} className={`${buttonClass()} min-h-16 px-8`}>
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-6 px-2 landscape:max-w-4xl landscape:flex-row landscape:items-center">
+      <div className="min-w-0 landscape:flex-1">
+        <Result state={state} />
+        {phase === "closed" && state.score && (
+          <p className="mt-3 text-lg">
+            Stopped at {state.score.points.a}–{state.score.points.b}
+          </p>
+        )}
+      </div>
+      <div className="grid grid-cols-2 gap-3 landscape:w-72">
+        <a
+          href={link({ page: "new", matchId: state.matchId })}
+          className={`${buttonClass("primary")} col-span-2 min-h-16 text-xl`}
+        >
+          Play again
+        </a>
+        <a href={`#/match/${state.matchId}`} className={`${buttonClass()} min-h-16`}>
           Match details
         </a>
         <UndoButton match={match} />
-        <a href="#/" className={`${buttonClass()} min-h-16 px-8`}>
+        <a href="#/" className={`${buttonClass()} col-span-2 min-h-16`}>
           Home
         </a>
       </div>
@@ -73,7 +80,7 @@ export function NextGame({
   const won = gamesWon(state.games);
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 space-y-4 rounded-xl bg-paper p-4 text-ink">
+    <main className="mx-auto w-full max-w-xl flex-1 space-y-5 p-2">
       <Result state={state} />
       <p className="text-lg">
         Games: {won.a}–{won.b}. Change ends before the next game.
@@ -112,7 +119,7 @@ export function NextGame({
         </Button>
         <UndoButton match={match} />
       </div>
-      <a href="#/" className="inline-flex min-h-12 items-center underline">
+      <a href="#/" className="inline-flex min-h-12 items-center text-go">
         Leave and finish later
       </a>
     </main>

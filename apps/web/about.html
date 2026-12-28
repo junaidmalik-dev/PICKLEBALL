@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Pickleball AI is a free scorekeeper for your phone. See what it does and how to get it."
+      content="DinkIQ is a free scorekeeper for your phone. See what it does and how to get it."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pickleball AI: a free pickleball scorekeeper" />
+    <meta property="og:title" content="DinkIQ: a free pickleball scorekeeper" />
     <meta
       property="og:description"
       content="It keeps the score, who serves, and from which side. No account needed."
@@ -22,36 +22,36 @@
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/about.css" />
-    <title>About · Pickleball AI</title>
+    <title>About · DinkIQ</title>
   </head>
   <!-- Plain HTML with no script, so it opens fast when someone is sent the link. -->
   <body>
-    <header class="on-dark bg-court text-white">
-      <div class="band pt-4">
-        <p class="font-score text-2xl font-bold">Pickleball AI</p>
-        <div class="mt-8 grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
+    <header class="bg-card">
+      <div class="band pt-5">
+        <p class="font-figures text-2xl font-extrabold tracking-tight [font-stretch:108%]">DinkIQ</p>
+        <div class="mt-8 grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
           <div>
-            <h1 class="font-score text-5xl leading-none font-bold text-balance sm:text-6xl">
-              It remembers the score, so you can just play
+            <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-6xl">
+              One phone. Every call.
             </h1>
-            <p class="mt-4 max-w-prose text-xl">
-              A free scorekeeper for your phone. It keeps the score, who serves, and from which side,
-              so nobody on court has to remember.
+            <p class="mt-4 max-w-prose text-xl text-muted">
+              A free pickleball scorekeeper. It keeps the score, the server and the side, so nobody on
+              court has to remember. You still call the lines.
             </p>
             <a
               href="/"
-              class="mt-6 inline-flex min-h-16 items-center rounded-xl bg-ball px-8 text-2xl font-bold text-ink"
+              class="mt-6 inline-flex min-h-15 items-center rounded-full bg-go px-8 text-xl font-bold text-black"
             >
               Open the app
             </a>
-            <p class="mt-3">No account, no ads, nothing to pay.</p>
+            <p class="mt-3 text-muted">No account, no ads, nothing to pay.</p>
           </div>
           <img
             src="/about/match.png"
             width="1520"
             height="704"
-            alt="The match screen on a phone held sideways. Each team has a large score and a “Won the rally” button. Between them are the score call and the name of the player who serves."
-            class="h-auto w-full rounded-3xl border-8 border-ink bg-ink"
+            alt="The match screen on a phone held sideways. Each team has a panel with a large score, each player’s side and a “Won the rally” button. Between them are the score call and the name of the player who serves."
+            class="h-auto w-full rounded-[2rem] border-8 border-black bg-black"
           />
         </div>
       </div>
@@ -69,13 +69,13 @@
             width="200"
             height="200"
             alt="QR code that opens the app"
-            class="size-50 rounded-xl border-2 border-line"
+            class="size-50 rounded-2xl bg-white p-2"
           />
           <div>
             <p class="text-lg">Go to this address, or point a phone’s camera at the code:</p>
             <a
               href="https://pickleball.thejmmalik.workers.dev"
-              class="mt-1 inline-block py-2 text-xl font-bold break-words underline sm:text-2xl"
+              class="mt-1 inline-block py-2 text-xl font-bold break-words text-go sm:text-2xl"
               >pickleball.<wbr />thejmmalik.<wbr />workers.dev</a
             >
           </div>
@@ -107,7 +107,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="use" class="bg-ball">
+      <section aria-labelledby="use" class="bg-card">
         <div class="band">
           <h2 id="use">How to score a match</h2>
           <ol class="steps mt-6 grid gap-8 md:grid-cols-3">
@@ -136,7 +136,7 @@
           <div>
             <dt>Listen for the score <span class="tag">Trial</span></dt>
             <dd>
-              Tap “Voice”, and the server’s call before each serve keeps the score with no taps. It
+              Tap “Listen”, and the server’s call before each serve keeps the score with no taps. It
               misses some calls, so keep an eye on the screen.
             </dd>
           </div>
@@ -160,7 +160,7 @@
         </dl>
       </section>
 
-      <section aria-labelledby="not-yet" class="on-dark bg-ink text-white">
+      <section aria-labelledby="not-yet" class="bg-card">
         <div class="band">
           <h2 id="not-yet">What it cannot do yet</h2>
           <p class="mt-3 max-w-prose text-xl">
@@ -177,7 +177,7 @@
           <div>
             <dt>Does it need the internet?</dt>
             <dd>
-              Only the first time you open it, the first time you use “Voice”, and to copy to Google
+              Only the first time you open it, the first time you use “Listen”, and to copy to Google
               Sheets. After that you can score with no signal.
             </dd>
           </div>
@@ -191,8 +191,7 @@
           <div>
             <dt>Can I lose my matches?</dt>
             <dd>
-              Yes, if the browser’s data is cleared or you lose the phone. Save a copy under “Settings
-              and data”.
+              Yes, if the browser’s data is cleared or you lose the phone. Save a copy under “Settings”.
             </dd>
           </div>
           <div>
@@ -205,14 +204,14 @@
         </dl>
         <a
           href="/"
-          class="mt-10 inline-flex min-h-16 items-center rounded-xl bg-ink px-8 text-2xl font-bold text-white"
+          class="mt-10 inline-flex min-h-15 items-center rounded-full bg-go px-8 text-xl font-bold text-black"
         >
           Open the app
         </a>
       </section>
     </main>
 
-    <footer class="border-t-2 border-line">
+    <footer class="border-t border-raised">
       <p class="band py-6">
         Scoring follows the 2027 USA Pickleball rulebook. This app is not made or approved by USA
         Pickleball.

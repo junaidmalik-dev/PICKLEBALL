@@ -67,7 +67,7 @@ export function Recordings({ matchId }: { matchId: string }) {
         {videos?.map((video) => {
           const label = `${dateText(video.startedAt)}, ${clock(video.durationMs)}`;
           return (
-            <li key={video.id} className="rounded-lg border-2 border-line bg-white p-3">
+            <li key={video.id} className="rounded-2xl bg-card p-4">
               <p className="mb-2 font-semibold">
                 {label} · {sizeText(video.bytes)}
               </p>

@@ -48,7 +48,7 @@ test("every screen passes the automated checks", async ({ page }) => {
 
 test("the info page passes the automated checks and leads to the app", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "What this app does" }).click();
+  await page.getByRole("link", { name: "How it works" }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { name: "How to get it" })).toBeVisible();
   await expectAccessible(page, "about");
@@ -140,7 +140,7 @@ test("the voice calls the score in order, and can be turned off", async ({ page 
   await startMatch(page);
   await rally(page, "a");
   await expect.poll(said).toEqual(["one, zero, two"]);
-  await openMore(page, "Voice: on");
+  await openMore(page, "Spoken score: on");
   await page.getByRole("button", { name: "Close" }).click();
   await rally(page, "a");
   await page.waitForTimeout(2000);

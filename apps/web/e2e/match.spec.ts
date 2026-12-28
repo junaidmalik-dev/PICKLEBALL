@@ -15,9 +15,31 @@ test("starts in two taps and follows score, server and side", async ({ page }) =
   await expectLive(page, "0–1–1", "Player 3 serves from the right");
   await page.getByRole("button", { name: "Undo" }).click();
   await expectLive(page, "1–0–2", "Player 1 serves from the left");
-  await page.getByRole("button", { name: "Replay" }).click();
+  await page.getByRole("button", { name: "No point" }).click();
   await expect(page.getByTestId("result")).toHaveText("Replay, no point");
   await expectLive(page, "1–0–2", "Player 1 serves from the left");
+});
+
+test("a tap anywhere on a team's half of the court counts for that team", async ({ page }) => {
+  await startMatch(page);
+  const digits = (await page.getByTestId("score-a").boundingBox())!;
+  await page.mouse.click(digits.x + digits.width / 2, digits.y + digits.height / 2);
+  await expect(page.getByTestId("call")).toHaveText("1–0–2");
+});
+
+test("the same players can play again with one tap from the result", async ({ page }) => {
+  await page.goto("/#/new");
+  await page.getByRole("radio", { name: "Singles", exact: true }).check();
+  await page.getByRole("combobox", { name: "Player" }).first().fill("Ana");
+  await page.getByRole("combobox", { name: "Player" }).last().fill("Ben");
+  await page.getByRole("button", { name: "Start match" }).click();
+  await correctTo(page, 10, 0, ["Ana", "Ben"]);
+  await won(page, "a").click();
+  await page.getByRole("link", { name: "Play again" }).click();
+  await expect(page.getByRole("radio", { name: "Singles", exact: true })).toBeChecked();
+  await expect(page.getByRole("combobox", { name: "Player" }).last()).toHaveValue("Ben");
+  await page.getByRole("button", { name: "Start match" }).click();
+  await expectLive(page, "0–0", "Ana serves from the right");
 });
 
 test("a double tap counts once", async ({ page }) => {
@@ -44,7 +66,7 @@ test("plays a game to the end, with change of ends, history and undo", async ({ 
   await won(page, "a").click();
   await page.getByRole("link", { name: "Match details" }).click();
   await expect(page.getByText("Won by Team 1", { exact: true })).toBeVisible();
-  await expect(page.getByText("11 of 11")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "11 of 11" })).toBeVisible();
   await page.getByText("Everything recorded").click();
   await expect(page.getByText("(undone)")).toHaveCount(1);
 

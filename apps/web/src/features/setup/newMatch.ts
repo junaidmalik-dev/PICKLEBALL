@@ -24,6 +24,17 @@ export const DEFAULT_SETUP: Setup = {
   servingTeam: "a",
 };
 
+/** The same players and rules again. Someone still unnamed stays unnamed. */
+export function setupLike({ format, teams }: MatchConfig, players: readonly Player[]): Setup {
+  const names = (team: TeamId): [string, string] => {
+    const [first = "", second = ""] = teams[team].playerIds.map(
+      (id) => players.find((player) => player.id === id)?.name ?? "",
+    );
+    return [first, second];
+  };
+  return { format, names: { a: names("a"), b: names("b") }, servingTeam: "a" };
+}
+
 const clean = (name: string) => name.trim().replace(/\s+/g, " ").slice(0, MAX_NAME_LENGTH);
 const sameName = (x: string, y: string) => x.toLocaleLowerCase() === y.toLocaleLowerCase();
 

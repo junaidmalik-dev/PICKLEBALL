@@ -1,7 +1,8 @@
 import { teamLabel } from "@pickleball/match-state";
 import type { MatchSummary } from "@pickleball/types";
 import { link } from "../../lib/router";
-import { dateText, scoresText } from "../../lib/text";
+import { dateText } from "../../lib/text";
+import { ScoreCard } from "../../ui/ScoreCard";
 
 export const statusText = (match: MatchSummary): string => {
   if (match.status === "in_progress") return "Not finished";
@@ -16,14 +17,13 @@ export function MatchList({ matches }: { matches: readonly MatchSummary[] }) {
         <li key={match.id}>
           <a
             href={link({ page: "match", matchId: match.id })}
-            className="block rounded-lg border-2 border-line bg-white p-3"
+            className="block rounded-2xl bg-card px-4 pt-3 pb-1.5"
           >
-            <span className="block text-lg font-semibold break-words">
-              {teamLabel(match.config, "a")} v {teamLabel(match.config, "b")}
+            <span className="flex flex-wrap justify-between gap-x-3 text-sm text-muted">
+              <span>{dateText(match.createdAt)}</span>
+              <span>{statusText(match)}</span>
             </span>
-            <span className="block font-score text-3xl font-bold">{scoresText(match)}</span>
-            <span className="block">{statusText(match)}</span>
-            <span className="block text-sm">{dateText(match.createdAt)}</span>
+            <ScoreCard match={match} />
           </a>
         </li>
       ))}
