@@ -1,0 +1,38 @@
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "./styles.css";
+
+@utility band {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 3rem max(1rem, env(safe-area-inset-right)) 3rem max(1rem, env(safe-area-inset-left));
+}
+
+@layer components {
+  h2 {
+    @apply font-score text-4xl leading-none font-bold sm:text-5xl;
+  }
+  h3 {
+    @apply text-2xl font-bold;
+  }
+  h4,
+  dt {
+    @apply text-xl font-bold;
+  }
+  dd,
+  ol {
+    @apply mt-1 text-lg;
+  }
+  ol:not(.steps) {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .steps > li {
+    counter-increment: step;
+  }
+  .steps > li::before {
+    content: counter(step);
+    @apply font-score text-7xl leading-none font-bold;
+  }
+  .tag {
+    @apply ml-1 inline-block rounded-md bg-ink px-2 py-0.5 align-middle text-sm font-semibold text-white;
+  }
+}
