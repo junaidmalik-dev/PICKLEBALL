@@ -143,7 +143,7 @@ export function SyncPage() {
       setMessage(
         withdrawn
           ? "Disconnected. The app can no longer reach your Google account."
-          : "This phone has forgotten your sheet. To also withdraw the app's permission, remove Pickleball AI in your Google Account, under third-party connections.",
+          : "This phone has forgotten your sheet. To also withdraw the app's permission, remove The Dink IQ in your Google Account (it may still be listed as Pickleball AI), under third-party connections.",
       );
     } catch {
       setProblem("This phone could not forget the sheet. Please try again.");

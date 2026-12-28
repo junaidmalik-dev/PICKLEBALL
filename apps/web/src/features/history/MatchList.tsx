@@ -11,19 +11,23 @@ export const statusText = (match: MatchSummary): string => {
 
 export function MatchList({ matches }: { matches: readonly MatchSummary[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="divide-y divide-line/40 border-y border-line/40">
       {matches.map((match) => (
         <li key={match.id}>
           <a
             href={link({ page: "match", matchId: match.id })}
-            className="block rounded-lg border-2 border-line bg-white p-3"
+            className="flex items-center justify-between gap-4 py-3"
           >
-            <span className="block text-lg font-semibold break-words">
-              {teamLabel(match.config, "a")} v {teamLabel(match.config, "b")}
+            <span className="min-w-0">
+              <span className="block text-lg leading-snug font-bold break-words">
+                {teamLabel(match.config, "a")} v {teamLabel(match.config, "b")}
+              </span>
+              <span className="block">{statusText(match)}</span>
+              <span className="block text-sm text-line">{dateText(match.createdAt)}</span>
             </span>
-            <span className="block font-score text-3xl font-bold">{scoresText(match)}</span>
-            <span className="block">{statusText(match)}</span>
-            <span className="block text-sm">{dateText(match.createdAt)}</span>
+            <span className="figures max-w-2/5 shrink-0 text-right text-4xl leading-none">
+              {scoresText(match)}
+            </span>
           </a>
         </li>
       ))}

@@ -28,10 +28,10 @@ export async function openMore(page: Page, item?: string | RegExp) {
 }
 
 /** Sets the points through the correction form. */
-export async function correctTo(page: Page, a: number, b: number) {
+export async function correctTo(page: Page, a: number, b: number, teams = ["Team 1", "Team 2"]) {
   await openMore(page, "Correct the score");
   const dialog = page.getByRole("dialog");
-  for (const [team, target] of [["Team 1", a], ["Team 2", b]] as const) {
+  for (const [team, target] of [[teams[0], a], [teams[1], b]] as const) {
     const group = dialog.getByRole("group", { name: `Points, ${team}` });
     let now = Number(await group.locator("output").textContent());
     while (now !== target) {

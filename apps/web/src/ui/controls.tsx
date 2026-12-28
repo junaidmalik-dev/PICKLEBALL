@@ -1,13 +1,14 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { Icon } from "./brand";
 
 type Look = "primary" | "plain" | "danger";
 const LOOKS: Record<Look, string> = {
-  primary: "bg-ink text-white",
+  primary: "bg-court text-white",
   plain: "border-2 border-ink bg-white text-ink",
   danger: "border-2 border-alarm bg-white text-alarm",
 };
 export const buttonClass = (look: Look = "plain") =>
-  `inline-flex min-h-12 items-center justify-center rounded-lg px-4 py-2 text-center text-lg font-semibold ${LOOKS[look]}`;
+  `inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-center text-lg font-semibold ${LOOKS[look]}`;
 
 export function Button({
   look = "plain",
@@ -27,29 +28,41 @@ export function Page({
   children: ReactNode;
 }) {
   return (
-    <div className="safe-area">
-      <header className="mx-auto flex max-w-xl items-center gap-3 px-2 py-1">
-        <a href={home} className="flex min-h-12 items-center pr-2 text-lg font-semibold underline">
-          Home
-        </a>
+    <>
+      <header className="on-dark bg-court px-[max(1rem,env(safe-area-inset-left))] pt-[env(safe-area-inset-top)] pb-4 text-white">
+        <div className="mx-auto max-w-xl">
+          <a href={home} className="-ml-2 inline-flex min-h-12 items-center gap-1 pr-3 text-lg font-semibold">
+            <Icon name="back" className="size-5" />
+            Home
+          </a>
+          <Heading className="display text-3xl break-words">{title}</Heading>
+        </div>
       </header>
-      <main className="mx-auto max-w-xl space-y-6 px-2 pb-10">
-        <Heading>{title}</Heading>
-        {children}
+      <main className="px-[max(1rem,env(safe-area-inset-left))] pt-5 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto max-w-xl space-y-6">{children}</div>
       </main>
-    </div>
+    </>
   );
 }
 
 /** Focus moves here when the page changes, so screen readers announce the new page. */
-export function Heading({ children, className = "" }: { children: string; className?: string }) {
+export function Heading({
+  children,
+  title = String(children),
+  className = "",
+}: {
+  children: ReactNode;
+  /** The name of the page, when the heading is not plain text. */
+  title?: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = `${children} · Pickleball AI`;
-  }, [children]);
+    document.title = title === "The Dink IQ" ? title : `${title} · The Dink IQ`;
+  }, [title]);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <h1 ref={ref} tabIndex={-1} className={className || "text-3xl font-bold"}>
+    <h1 ref={ref} tabIndex={-1} className={className}>
       {children}
     </h1>
   );
@@ -74,7 +87,7 @@ export function Choice<T extends string | number>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative flex min-h-12 min-w-0 items-center justify-center rounded-lg border-2 border-line bg-white px-1 py-2 text-center text-lg break-words has-checked:border-ink has-checked:bg-ink has-checked:font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+            className="relative flex min-h-12 min-w-0 items-center justify-center rounded-sm border-2 border-line bg-white px-1 py-2 text-center text-lg break-words has-checked:border-court has-checked:bg-court has-checked:font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
           >
             <input
               type="radio"
@@ -94,10 +107,13 @@ export function Choice<T extends string | number>({
 export function Dialog({
   title,
   onClose,
+  action,
   children,
 }: {
   title: string;
   onClose: () => void;
+  /** Stays in view at the bottom, however long the text above it is. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -117,15 +133,20 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="m-auto max-h-[calc(100dvh-1rem)] w-[min(34rem,calc(100vw-1rem))] overflow-y-auto rounded-xl bg-paper p-4 text-ink"
+      className="mx-auto mt-auto mb-0 max-h-[calc(100dvh-1rem)] w-full max-w-xl overflow-y-auto bg-paper px-4 text-ink"
     >
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <h2 id={titleId} className="pt-2 text-2xl font-bold">
+      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between gap-3 bg-paper px-4 py-2">
+        <h2 id={titleId} className="display text-2xl">
           {title}
         </h2>
         <Button onClick={onClose}>Close</Button>
       </div>
-      {children}
+      <div className="pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
+      {action && (
+        <div className="sticky bottom-0 -mx-4 bg-paper px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {action}
+        </div>
+      )}
     </dialog>
   );
 }

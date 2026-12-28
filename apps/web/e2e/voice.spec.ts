@@ -37,7 +37,7 @@ async function speakInto(page: Page) {
   });
 }
 async function listen(page: Page) {
-  await page.getByRole("button", { name: "Voice", exact: true }).click();
+  await page.getByRole("button", { name: "Listen", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Turn on microphone" }).click();
 }
 const status = (page: Page) => page.getByTestId("voice");
@@ -66,7 +66,7 @@ test("keeps score from spoken calls, with no taps and no other site", async ({ p
   // A call can be undone like a tap.
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(call(page)).toHaveText("0–1–1");
-  await page.getByRole("button", { name: "Stop voice" }).click();
+  await page.getByRole("button", { name: "Stop listening" }).click();
   const track = () =>
     page.evaluate(() => (window as unknown as { track: MediaStreamTrack }).track.readyState);
   expect(await track()).toBe("ended");
@@ -97,7 +97,7 @@ test("says so when the model cannot be fetched", async ({ page }) => {
 
 test("has no accessibility problems", async ({ page }) => {
   await startMatch(page);
-  await page.getByRole("button", { name: "Voice", exact: true }).click();
+  await page.getByRole("button", { name: "Listen", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);

@@ -29,7 +29,7 @@ export function TimeoutView({ match, state }: { match: MatchStore; state: MatchS
     kind === "medical" ? "Medical time-out" : team ? `Time-out, ${teamLabel(state.config, team)}` : "Break";
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-      <h2 className="text-3xl font-bold">{title}</h2>
+      <h2 className="display text-3xl">{title}</h2>
       <p className="score-digits" role="timer">
         {clock(1000 * (standard ? Math.max(0, STANDARD_SECONDS - elapsed) : elapsed))}
       </p>

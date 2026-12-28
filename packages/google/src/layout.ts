@@ -12,7 +12,7 @@ export interface Tab extends TabProperties {
 export type WorkbookTables = Record<TableName | "calls" | "settings", Table>;
 
 const NOTICE =
-  "Filled in by Pickleball AI. Changes you make to these columns are overwritten the next time that match is synced.";
+  "Filled in by The Dink IQ. Changes you make to these columns are overwritten the next time that match is synced.";
 const NO_CALLS = "Empty for now: the app does not make camera calls yet.";
 const CELL_FIELDS = "userEnteredValue,userEnteredFormat.numberFormat";
 

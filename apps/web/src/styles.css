@@ -1,13 +1,25 @@
 @import "tailwindcss";
 
+/* One file holds every weight and width. */
+@font-face {
+  font-family: "Archivo";
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* The colours of a painted court: green, a clay kitchen, white lines and a yellow ball. */
 @theme {
-  --color-ink: #0d1b2a;
-  --color-court: #17497d;
-  --color-ball: #dcf247;
-  --color-paper: #f5f7f0;
-  --color-line: #6b7785;
+  --color-ink: #12211b;
+  --color-court: #0d5c46;
+  --color-kitchen: #b8431d;
+  --color-ball: #e3ec3f;
+  --color-paper: #ffffff;
+  --color-wash: #edf2ec;
+  --color-line: #66736c;
   --color-alarm: #a11212;
-  --font-score: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
 }
 
 @layer base {
@@ -40,12 +52,19 @@
     outline-color: white;
     box-shadow: 0 0 0 2px var(--color-ink);
   }
-  h1:focus {
+  h1:focus,
+  .on-dark h1:focus {
     outline: none;
     box-shadow: none;
   }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
   dialog::backdrop {
-    background: rgb(13 27 42 / 0.7);
+    background: rgb(18 33 27 / 0.75);
   }
 }
 
@@ -54,9 +73,25 @@
     max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
 }
 
+/* Wide letters, for names and titles. */
+@utility display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Narrow figures, for scores in a line. */
+@utility figures {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 @utility score-digits {
-  font-family: var(--font-score);
-  font-weight: 700;
+  font-stretch: 70%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   line-height: 0.82;
   font-size: var(--digits, min(38vw, 24dvh));

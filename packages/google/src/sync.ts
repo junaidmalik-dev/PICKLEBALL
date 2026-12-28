@@ -69,7 +69,7 @@ async function writeOnce(api: SheetsApi, workbook: string, tables: WorkbookTable
     duplicates += changes.duplicates;
     if (rows) return changes.requests;
     // The user deleted this tab. Its name may since have been given to another.
-    const free = taken.has(title) ? `${title} (Pickleball AI)` : title;
+    const free = taken.has(title) ? `${title} (The Dink IQ)` : title;
     return [{ addSheet: { properties: { sheetId, title: free, gridProperties } } }, ...changes.requests];
   });
   await api.change(workbook, requests);

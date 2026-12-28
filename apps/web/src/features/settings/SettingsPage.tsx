@@ -5,6 +5,7 @@ import { download, fileDate } from "../../lib/files";
 import { exportMatches, listMatches, speaker, storage, useSettings } from "../../lib/services";
 import { useLoaded } from "../../lib/useLoaded";
 import { GOOGLE_CLIENT_ID } from "../../sync/config";
+import { Icon } from "../../ui/brand";
 import { Button, buttonClass, Choice, Dialog, Page } from "../../ui/controls";
 
 const VOICE_TEXT = {
@@ -66,7 +67,7 @@ export function SettingsPage() {
   };
 
   return (
-    <Page title="Settings and data">
+    <Page title="Settings">
       <section className="space-y-3">
         <Choice
           legend="Spoken score"
@@ -100,9 +101,10 @@ export function SettingsPage() {
             <Button look="primary" className="w-full" onClick={() => void saveAll()}>
               Save a copy of all matches
             </Button>
-            <details>
-              <summary className="min-h-12 content-center text-lg font-semibold">
+            <details className="group">
+              <summary className="flex min-h-12 items-center justify-between text-lg font-semibold">
                 Save as a spreadsheet (CSV)
+                <Icon name="next" className="size-5 rotate-90 group-open:-rotate-90" />
               </summary>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {TABLE_NAMES.map((name) => (
@@ -125,7 +127,7 @@ export function SettingsPage() {
             type="file"
             accept="application/json,.json"
             onChange={importFile}
-            className="mt-1 block min-h-12 w-full rounded-lg border-2 border-line bg-white p-2"
+            className="mt-1 block min-h-12 w-full rounded-sm border-2 border-line bg-white p-2"
           />
         </label>
         <Button look="danger" onClick={() => setConfirming(true)}>

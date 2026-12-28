@@ -30,17 +30,26 @@ export function VideoDialog({
   const [picture, setPicture] = useState<Picture>("sharp");
   const [sound, setSound] = useState(false);
   return (
-    <Dialog title="Show live video" onClose={onClose}>
-      <ul className="mb-4 list-disc space-y-2 pl-5 text-lg">
-        <li>You see the court from this phone's camera next to the score.</li>
-        <li>
-          Nothing is recorded unless you tap Record. Videos stay on this phone, and use about 60
-          MB a minute.
-        </li>
-        <li>The camera does not make calls or keep score.</li>
-        <li>Tell everyone nearby if you will record, and point it at your own court only.</li>
-        <li>Turn the phone sideways for the widest view. Video uses more battery.</li>
-      </ul>
+    <Dialog
+      title="Show live video"
+      onClose={onClose}
+      action={
+        <Button
+          look="primary"
+          className="display min-h-16 w-full"
+          onClick={() => onStart({ picture, sound })}
+        >
+          Turn on camera
+        </Button>
+      }
+    >
+      <p className="mb-4 text-lg">
+        See the court beside the score. The camera does not make calls or keep score.
+      </p>
+      <p className="mb-5 text-lg">
+        Nothing is recorded unless you tap Record. Videos stay on this phone, and use about 60 MB a
+        minute. Tell everyone nearby if you will record, and point it at your own court only.
+      </p>
       <div className="mb-4">
         <Choice
           legend="Sound in recordings"
@@ -53,21 +62,16 @@ export function VideoDialog({
         />
         <p className="mt-1">On uses the microphone, which can pick up people talking nearby.</p>
       </div>
-      <div className="mb-4">
-        <Choice
-          legend="Picture"
-          value={picture}
-          options={[
-            { value: "sharp", label: "Sharper" },
-            { value: "smooth", label: "Smoother" },
-          ]}
-          onChange={setPicture}
-        />
-        <p className="mt-1">Smoother tries for 60 frames a second in a smaller picture.</p>
-      </div>
-      <Button look="primary" className="min-h-16 w-full" onClick={() => onStart({ picture, sound })}>
-        Turn on camera
-      </Button>
+      <Choice
+        legend="Picture"
+        value={picture}
+        options={[
+          { value: "sharp", label: "Sharper" },
+          { value: "smooth", label: "Smoother" },
+        ]}
+        onChange={setPicture}
+      />
+      <p className="mt-1">Smoother tries for 60 frames a second in a smaller picture.</p>
     </Dialog>
   );
 }
@@ -104,7 +108,7 @@ export function VideoView({
   return (
     <section
       aria-label="Live video"
-      className={`relative overflow-hidden rounded-xl bg-black ${className}`}
+      className={`relative overflow-hidden bg-black ${className}`}
     >
       {state.status === "on" && (
         <>
@@ -115,7 +119,7 @@ export function VideoView({
               onClick={() =>
                 recording.status === "recording" ? recorder.stop() : recorder.start(state.stream)
               }
-              className="absolute right-1 bottom-1 min-h-16 min-w-16 rounded-lg border-2 border-white bg-ink px-2 text-base leading-tight font-semibold"
+              className="absolute right-1 bottom-1 min-h-16 min-w-16 border-2 border-white bg-ink px-2 text-base leading-tight font-semibold"
             >
               {recording.status === "recording" ? (
                 <>
@@ -132,7 +136,7 @@ export function VideoView({
       <div role="status">
         {state.status === "starting" && <p className="p-3 text-lg">Starting the camera…</p>}
         {message && (
-          <p className="absolute bottom-1 left-1 mr-28 rounded-md bg-ink px-2 py-0.5 text-sm">{message}</p>
+          <p className="absolute bottom-1 left-1 mr-28 bg-ink px-2 py-0.5 text-sm">{message}</p>
         )}
         {problem && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-ink p-2 text-center">
@@ -198,7 +202,7 @@ function Feed({
         }
         className="absolute inset-0 size-full object-contain"
       />
-      <p className="absolute top-1 left-1 rounded-md bg-ink px-2 py-0.5 text-sm" data-testid="video-info">
+      <p className="absolute top-1 left-1 bg-ink px-2 py-0.5 text-sm" data-testid="video-info">
         {recording.status === "recording" ? (
           <span className="font-semibold">
             <span aria-hidden="true" className="mr-1 inline-block size-2.5 rounded-full bg-red-500" />

@@ -1,19 +1,33 @@
-import { useEffect, useId, useState } from "react";
-import { MAX_NAME_LENGTH, TEAM_IDS, type MatchFormat, type TeamId } from "@pickleball/types";
+import { useCallback, useEffect, useState } from "react";
+import { fold } from "@pickleball/match-state";
+import { TEAM_IDS, type MatchFormat, type TeamId } from "@pickleball/types";
 import { go } from "../../lib/router";
 import { speaker, storage } from "../../lib/services";
 import { formatText } from "../../lib/text";
+import { useLoaded } from "../../lib/useLoaded";
+import { Icon } from "../../ui/brand";
 import { Button, Choice, Page } from "../../ui/controls";
-import { DEFAULT_SETUP, setupProblem, startMatch, teamName } from "./newMatch";
+import { CourtNames } from "./CourtNames";
+import { DEFAULT_SETUP, setupLike, setupProblem, startMatch, teamName, type Setup } from "./newMatch";
 
-export function SetupPage() {
-  const [setup, setSetup] = useState(DEFAULT_SETUP);
+/** With a match id, starts from that match's players and rules. */
+export function SetupPage({ matchId }: { matchId?: string }) {
+  const load = useCallback(async () => {
+    if (!matchId) return DEFAULT_SETUP;
+    const [events, players] = await Promise.all([storage.loadLog(matchId), storage.listPlayers()]);
+    return events.length ? setupLike(fold(events).state.config, players) : DEFAULT_SETUP;
+  }, [matchId]);
+  const { value, failed } = useLoaded(load);
+  if (!value && !failed) return <p className="p-6 text-xl">Loading…</p>;
+  return <SetupForm initial={value ?? DEFAULT_SETUP} />;
+}
+
+function SetupForm({ initial }: { initial: Setup }) {
+  const [setup, setSetup] = useState(initial);
   const [knownNames, setKnownNames] = useState<string[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
-  const listId = useId();
   const { format } = setup;
-  const doubles = format.play === "doubles";
 
   useEffect(() => {
     storage
@@ -67,48 +81,23 @@ export function SetupPage() {
         onChange={(servingTeam) => setSetup({ ...setup, servingTeam })}
       />
 
-      <section aria-labelledby="names-title" className="space-y-3">
-        <div>
-          <h2 id="names-title" className="text-xl font-bold">
-            Names (optional)
-          </h2>
-          {doubles && <p>The first player in each team starts on the right, and serves first.</p>}
-        </div>
-        {TEAM_IDS.map((team, teamIndex) => (
-          <fieldset key={team} className="rounded-lg border-2 border-line p-3">
-            <legend className="px-1 font-semibold">Team {teamIndex + 1}</legend>
-            <div className={doubles ? "grid gap-3 sm:grid-cols-2" : ""}>
-              {(doubles ? ([0, 1] as const) : ([0] as const)).map((index) => (
-                <label key={index} className="block">
-                  <span>{doubles ? (index === 0 ? "Starts on the right" : "Starts on the left") : "Player"}</span>
-                  <input
-                    className="mt-1 block min-h-12 w-full rounded-lg border-2 border-line bg-white px-3 text-lg"
-                    value={setup.names[team][index]}
-                    maxLength={MAX_NAME_LENGTH}
-                    list={listId}
-                    autoComplete="off"
-                    autoCapitalize="words"
-                    spellCheck={false}
-                    onChange={(event) => setName(team, index, event.target.value)}
-                  />
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <datalist id={listId}>
-          {knownNames.map((name) => (
-            <option key={name} value={name} />
-          ))}
-        </datalist>
+      <section aria-labelledby="names-title" className="space-y-2">
+        <h2 id="names-title" className="text-lg font-semibold">
+          Names (optional)
+        </h2>
+        <CourtNames setup={setup} knownNames={knownNames} onName={setName} />
+        <p>The ball marks who serves first.</p>
       </section>
 
-      <details className="rounded-lg border-2 border-line bg-white p-3">
-        <summary className="min-h-12 content-center text-lg">
-          <span className="font-semibold">Match rules: </span>
-          {formatText(format)}
+      <details className="group bg-wash px-4 py-2">
+        <summary className="flex min-h-12 items-center justify-between gap-3 text-lg leading-snug">
+          <span>
+            <span className="font-semibold">Match rules: </span>
+            {formatText(format)}
+          </span>
+          <Icon name="next" className="size-5 rotate-90 group-open:-rotate-90" />
         </summary>
-        <div className="mt-3 space-y-5">
+        <div className="mt-3 space-y-5 pb-3">
           <Choice
             legend="Scoring"
             value={format.scoring}
@@ -155,7 +144,7 @@ export function SetupPage() {
         <p role="alert" className="font-semibold text-alarm">
           {problem}
         </p>
-        <Button look="primary" className="min-h-16 w-full text-xl" onClick={() => void start()}>
+        <Button look="primary" className="display min-h-16 w-full text-xl" onClick={() => void start()}>
           Start match
         </Button>
       </div>

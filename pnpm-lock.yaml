@@ -29,9 +29,9 @@ importers:
 
   apps/web:
     dependencies:
-      '@fontsource/barlow-condensed':
-        specifier: 6.0.0
-        version: 6.0.0
+      '@fontsource-variable/archivo':
+        specifier: 6.0.1
+        version: 6.0.1
       '@pickleball/audio':
         specifier: workspace:*
         version: link:../../packages/audio
@@ -724,8 +724,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource/barlow-condensed@6.0.0':
-    resolution: {integrity: sha512-NucIFqcGv/PlTiar2nwvhGGPMdoNPsucsU51uOLLDkGQlDgm1phvKq7x0HXb36MOOIxbSL6mh1HVppSk4vCvaA==}
+  '@fontsource-variable/archivo@6.0.1':
+    resolution: {integrity: sha512-e28Wt+ngitAEXLJ71rhouPdTuZx9NPD7rN8jOwEk4Y5ptb7dkXnnK6jsU3tGoN8HcGiFSBiSwPtW4UL7CQHyXw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3433,7 +3433,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource/barlow-condensed@6.0.0': {}
+  '@fontsource-variable/archivo@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

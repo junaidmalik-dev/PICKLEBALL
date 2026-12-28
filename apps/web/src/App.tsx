@@ -13,7 +13,7 @@ function pageFor(route: Route) {
     case "home":
       return <HomePage />;
     case "new":
-      return <SetupPage />;
+      return <SetupPage key={route.matchId} matchId={route.matchId} />;
     case "history":
       return <HistoryPage />;
     case "settings":

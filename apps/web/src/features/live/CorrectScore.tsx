@@ -53,12 +53,12 @@ export function CorrectScore({
           return (
             <div key={team} role="group" aria-label={`Points, ${label}`}>
               <p className="mb-1 truncate text-lg font-semibold">{label}</p>
-              <div className="flex items-center justify-between rounded-lg border-2 border-line bg-white">
+              <div className="flex items-center justify-between rounded-sm border-2 border-line bg-white">
                 <button type="button" className="size-14 text-3xl" onClick={() => change(team, -1)}>
                   <span aria-hidden="true">−</span>
                   <span className="sr-only">One fewer for {label}</span>
                 </button>
-                <output className="font-score text-4xl font-bold">{points[team]}</output>
+                <output className="figures text-4xl">{points[team]}</output>
                 <button type="button" className="size-14 text-3xl" onClick={() => change(team, 1)}>
                   <span aria-hidden="true">+</span>
                   <span className="sr-only">One more for {label}</span>

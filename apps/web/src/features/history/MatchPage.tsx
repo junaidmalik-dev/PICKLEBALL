@@ -13,6 +13,7 @@ import { go, link } from "../../lib/router";
 import { exportMatches, storage } from "../../lib/services";
 import { dateText, eventName, formatText, scoresText } from "../../lib/text";
 import { useLoaded } from "../../lib/useLoaded";
+import { Icon } from "../../ui/brand";
 import { Button, buttonClass, Dialog, Page } from "../../ui/controls";
 import { statusText } from "./MatchList";
 import { Recordings } from "./Recordings";
@@ -73,7 +74,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
   return (
     <Page title={`${a} v ${b}`}>
       <section aria-label="Result">
-        <p className="font-score text-6xl font-bold">{scoresText(summary)}</p>
+        <p className="figures text-7xl leading-none">{scoresText(summary)}</p>
         <p className="text-xl font-semibold">{statusText(summary)}</p>
         <p>{dateText(summary.createdAt)}</p>
         <p>{formatText(config.format)}</p>
@@ -83,6 +84,11 @@ export function MatchPage({ matchId }: { matchId: string }) {
         {problem}
       </p>
       <div className="flex flex-wrap gap-3">
+        {summary.status !== "in_progress" && (
+          <a href={link({ page: "new", matchId })} className={buttonClass("primary")}>
+            Play again
+          </a>
+        )}
         <a href={link({ page: "live", matchId })} className={buttonClass(summary.status === "in_progress" ? "primary" : "plain")}>
           {summary.status === "in_progress" ? "Resume match" : "Open to correct"}
         </a>
@@ -128,8 +134,11 @@ export function MatchPage({ matchId }: { matchId: string }) {
         )}
       </section>
 
-      <details>
-        <summary className="min-h-12 content-center text-xl font-bold">Everything recorded</summary>
+      <details className="group">
+        <summary className="flex min-h-12 items-center justify-between text-xl font-bold">
+          Everything recorded
+          <Icon name="next" className="size-5 rotate-90 group-open:-rotate-90" />
+        </summary>
         <ol className="mt-2 divide-y divide-line">
           {timeline.map((entry) => {
             const { event, voided, after } = entry;
