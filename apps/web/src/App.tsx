@@ -37,9 +37,9 @@ export function App() {
     <>
       {/* Never offered while a match is on screen. */}
       {updateReady && route.page !== "live" && (
-        <div role="status" className="flex items-center justify-between gap-3 bg-ink p-3 text-white">
+        <div role="status" className="flex items-center justify-between gap-3 bg-raised p-3">
           <p>A new version is ready.</p>
-          <Button onClick={() => void updateServiceWorker(true)}>Update</Button>
+          <Button look="primary" onClick={() => void updateServiceWorker(true)}>Update</Button>
         </div>
       )}
       {pageFor(route)}

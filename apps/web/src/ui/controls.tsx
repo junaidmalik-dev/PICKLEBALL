@@ -3,12 +3,12 @@ import { Icon } from "./brand";
 
 type Look = "primary" | "plain" | "danger";
 const LOOKS: Record<Look, string> = {
-  primary: "bg-court text-white",
-  plain: "border-2 border-ink bg-white text-ink",
-  danger: "border-2 border-alarm bg-white text-alarm",
+  primary: "bg-go text-black",
+  plain: "bg-raised text-white",
+  danger: "bg-raised text-alarm",
 };
 export const buttonClass = (look: Look = "plain") =>
-  `inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-center text-lg font-semibold ${LOOKS[look]}`;
+  `inline-flex min-h-12 items-center justify-center rounded-full px-5 py-2 text-center text-lg font-semibold ${LOOKS[look]}`;
 
 export function Button({
   look = "plain",
@@ -18,27 +18,72 @@ export function Button({
   return <button type="button" className={`${buttonClass(look)} ${className}`} {...props} />;
 }
 
+const TABS = [
+  { href: "#/", label: "Home", icon: "home" },
+  { href: "#/history", label: "Matches", icon: "list" },
+  { href: "#/settings", label: "Settings", icon: "settings" },
+] as const;
+
+/** The bar at the bottom of the main pages. In landscape it stands at the side, to save height. */
+export function Tabs({ current }: { current: string }) {
+  return (
+    <nav
+      aria-label="Main"
+      className="sticky bottom-0 z-10 flex justify-around border-t border-raised bg-black pb-[env(safe-area-inset-bottom)] landscape:fixed landscape:inset-y-0 landscape:left-0 landscape:flex-col landscape:justify-center landscape:gap-4 landscape:border-t-0 landscape:border-r landscape:pl-[env(safe-area-inset-left)]"
+    >
+      {TABS.map(({ href, label, icon }) => (
+        <a
+          key={href}
+          href={href}
+          aria-current={href === current ? "page" : undefined}
+          className="flex min-h-14 w-24 flex-col items-center justify-center gap-0.5 text-sm font-medium text-muted aria-[current=page]:text-go"
+        >
+          <Icon name={icon} />
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export const TAB_PAGE =
+  "flex min-h-dvh flex-col landscape:pl-[calc(6rem+env(safe-area-inset-left))] landscape:pr-[env(safe-area-inset-right)]";
+
+/** With `tab`, one of the main pages. Without, a page that leads back to another. */
 export function Page({
   title,
-  home = "#/",
+  back = { href: "#/", label: "Home" },
+  tab,
   children,
 }: {
   title: string;
-  home?: string;
+  back?: { href: string; label: string };
+  tab?: string;
   children: ReactNode;
 }) {
+  if (tab) {
+    return (
+      <div className={TAB_PAGE}>
+        <main className="mx-auto w-full max-w-xl flex-1 space-y-6 px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-8">
+          <Heading className="text-3xl font-bold tracking-tight">{title}</Heading>
+          {children}
+        </main>
+        <Tabs current={tab} />
+      </div>
+    );
+  }
   return (
     <>
-      <header className="on-dark bg-court px-[max(1rem,env(safe-area-inset-left))] pt-[env(safe-area-inset-top)] pb-4 text-white">
-        <div className="mx-auto max-w-xl">
-          <a href={home} className="-ml-2 inline-flex min-h-12 items-center gap-1 pr-3 text-lg font-semibold">
-            <Icon name="back" className="size-5" />
-            Home
+      <header className="sticky top-0 z-10 bg-black px-[max(1rem,env(safe-area-inset-left))] pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto grid max-w-xl grid-cols-[1fr_auto_1fr] items-center">
+          <a href={back.href} className="-ml-2 inline-flex min-h-13 items-center gap-0.5 justify-self-start pr-3 text-go">
+            <Icon name="back" />
+            {back.label}
           </a>
-          <Heading className="display text-3xl break-words">{title}</Heading>
+          <Heading className="text-lg font-semibold">{title}</Heading>
         </div>
       </header>
-      <main className="px-[max(1rem,env(safe-area-inset-left))] pt-5 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+      <main className="px-[max(1rem,env(safe-area-inset-left))] pt-3 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-xl space-y-6">{children}</div>
       </main>
     </>
@@ -58,7 +103,7 @@ export function Heading({
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = title === "The Dink IQ" ? title : `${title} · The Dink IQ`;
+    document.title = title === "DinkIQ" ? title : `${title} · DinkIQ`;
   }, [title]);
   useEffect(() => ref.current?.focus(), []);
   return (
@@ -82,12 +127,12 @@ export function Choice<T extends string | number>({
   const name = useId();
   return (
     <fieldset>
-      <legend className="mb-1 text-lg font-semibold">{legend}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-2">
+      <legend className="mb-2 font-semibold">{legend}</legend>
+      <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-(--choice) p-1">
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative flex min-h-12 min-w-0 items-center justify-center rounded-sm border-2 border-line bg-white px-1 py-2 text-center text-lg break-words has-checked:border-court has-checked:bg-court has-checked:font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+            className="relative flex min-h-12 min-w-0 items-center justify-center rounded-lg border-2 border-transparent px-1 py-1.5 text-center text-muted break-words has-checked:border-edge has-checked:bg-raised has-checked:font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-white"
           >
             <input
               type="radio"
@@ -133,17 +178,17 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="mx-auto mt-auto mb-0 max-h-[calc(100dvh-1rem)] w-full max-w-xl overflow-y-auto bg-paper px-4 text-ink"
+      className="mx-auto mt-auto mb-0 max-h-[calc(100dvh-1rem)] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-card px-4 text-white [--choice:var(--color-black)]"
     >
-      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between gap-3 bg-paper px-4 py-2">
-        <h2 id={titleId} className="display text-2xl">
+      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between gap-3 bg-card px-4 pt-3 pb-2">
+        <h2 id={titleId} className="text-2xl font-bold tracking-tight">
           {title}
         </h2>
         <Button onClick={onClose}>Close</Button>
       </div>
       <div className="pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
       {action && (
-        <div className="sticky bottom-0 -mx-4 bg-paper px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="sticky bottom-0 -mx-4 bg-card px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
           {action}
         </div>
       )}

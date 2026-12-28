@@ -66,7 +66,7 @@ test("plays a game to the end, with change of ends, history and undo", async ({ 
   await won(page, "a").click();
   await page.getByRole("link", { name: "Match details" }).click();
   await expect(page.getByText("Won by Team 1", { exact: true })).toBeVisible();
-  await expect(page.getByText("11 of 11")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "11 of 11" })).toBeVisible();
   await page.getByText("Everything recorded").click();
   await expect(page.getByText("(undone)")).toHaveCount(1);
 

@@ -85,7 +85,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
   };
 
   return (
-    <div className="on-dark safe-area flex min-h-dvh flex-col bg-ink text-white">
+    <div className="safe-area flex min-h-dvh flex-col">
       <header className="sr-only">
         <Heading className="sr-only">{title}</Heading>
       </header>
@@ -98,14 +98,14 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
       <Notices match={match} problem={problem} endsDue={state.endChange === "due"} />
       <VoiceStatus voice={voice} />
       {voice.text && phase !== "ready" && (
-        <div className="mb-2 flex items-center justify-between gap-2 border-2 border-white/60 p-2">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-card p-2 pl-3">
           <VoiceLine voice={voice} />
           <Button onClick={voice.stop}>Stop listening</Button>
         </div>
       )}
 
       {showVideo && phase !== "ready" && (
-        <div className="mb-2 flex items-center justify-between gap-2 border-2 border-white/60 p-2">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-card p-2 pl-3">
           <p>
             The camera is on{recording.status === "recording" && " and recording"}. Video returns when
             play does.
@@ -146,7 +146,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
             </p>
             <VoiceLine voice={voice} />
             {!showVideo && (
-              <p className="mt-1 text-base leading-tight [@media(max-height:330px)]:hidden">
+              <p className="mt-1 text-base leading-tight text-muted [@media(max-height:330px)]:hidden">
                 Call before the serve
               </p>
             )}
@@ -169,7 +169,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
           >
             <LiveButton
               icon="undo"
-              look="bg-white text-ink"
+              look="bg-white text-black"
               className={showVideo ? "" : "landscape:col-span-2"}
               disabled={!folded.undoTarget}
               onClick={() => void match.run({ type: "undo" })}
@@ -220,7 +220,7 @@ function Live({ match, folded, names }: { match: MatchStore; folded: FoldedMatch
 /** aria-disabled keeps keyboard focus in place while the button ignores taps. */
 function LiveButton({
   icon,
-  look = "bg-white/12 text-white",
+  look = "bg-raised",
   className = "",
   disabled = false,
   onClick,
@@ -240,7 +240,7 @@ function LiveButton({
       onClick={() => {
         if (!disabled) onClick();
       }}
-      className={`flex min-h-16 min-w-16 flex-col items-center justify-center gap-0.5 px-0.5 text-sm leading-none font-semibold ${look} ${className}`}
+      className={`flex min-h-16 min-w-16 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 text-sm leading-none font-semibold ${look} ${className}`}
     >
       <Icon name={icon} />
       {children}
@@ -270,79 +270,70 @@ function TeamPanel({
   const titleId = `team-${team}`;
   const longMatch = config.format.bestOf > 1;
 
-  /** Who stands in each service box. */
+  /** Who stands on each side, as that team sees the court. */
   const box = (side: "left" | "right") => {
-    const serves = serving && servingSide(score) === side;
     // The receiver stands diagonally opposite, which is the same side from their own end.
-    const receives = !serving && servingSide(score) === side;
-    const doubles = config.format.play === "doubles";
+    const here = servingSide(score) === side;
+    const name =
+      config.format.play === "doubles"
+        ? playerLabel(config, names, playerOn(config, score, team, side)!)
+        : here
+          ? serving
+            ? "Serves"
+            : "Receives"
+          : "";
     return (
       <div
         key={side}
-        className={`flex min-h-9 min-w-0 items-center gap-1.5 px-2 py-0.5 leading-tight ${
-          serves ? "bg-ink text-white" : receives ? "bg-white/20" : ""
-        }`}
+        className={`relative min-w-0 rounded-lg px-1.5 py-1 ${serving && here ? "bg-white text-black" : "bg-black/30"}`}
       >
-        {serves && <Ball className="size-5 shrink-0" />}
-        <dt className="shrink-0 text-sm">{side === "left" ? "Left" : "Right"}</dt>
-        <dd className="min-w-0 truncate font-bold">
-          {doubles
-            ? playerLabel(config, names, playerOn(config, score, team, side)!)
-            : serves
-              ? "Serves"
-              : receives
-                ? "Receives"
-                : ""}
-        </dd>
+        <dt className="text-xs">{side === "left" ? "Left" : "Right"}</dt>
+        <dd className="min-h-4 truncate font-semibold">{name}</dd>
+        {serving && here && <Ball className="absolute -top-1.5 -right-1.5 size-6" />}
       </div>
     );
   };
 
-  // Seen from above, with the teams facing each other: one team's left is the other's right.
   return (
     <section
       aria-labelledby={titleId}
       data-testid={`panel-${team}`}
       data-serving={serving}
-      className={`relative flex min-w-0 flex-col landscape:row-start-1 motion-safe:transition-colors ${
-        team === "a"
-          ? "border-r-8 border-kitchen landscape:col-start-1"
-          : "border-l-8 border-kitchen landscape:col-start-3"
-      } ${showVideo ? "landscape:row-span-3" : "landscape:row-span-2"} ${serving ? "bg-ball text-ink" : "bg-court text-white"}`}
+      className={`relative flex min-w-0 flex-col gap-1.5 rounded-2xl p-2 landscape:row-start-1 motion-safe:transition-colors ${
+        team === "a" ? "landscape:col-start-1" : "landscape:col-start-3"
+      } ${showVideo ? "landscape:row-span-3" : "landscape:row-span-2"} ${
+        serving ? (team === "a" ? "bg-team-a" : "bg-team-b") : "bg-card"
+      }`}
     >
-      <div className="min-h-7 px-2 py-0.5">
-        <h2 id={titleId} className="truncate text-lg leading-tight font-bold">
-          {label}
-          {serving && <span className="sr-only">, serving</span>}
-        </h2>
+      <h2 id={titleId} className="flex items-center gap-2 px-1 text-lg leading-tight font-semibold">
+        <span
+          aria-hidden="true"
+          className={`h-5 w-1 shrink-0 rounded-full ${serving ? "bg-white" : team === "a" ? "bg-bar-a" : "bg-bar-b"}`}
+        />
+        <span className="truncate">{label}</span>
+        {serving && <span className="sr-only">, serving</span>}
+      </h2>
+      <div className="flex flex-1 flex-col items-center justify-center">
+        <p className="score-digits" data-testid={`score-${team}`}>
+          {score.points[team]}
+        </p>
+        {longMatch && <p className="text-sm">Games won: {score.gamesWon[team]}</p>}
       </div>
-      <dl className="flex flex-1 flex-col">
-        {box(team === "a" ? "left" : "right")}
-        <div className="flex flex-1 flex-col items-center justify-center border-y-2 border-current">
-          <dt className="sr-only">Points</dt>
-          <dd className="score-digits" data-testid={`score-${team}`}>
-            {score.points[team]}
-          </dd>
-        </div>
-        {box(team === "a" ? "right" : "left")}
-        {longMatch && (
-          <div className="flex justify-center gap-1 border-t-2 border-current text-base leading-tight">
-            <dt>{"Games won: "}</dt>
-            <dd className="font-bold">{score.gamesWon[team]}</dd>
-          </div>
-        )}
+      <dl className="grid grid-cols-2 gap-1.5 text-center text-sm leading-tight">
+        {box("left")}
+        {box("right")}
       </dl>
-      <div aria-hidden="true" className="h-13 shrink-0" />
-      {/* The whole half of the court is the button, so it is hard to miss from any angle. */}
+      <div aria-hidden="true" className="h-12 shrink-0" />
+      {/* The whole panel is the button, so it is hard to miss from any angle. */}
       <button
         type="button"
         aria-disabled={guarded}
         onClick={onWin}
-        className="absolute inset-0 flex items-end"
+        className="absolute inset-0 flex items-end rounded-2xl p-2"
       >
         <span
-          className={`flex h-12 w-full items-center justify-center text-xl font-bold ${
-            serving ? "bg-ink text-white" : "bg-white text-ink"
+          className={`flex h-12 w-full items-center justify-center rounded-xl text-lg font-bold ${
+            serving ? "bg-white text-black" : "bg-raised"
           }`}
         >
           Won the rally
@@ -375,7 +366,7 @@ function Notices({
     <section aria-label="Notices">
       <div role="alert">
         {problem && (
-          <div className="mb-2 flex items-center justify-between gap-2 bg-white p-2 text-ink">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-white p-2 pl-3 text-black">
             <p className="text-lg font-semibold">{problem}</p>
             <Button onClick={match.dismissProblem}>OK</Button>
           </div>
@@ -383,7 +374,7 @@ function Notices({
       </div>
       <div role="status">
         {endsDue && (
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 bg-white p-2 text-ink">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2 pl-3 text-black">
             <p className="text-lg font-semibold">Time to change ends. The score stays the same.</p>
             <div className="flex flex-1 justify-end gap-2">
               <Button look="primary" onClick={() => void match.run({ type: "answer_ends", changed: true })}>
@@ -397,7 +388,7 @@ function Notices({
         )}
       </div>
       {tips.map((tip) => (
-        <div key={tip} className="mb-2 flex items-center justify-between gap-2 border-2 border-white/60 p-2">
+        <div key={tip} className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-card p-2 pl-3">
           <p>{tip}</p>
           <Button onClick={() => setDismissed([...dismissed, tip])}>OK</Button>
         </div>

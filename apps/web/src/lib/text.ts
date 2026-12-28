@@ -9,7 +9,7 @@ import {
   type TimelineEntry,
 } from "@pickleball/match-state";
 import { scoreCall, servingSide } from "@pickleball/scoring-engine";
-import { otherTeam, type MatchFormat, type MatchSummary } from "@pickleball/types";
+import { otherTeam, type MatchFormat, type MatchSummary, type TeamId } from "@pickleball/types";
 
 export const callText = (state: MatchState) =>
   state.score ? scoreCall(state.score).join("–") : "";
@@ -128,14 +128,16 @@ export const formatText = (format: MatchFormat): string =>
     format.bestOf === 1 ? "one game" : `best of ${format.bestOf}`,
   ].join(", ");
 
-export const scoresText = (match: MatchSummary): string => {
-  const finished = match.games.map(({ points }) => `${points.a}–${points.b}`);
+/** The score of each game, with the one being played last. */
+export const gameScores = (
+  match: Pick<MatchSummary, "games" | "points">,
+): readonly Record<TeamId, number>[] => {
+  const scores = match.games.map(({ points }) => points);
   const last = match.games.at(-1);
   const current = match.points;
   const alreadyListed =
     last && current && last.points.a === current.a && last.points.b === current.b;
-  if (current && !alreadyListed) finished.push(`${current.a}–${current.b}`);
-  return finished.join(", ");
+  return current && !alreadyListed ? [...scores, current] : scores;
 };
 
 export const dateText = (at: number): string =>

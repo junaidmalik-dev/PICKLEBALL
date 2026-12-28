@@ -1,4 +1,4 @@
-# The Dink IQ, a pickleball referee app
+# DinkIQ, a pickleball referee app
 
 Free, offline-first web app that scores pickleball matches and, where validated, makes camera-based calls.
 

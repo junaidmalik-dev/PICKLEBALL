@@ -36,7 +36,7 @@ export function VideoDialog({
       action={
         <Button
           look="primary"
-          className="display min-h-16 w-full"
+          className="min-h-16 w-full"
           onClick={() => onStart({ picture, sound })}
         >
           Turn on camera
@@ -99,16 +99,16 @@ export function VideoView({
     state.status !== "on" || recording.status === "recording"
       ? null
       : recording.result === "saved"
-        ? "Video saved. Find it under Match history."
+        ? "Video saved. Find it under Matches."
         : recording.result === "failed"
-          ? "Recording stopped. The phone may be out of space. Any part already saved is under Match history."
+          ? "Recording stopped. The phone may be out of space. Any part already saved is under Matches."
           : state.smoothRefused
             ? "This browser did not allow 60 fps, so you have the sharper picture."
             : null;
   return (
     <section
       aria-label="Live video"
-      className={`relative overflow-hidden bg-black ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-card ${className}`}
     >
       {state.status === "on" && (
         <>
@@ -119,7 +119,7 @@ export function VideoView({
               onClick={() =>
                 recording.status === "recording" ? recorder.stop() : recorder.start(state.stream)
               }
-              className="absolute right-1 bottom-1 min-h-16 min-w-16 border-2 border-white bg-ink px-2 text-base leading-tight font-semibold"
+              className="absolute right-2 bottom-2 min-h-16 min-w-16 rounded-full bg-white px-3 text-base leading-tight font-bold text-black"
             >
               {recording.status === "recording" ? (
                 <>
@@ -136,10 +136,10 @@ export function VideoView({
       <div role="status">
         {state.status === "starting" && <p className="p-3 text-lg">Starting the camera…</p>}
         {message && (
-          <p className="absolute bottom-1 left-1 mr-28 bg-ink px-2 py-0.5 text-sm">{message}</p>
+          <p className="absolute bottom-2 left-2 mr-28 rounded-lg bg-black/85 px-2 py-0.5 text-sm">{message}</p>
         )}
         {problem && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-ink p-2 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-card p-2 text-center">
             <p className="text-base leading-tight font-semibold">{problem}</p>
             <Button onClick={() => void camera.start()}>Try again</Button>
           </div>
@@ -202,7 +202,7 @@ function Feed({
         }
         className="absolute inset-0 size-full object-contain"
       />
-      <p className="absolute top-1 left-1 bg-ink px-2 py-0.5 text-sm" data-testid="video-info">
+      <p className="absolute top-2 left-2 rounded-lg bg-black/85 px-2 py-0.5 text-sm" data-testid="video-info">
         {recording.status === "recording" ? (
           <span className="font-semibold">
             <span aria-hidden="true" className="mr-1 inline-block size-2.5 rounded-full bg-red-500" />

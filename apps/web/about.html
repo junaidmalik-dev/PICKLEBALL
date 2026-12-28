@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d5c46" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="The Dink IQ is a free scorekeeper for your phone. See what it does and how to get it."
+      content="DinkIQ is a free scorekeeper for your phone. See what it does and how to get it."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="The Dink IQ: a free pickleball scorekeeper" />
+    <meta property="og:title" content="DinkIQ: a free pickleball scorekeeper" />
     <meta
       property="og:description"
       content="It keeps the score, who serves, and from which side. No account needed."
@@ -22,34 +22,36 @@
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/about.css" />
-    <title>About · The Dink IQ</title>
+    <title>About · DinkIQ</title>
   </head>
   <!-- Plain HTML with no script, so it opens fast when someone is sent the link. -->
   <body>
-    <header class="on-dark bg-court text-white">
-      <div class="band pt-4">
-        <p class="display text-2xl">The Dink IQ</p>
-        <div class="mt-8 grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
+    <header class="bg-card">
+      <div class="band pt-5">
+        <p class="font-figures text-2xl font-extrabold tracking-tight [font-stretch:108%]">DinkIQ</p>
+        <div class="mt-8 grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
           <div>
-            <h1 class="display text-5xl text-balance sm:text-6xl">One phone. Every call.</h1>
-            <p class="mt-4 max-w-prose text-xl">
+            <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-6xl">
+              One phone. Every call.
+            </h1>
+            <p class="mt-4 max-w-prose text-xl text-muted">
               A free pickleball scorekeeper. It keeps the score, the server and the side, so nobody on
               court has to remember. You still call the lines.
             </p>
             <a
               href="/"
-              class="mt-6 inline-flex min-h-16 items-center display bg-ball px-8 text-2xl text-ink"
+              class="mt-6 inline-flex min-h-15 items-center rounded-full bg-go px-8 text-xl font-bold text-black"
             >
               Open the app
             </a>
-            <p class="mt-3">No account, no ads, nothing to pay.</p>
+            <p class="mt-3 text-muted">No account, no ads, nothing to pay.</p>
           </div>
           <img
             src="/about/match.png"
             width="1520"
             height="704"
-            alt="The match screen on a phone held sideways. Each team has half of a court, with a large score, each player’s side and a “Won the rally” button. Between them are the score call and the name of the player who serves."
-            class="h-auto w-full border-8 border-ink bg-ink"
+            alt="The match screen on a phone held sideways. Each team has a panel with a large score, each player’s side and a “Won the rally” button. Between them are the score call and the name of the player who serves."
+            class="h-auto w-full rounded-[2rem] border-8 border-black bg-black"
           />
         </div>
       </div>
@@ -67,13 +69,13 @@
             width="200"
             height="200"
             alt="QR code that opens the app"
-            class="size-50 border-2 border-line"
+            class="size-50 rounded-2xl bg-white p-2"
           />
           <div>
             <p class="text-lg">Go to this address, or point a phone’s camera at the code:</p>
             <a
               href="https://pickleball.thejmmalik.workers.dev"
-              class="mt-1 inline-block py-2 text-xl font-bold break-words underline sm:text-2xl"
+              class="mt-1 inline-block py-2 text-xl font-bold break-words text-go sm:text-2xl"
               >pickleball.<wbr />thejmmalik.<wbr />workers.dev</a
             >
           </div>
@@ -105,7 +107,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="use" class="bg-ball">
+      <section aria-labelledby="use" class="bg-card">
         <div class="band">
           <h2 id="use">How to score a match</h2>
           <ol class="steps mt-6 grid gap-8 md:grid-cols-3">
@@ -118,7 +120,7 @@
               <p>One game to 11, win by 2, is already set. You can change it under “Match rules”.</p>
             </li>
             <li>
-              <h3>Tap the half that won the rally</h3>
+              <h3>Tap the side that won the rally</h3>
               <p>
                 The app works out the score and the next server, and says the score out loud. Tap
                 “Undo” if you slip.
@@ -158,7 +160,7 @@
         </dl>
       </section>
 
-      <section aria-labelledby="not-yet" class="on-dark bg-ink text-white">
+      <section aria-labelledby="not-yet" class="bg-card">
         <div class="band">
           <h2 id="not-yet">What it cannot do yet</h2>
           <p class="mt-3 max-w-prose text-xl">
@@ -202,14 +204,14 @@
         </dl>
         <a
           href="/"
-          class="mt-10 inline-flex min-h-16 items-center display bg-ink px-8 text-2xl text-white"
+          class="mt-10 inline-flex min-h-15 items-center rounded-full bg-go px-8 text-xl font-bold text-black"
         >
           Open the app
         </a>
       </section>
     </main>
 
-    <footer class="border-t-2 border-line">
+    <footer class="border-t border-raised">
       <p class="band py-6">
         Scoring follows the 2027 USA Pickleball rulebook. This app is not made or approved by USA
         Pickleball.

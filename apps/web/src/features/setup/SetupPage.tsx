@@ -82,15 +82,15 @@ function SetupForm({ initial }: { initial: Setup }) {
       />
 
       <section aria-labelledby="names-title" className="space-y-2">
-        <h2 id="names-title" className="text-lg font-semibold">
+        <h2 id="names-title" className="font-semibold">
           Names (optional)
         </h2>
         <CourtNames setup={setup} knownNames={knownNames} onName={setName} />
-        <p>The ball marks who serves first.</p>
+        <p className="text-muted">The ball marks who serves first.</p>
       </section>
 
-      <details className="group bg-wash px-4 py-2">
-        <summary className="flex min-h-12 items-center justify-between gap-3 text-lg leading-snug">
+      <details className="group rounded-2xl bg-card px-4 py-2 [--choice:var(--color-black)]">
+        <summary className="flex min-h-12 items-center justify-between gap-3 leading-snug">
           <span>
             <span className="font-semibold">Match rules: </span>
             {formatText(format)}
@@ -140,11 +140,11 @@ function SetupForm({ initial }: { initial: Setup }) {
         </div>
       </details>
 
-      <div className="sticky bottom-0 space-y-2 bg-paper py-3">
+      <div className="sticky bottom-0 space-y-2 bg-black py-3">
         <p role="alert" className="font-semibold text-alarm">
           {problem}
         </p>
-        <Button look="primary" className="display min-h-16 w-full text-xl" onClick={() => void start()}>
+        <Button look="primary" className="min-h-15 w-full text-xl" onClick={() => void start()}>
           Start match
         </Button>
       </div>

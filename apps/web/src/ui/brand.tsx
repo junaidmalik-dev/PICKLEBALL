@@ -2,7 +2,7 @@
 export function BallQ({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
-      <path d="M62 60 92 92" stroke="var(--color-ball)" strokeWidth="15" />
+      <path d="M60 60 95 95" stroke="var(--color-ball)" strokeWidth="18" />
       <circle cx="47" cy="47" r="42" fill="var(--color-ball)" />
       <BallHoles />
     </svg>
@@ -18,7 +18,7 @@ const HOLES = [
   [25, 59.5],
 ] as const;
 const BallHoles = () => (
-  <g fill="var(--color-court)">
+  <g fill="var(--color-card)">
     {HOLES.map(([cx, cy]) => (
       <circle key={`${cx} ${cy}`} cx={cx} cy={cy} r="6" />
     ))}
@@ -27,21 +27,22 @@ const BallHoles = () => (
 
 export const Ball = ({ className = "" }: { className?: string }) => (
   <svg viewBox="4 4 86 86" aria-hidden="true" className={className}>
-    <circle cx="47" cy="47" r="42" fill="var(--color-ball)" stroke="var(--color-ink)" strokeWidth="4" />
+    <circle cx="47" cy="47" r="42" fill="var(--color-ball)" stroke="#000" strokeWidth="4" />
     <BallHoles />
   </svg>
 );
 
-/** Read out as "The Dink IQ". */
+/** Read out as "DinkIQ". */
 export function Wordmark() {
   return (
     <>
-      <span className="sr-only">The Dink IQ</span>
-      <span aria-hidden="true" className="display block leading-[0.88]">
-        <span className="block">The Dink</span>
-        <span className="flex items-end">
-          I<BallQ className="ml-[0.04em] size-[0.86em]" />
-        </span>
+      <span className="sr-only">DinkIQ</span>
+      <span
+        aria-hidden="true"
+        className="flex items-center font-figures leading-none font-extrabold tracking-tight [font-stretch:108%]"
+      >
+        DinkI
+        <BallQ className="ml-[0.05em] size-[0.8em]" />
       </span>
     </>
   );
@@ -53,6 +54,10 @@ const ICONS = {
   video: "M3 7h12v10H3zM15 11l6-3v8l-6-3z",
   listen: "M9 4h6v9H9zM5 11a7 7 0 0 0 14 0M12 18v4",
   more: "M4 7h16M4 12h16M4 17h16",
+  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
+  list: "M4 5h16v5H4zM4 14h16v5H4z",
+  settings: "M4 7h9M19 7h1M4 17h1M11 17h9M13 4.5v5h3.5v-5zM5.5 14.5v5H9v-5z",
+  check: "m5 13 4 4L19 7",
   next: "m9 5 7 7-7 7",
   back: "m15 5-7 7 7 7",
 } as const;
@@ -65,7 +70,7 @@ export const Icon = ({ name, className = "size-6" }: { name: IconName; className
     className={`shrink-0 ${className}`}
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.25"
+    strokeWidth="2"
     strokeLinejoin="round"
     strokeLinecap="round"
   >

@@ -12,47 +12,19 @@ import { speaker } from "../../lib/services";
 import { link } from "../../lib/router";
 import { outcomeText } from "../../lib/text";
 import { Button, buttonClass, Choice } from "../../ui/controls";
+import { ScoreCard } from "../../ui/ScoreCard";
 import type { MatchStore } from "./matchStore";
 
 function Result({ state }: { state: MatchState }) {
-  const { config, games } = state;
   return (
-    <>
-      <h2 className="display text-4xl break-words">{outcomeText(state)}</h2>
-      {games.length > 0 && (
-        <table className="w-full max-w-md text-left">
-          {games.length > 1 && (
-            <thead>
-              <tr>
-                <td />
-                {games.map(({ gameNumber }) => (
-                  <th key={gameNumber} scope="col" className="px-2 text-right text-sm font-semibold">
-                    Game {gameNumber}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-          )}
-          <tbody>
-            {TEAM_IDS.map((team) => (
-              <tr key={team} className="border-t-2 border-current">
-                <th scope="row" className="py-1 pr-2 text-xl font-semibold break-words">
-                  {teamLabel(config, team)}
-                </th>
-                {games.map(({ gameNumber, points, winner }) => (
-                  <td
-                    key={gameNumber}
-                    className={`figures px-2 text-right text-5xl leading-none ${winner === team ? "" : "font-normal"}`}
-                  >
-                    {points[team]}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </>
+    <div className="space-y-4">
+      <h2 className="text-3xl leading-tight font-bold tracking-tight break-words">{outcomeText(state)}</h2>
+      <div className="rounded-2xl bg-card px-4 py-1.5">
+        <ScoreCard
+          match={{ ...state, points: state.score?.points ?? null }}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -65,11 +37,11 @@ const UndoButton = ({ match }: { match: MatchStore }) => (
 export function GameOver({ match, state }: { match: MatchStore; state: MatchState }) {
   const { phase } = state;
   return (
-    <main className="-m-2 flex flex-1 flex-col justify-center gap-6 bg-ball p-6 text-ink landscape:flex-row landscape:items-center landscape:justify-around">
-      <div className="min-w-0 flex-1 space-y-5 max-landscape:flex-none">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-6 px-2 landscape:max-w-4xl landscape:flex-row landscape:items-center">
+      <div className="min-w-0 landscape:flex-1">
         <Result state={state} />
         {phase === "closed" && state.score && (
-          <p className="text-lg">
+          <p className="mt-3 text-lg">
             Stopped at {state.score.points.a}–{state.score.points.b}
           </p>
         )}
@@ -77,7 +49,7 @@ export function GameOver({ match, state }: { match: MatchStore; state: MatchStat
       <div className="grid grid-cols-2 gap-3 landscape:w-72">
         <a
           href={link({ page: "new", matchId: state.matchId })}
-          className="display col-span-2 flex min-h-20 items-center justify-center bg-ink px-4 text-center text-2xl text-white"
+          className={`${buttonClass("primary")} col-span-2 min-h-16 text-xl`}
         >
           Play again
         </a>
@@ -108,7 +80,7 @@ export function NextGame({
   const won = gamesWon(state.games);
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 space-y-4 bg-paper p-4 text-ink">
+    <main className="mx-auto w-full max-w-xl flex-1 space-y-5 p-2">
       <Result state={state} />
       <p className="text-lg">
         Games: {won.a}–{won.b}. Change ends before the next game.
@@ -147,7 +119,7 @@ export function NextGame({
         </Button>
         <UndoButton match={match} />
       </div>
-      <a href="#/" className="inline-flex min-h-12 items-center underline">
+      <a href="#/" className="inline-flex min-h-12 items-center text-go">
         Leave and finish later
       </a>
     </main>

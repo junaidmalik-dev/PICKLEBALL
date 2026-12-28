@@ -7,13 +7,14 @@ import {
   teamLabel,
   teamStatistics,
 } from "@pickleball/match-state";
-import { TEAM_IDS } from "@pickleball/types";
+import { TEAM_IDS, type TeamId } from "@pickleball/types";
 import { download, fileDate } from "../../lib/files";
 import { go, link } from "../../lib/router";
 import { exportMatches, storage } from "../../lib/services";
-import { dateText, eventName, formatText, scoresText } from "../../lib/text";
+import { dateText, eventName, formatText } from "../../lib/text";
 import { useLoaded } from "../../lib/useLoaded";
 import { Icon } from "../../ui/brand";
+import { ScoreCard } from "../../ui/ScoreCard";
 import { Button, buttonClass, Dialog, Page } from "../../ui/controls";
 import { statusText } from "./MatchList";
 import { Recordings } from "./Recordings";
@@ -46,10 +47,16 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const { config } = state;
   const stats = teamStatistics(state);
   const [a, b] = [teamLabel(config, "a"), teamLabel(config, "b")];
-  const rows: [string, (team: "a" | "b") => string | number][] = [
-    ["Rallies won serving", (team) => `${stats[team].wonServing} of ${stats[team].served}`],
-    ["Rallies won receiving", (team) => `${stats[team].wonReceiving} of ${stats[team].received}`],
-    ["Most rallies in a row", (team) => stats[team].longestRun],
+  type Side = { text: string; size: number };
+  const share = (won: number, of: number): Side => ({ text: `${won} of ${of}`, size: of && won / of });
+  const longest = Math.max(1, stats.a.longestRun, stats.b.longestRun);
+  const rows: [string, (team: TeamId) => Side][] = [
+    ["Rallies won serving", (team) => share(stats[team].wonServing, stats[team].served)],
+    ["Rallies won receiving", (team) => share(stats[team].wonReceiving, stats[team].received)],
+    [
+      "Most rallies in a row",
+      (team) => ({ text: String(stats[team].longestRun), size: stats[team].longestRun / longest }),
+    ],
   ];
 
   async function save() {
@@ -72,12 +79,13 @@ export function MatchPage({ matchId }: { matchId: string }) {
   }
 
   return (
-    <Page title={`${a} v ${b}`}>
-      <section aria-label="Result">
-        <p className="figures text-7xl leading-none">{scoresText(summary)}</p>
-        <p className="text-xl font-semibold">{statusText(summary)}</p>
-        <p>{dateText(summary.createdAt)}</p>
-        <p>{formatText(config.format)}</p>
+    <Page title="Match" back={{ href: "#/history", label: "Matches" }}>
+      <section aria-label="Result" className="rounded-2xl bg-card px-4 pt-3 pb-1.5">
+        <p className="font-semibold">{statusText(summary)}</p>
+        <p className="mb-1 text-sm text-muted">
+          {dateText(summary.createdAt)} · {formatText(config.format)}
+        </p>
+        <ScoreCard match={summary} />
       </section>
 
       <p role="alert" className="font-semibold text-alarm">
@@ -100,46 +108,52 @@ export function MatchPage({ matchId }: { matchId: string }) {
 
       <Recordings matchId={matchId} />
 
-      <section>
-        <h2 className="mb-2 text-xl font-bold">Statistics</h2>
-        <table className="w-full table-fixed border-collapse text-left">
+      <section className="rounded-2xl bg-card p-4">
+        <h2 className="mb-3 text-xl font-bold tracking-tight">Overall</h2>
+        <table className="w-full table-fixed border-separate border-spacing-y-1.5 text-center">
           <thead>
-            <tr className="border-b-2 border-ink align-bottom">
-              <td className="py-2" />
-              <th scope="col" className="p-2 break-words">{a}</th>
-              <th scope="col" className="p-2 break-words">{b}</th>
+            <tr className="text-sm">
+              <th scope="col" className="text-left font-semibold break-words text-bar-a">{a}</th>
+              <td className="w-2/5" />
+              <th scope="col" className="text-right font-semibold break-words text-bar-b">{b}</th>
             </tr>
           </thead>
           <tbody>
             {rows.map(([label, cell]) => (
-              <tr key={label} className="border-b border-line">
-                <th scope="row" className="py-2 font-normal">{label}</th>
-                <td className="p-2 font-semibold">{cell("a")}</td>
-                <td className="p-2 font-semibold">{cell("b")}</td>
+              <tr key={label}>
+                <StatCell side="a" {...cell("a")} />
+                <th scope="row" className="px-1 pb-1 text-sm leading-tight font-normal">{label}</th>
+                <StatCell side="b" {...cell("b")} />
               </tr>
             ))}
           </tbody>
         </table>
         {config.format.play === "doubles" && (
-          <ul className="mt-3 space-y-1">
-            {TEAM_IDS.flatMap((team) => config.teams[team].playerIds).map((id) => {
-              const { served, won } = serveStatistics(state, id);
-              return (
-                <li key={id}>
-                  {playerLabel(config, names, id)} served {served}, won {won}
-                </li>
-              );
-            })}
-          </ul>
+          <>
+            <h3 className="mt-4 mb-1 font-semibold">Rallies won on own serve</h3>
+            <ul className="divide-y divide-raised">
+              {TEAM_IDS.flatMap((team) => config.teams[team].playerIds).map((id) => {
+                const { served, won } = serveStatistics(state, id);
+                return (
+                  <li key={id} className="flex justify-between gap-3 py-2">
+                    <span className="min-w-0 break-words">{playerLabel(config, names, id)}</span>
+                    <span className="figures shrink-0 text-lg">
+                      {won} of {served}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
       </section>
 
-      <details className="group">
+      <details className="group rounded-2xl bg-card px-4 py-2">
         <summary className="flex min-h-12 items-center justify-between text-xl font-bold">
           Everything recorded
           <Icon name="next" className="size-5 rotate-90 group-open:-rotate-90" />
         </summary>
-        <ol className="mt-2 divide-y divide-line">
+        <ol className="mt-2 divide-y divide-raised">
           {timeline.map((entry) => {
             const { event, voided, after } = entry;
             const target =
@@ -175,5 +189,20 @@ export function MatchPage({ matchId }: { matchId: string }) {
         </Dialog>
       )}
     </Page>
+  );
+}
+
+/** A figure, with a bar that grows away from the middle. The bar repeats the figure. */
+function StatCell({ side, text, size }: { side: TeamId; text: string; size: number }) {
+  return (
+    <td className={side === "a" ? "text-left" : "text-right"}>
+      <span className="figures text-lg">{text}</span>
+      <span aria-hidden="true" className="block h-2 overflow-hidden rounded-full bg-raised">
+        <span
+          className={`block h-full rounded-full ${side === "a" ? "ml-auto bg-bar-a" : "bg-bar-b"}`}
+          style={{ width: `${size * 100}%` }}
+        />
+      </span>
+    </td>
   );
 }

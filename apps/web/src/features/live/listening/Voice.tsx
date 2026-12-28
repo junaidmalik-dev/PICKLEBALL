@@ -109,8 +109,8 @@ export function VoiceLine({ voice }: { voice: Voice }) {
   return (
     <div className="w-full max-w-64">
       <p className="text-base leading-tight font-semibold">{voice.text}</p>
-      <div className="mt-0.5 h-1.5 overflow-hidden bg-line">
-        <span ref={meter} data-testid="loudness" className="block h-full w-0 bg-ball" />
+      <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-raised">
+        <span ref={meter} data-testid="loudness" className="block h-full w-0 rounded-full bg-go" />
       </div>
     </div>
   );
@@ -125,7 +125,7 @@ export function VoiceStatus({ voice }: { voice: Voice }) {
       </p>
       <div role="alert">
         {state.status === "failed" && (
-          <div className="mb-2 flex items-center justify-between gap-2 bg-white p-2 text-ink">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-white p-2 pl-3 text-black">
             <p className="text-lg font-semibold">{PROBLEMS[state.problem]} Tapping still works.</p>
             <Button onClick={voice.stop}>OK</Button>
           </div>
@@ -149,13 +149,13 @@ export function VoiceDialog({
       title="Keep score by voice"
       onClose={onClose}
       action={
-        <Button look="primary" className="display min-h-16 w-full" onClick={onStart}>
+        <Button look="primary" className="min-h-16 w-full" onClick={onStart}>
           Turn on microphone
         </Button>
       }
     >
       <p className="text-lg">Before each serve, the server calls the whole score:</p>
-      <p className="display my-3 bg-ball p-4 text-2xl">
+      <p className="my-3 rounded-xl bg-black p-4 text-2xl font-bold">
         {serverNumber ? "“Four, three, two”" : "“Four, three”"}
       </p>
       <ul className="list-disc space-y-2 pl-5 text-lg">

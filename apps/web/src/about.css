@@ -8,18 +8,19 @@
 
 @layer components {
   h2 {
-    @apply display text-3xl text-balance sm:text-4xl;
+    @apply text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl;
   }
   h3 {
-    @apply text-2xl font-bold;
+    @apply text-xl font-bold;
   }
   h4,
   dt {
     @apply text-xl font-bold;
   }
   dd,
-  ol {
-    @apply mt-1 text-lg;
+  ol,
+  .steps p {
+    @apply mt-1 text-lg text-muted;
   }
   ol:not(.steps) {
     @apply list-decimal space-y-2 pl-6;
@@ -27,11 +28,14 @@
   .steps > li {
     counter-increment: step;
   }
+  .steps h3 {
+    @apply text-white;
+  }
   .steps > li::before {
     content: counter(step);
-    @apply figures text-7xl leading-none;
+    @apply figures text-6xl leading-none text-go;
   }
   .tag {
-    @apply ml-1 inline-block bg-ink px-2 py-0.5 align-middle text-sm font-semibold tracking-normal text-white;
+    @apply ml-1 inline-block rounded-full bg-raised px-2 py-0.5 align-middle text-sm font-semibold tracking-normal text-white;
   }
 }

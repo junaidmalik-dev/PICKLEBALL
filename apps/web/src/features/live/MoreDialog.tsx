@@ -107,7 +107,7 @@ export function MoreDialog({
   );
 }
 
-const ROW = "flex min-h-13 w-full items-center px-3 text-left text-lg font-semibold";
+const ROW = "flex min-h-13 w-full items-center px-4 text-left text-lg";
 
 const Row = ({
   disabled = false,
@@ -122,7 +122,7 @@ const Row = ({
     <button
       type="button"
       aria-disabled={disabled}
-      className={`${ROW} aria-disabled:font-normal aria-disabled:text-line`}
+      className={`${ROW} aria-disabled:text-muted`}
       onClick={() => {
         if (!disabled) onClick();
       }}
@@ -134,7 +134,7 @@ const Row = ({
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mb-5">
-    <h3 className="mb-1.5 text-base text-line">{title}</h3>
-    <ul className="divide-y divide-line/30 bg-wash">{children}</ul>
+    <h3 className="mb-1.5 font-semibold text-muted">{title}</h3>
+    <ul className="divide-y divide-raised overflow-hidden rounded-xl bg-black">{children}</ul>
   </section>
 );

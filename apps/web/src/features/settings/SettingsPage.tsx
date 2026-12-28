@@ -67,8 +67,8 @@ export function SettingsPage() {
   };
 
   return (
-    <Page title="Settings">
-      <section className="space-y-3">
+    <Page title="Settings" tab="#/settings">
+      <section className="space-y-3 rounded-2xl bg-card p-4 [--choice:var(--color-black)]">
         <Choice
           legend="Spoken score"
           value={sound ? "on" : "off"}
@@ -84,7 +84,7 @@ export function SettingsPage() {
         )}
       </section>
 
-      <section className="space-y-3">
+      <section className="space-y-3 rounded-2xl bg-card p-4 [--choice:var(--color-black)]">
         <h2 className="text-xl font-bold">Your matches</h2>
         <p>
           Matches are kept only on this phone ({count} saved). Browsers can clear a site's data, so
@@ -127,7 +127,7 @@ export function SettingsPage() {
             type="file"
             accept="application/json,.json"
             onChange={importFile}
-            className="mt-1 block min-h-12 w-full rounded-sm border-2 border-line bg-white p-2"
+            className="mt-1 block min-h-12 w-full rounded-xl bg-raised p-2 file:mr-3 file:min-h-9 file:rounded-full file:border-0 file:bg-white file:px-4 file:font-semibold file:text-black"
           />
         </label>
         <Button look="danger" onClick={() => setConfirming(true)}>
@@ -135,7 +135,7 @@ export function SettingsPage() {
         </Button>
       </section>
 
-      <section className="space-y-2">
+      <section className="space-y-2 rounded-2xl bg-card p-4 [--choice:var(--color-black)]">
         <h2 className="text-xl font-bold">About</h2>
         <p>
           Free, with no account and no tracking. Nothing you enter leaves this phone unless you save a

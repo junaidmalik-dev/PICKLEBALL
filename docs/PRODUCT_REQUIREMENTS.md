@@ -71,7 +71,7 @@ Phase numbers refer to [ROADMAP.md](ROADMAP.md).
 | ID | Requirement | Phase |
 |---|---|---|
 | R7 | Show both scores, serving team, server number where the format has one, server name, and which side to serve from | 1 |
-| R8 | End a rally with one tap anywhere on the half of the court that won it | 1 |
+| R8 | End a rally with one tap anywhere on the panel of the side that won it | 1 |
 | R9 | Undo the last action with one tap, repeatedly | 1 |
 | R10 | Set the score, server or positions directly when they are wrong; the correction stays in the history | 1 |
 | R11 | Replay a rally with no point awarded | 1 |

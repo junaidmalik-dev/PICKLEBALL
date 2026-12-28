@@ -1,4 +1,4 @@
-# The Dink IQ
+# DinkIQ
 
 A free phone app for scoring pickleball matches, with camera-based calls added only where testing shows they can be trusted. No account, no subscription, no server, and it works offline.
 

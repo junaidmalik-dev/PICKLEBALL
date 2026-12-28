@@ -9,27 +9,34 @@
   font-display: swap;
 }
 
-/* The colours of a painted court: green, a clay kitchen, white lines and a yellow ball. */
+/* Black and graphite, so that the score and the video stand out. Each team has one colour. */
 @theme {
-  --color-ink: #12211b;
-  --color-court: #0d5c46;
-  --color-kitchen: #b8431d;
-  --color-ball: #e3ec3f;
-  --color-paper: #ffffff;
-  --color-wash: #edf2ec;
-  --color-line: #66736c;
-  --color-alarm: #a11212;
-  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-card: #1c1c1e;
+  --color-raised: #2c2c2e;
+  --color-edge: #6e6e76;
+  --color-muted: #a9a9b1;
+  --color-go: #3ccb74;
+  --color-team-a: #18793f;
+  --color-team-b: #1c66c2;
+  --color-bar-a: #3ccb74;
+  --color-bar-b: #5aaeff;
+  --color-ball: #e6ee4b;
+  --color-alarm: #ff7b72;
+  --font-sans: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-figures: "Archivo", system-ui, sans-serif;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
+    /* The track behind a choice. Darker inside a dialog. */
+    --choice: var(--color-card);
     -webkit-text-size-adjust: 100%;
     /* Keeps a focused field clear of the fixed "Start match" bar. */
     scroll-padding-bottom: 7rem;
   }
   body {
-    @apply bg-paper text-ink;
+    @apply bg-black text-white;
     overscroll-behavior: none;
   }
   button,
@@ -42,18 +49,13 @@
   summary {
     cursor: pointer;
   }
-  /* Two rings, so that focus shows on light, dark and yellow surfaces. */
+  /* Two rings, so that focus shows on every surface. */
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid white;
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px white;
+    box-shadow: 0 0 0 2px black;
   }
-  .on-dark :focus-visible {
-    outline-color: white;
-    box-shadow: 0 0 0 2px var(--color-ink);
-  }
-  h1:focus,
-  .on-dark h1:focus {
+  h1:focus {
     outline: none;
     box-shadow: none;
   }
@@ -64,7 +66,7 @@
     display: none;
   }
   dialog::backdrop {
-    background: rgb(18 33 27 / 0.75);
+    background: rgb(0 0 0 / 0.7);
   }
 }
 
@@ -73,24 +75,18 @@
     max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
 }
 
-/* Wide letters, for names and titles. */
-@utility display {
-  font-stretch: 118%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
 /* Narrow figures, for scores in a line. */
 @utility figures {
-  font-stretch: 75%;
-  font-weight: 800;
+  font-family: var(--font-figures);
+  font-stretch: 80%;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 @utility score-digits {
-  font-stretch: 70%;
-  font-weight: 800;
+  font-family: var(--font-figures);
+  font-stretch: 72%;
+  font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   line-height: 0.82;

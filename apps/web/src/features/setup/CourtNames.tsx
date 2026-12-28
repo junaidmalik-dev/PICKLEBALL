@@ -19,28 +19,30 @@ export function CourtNames({
   const listId = useId();
   const doubles = setup.format.play === "doubles";
   return (
-    <div className="on-dark grid grid-cols-2 border-4 border-court bg-court text-white outline-2 -outline-offset-6 outline-white">
+    <div className="grid grid-cols-2 rounded-2xl bg-card p-3">
       {TEAM_IDS.map((team, teamIndex) => {
         const boxes = !doubles ? ([0] as const) : team === "a" ? ([1, 0] as const) : ([0, 1] as const);
         return (
           <fieldset
             key={team}
-            className={`min-w-0 border-kitchen py-1.5 ${team === "a" ? "border-r-14" : "border-l-14"}`}
+            className={`min-w-0 border-y-2 border-white/60 ${
+              team === "a" ? "border-r border-l-2" : "border-r-2 border-l"
+            }`}
           >
             <legend className="sr-only">Team {teamIndex + 1}</legend>
-            <p aria-hidden="true" className="px-3 pt-1.5 text-lg font-bold">
+            <p aria-hidden="true" className={`border-b-2 border-white/60 px-3 py-1.5 font-semibold ${team === "a" ? "text-bar-a" : "text-bar-b"}`}>
               Team {teamIndex + 1}
             </p>
-            <div className="divide-y-2 divide-white">
+            <div className="divide-y-2 divide-white/60">
               {boxes.map((index) => (
                 <div key={index} className="px-3 pt-1.5 pb-3">
                   <label className="block">
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex items-center gap-1.5 text-sm text-muted">
                       {!doubles ? "Player" : index === 0 ? "Right side" : "Left side"}
                       {index === 0 && setup.servingTeam === team && <Ball className="size-5" />}
                     </span>
                     <input
-                      className="mt-1 block min-h-12 w-full rounded-none bg-white px-2 text-lg text-ink placeholder:text-line"
+                      className="mt-1 block min-h-12 w-full rounded-lg bg-raised px-3 text-lg placeholder:text-muted"
                       placeholder="Name"
                       value={setup.names[team][index]}
                       maxLength={MAX_NAME_LENGTH}
